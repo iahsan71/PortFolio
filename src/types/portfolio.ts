@@ -120,6 +120,7 @@ export interface NavItem {
     label: string;
     type: "scroll" | "link";
     href?: string;
+    external?: boolean;
 }
 
 export interface ContactFormData {

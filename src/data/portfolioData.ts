@@ -441,6 +441,7 @@ export const navItems: NavItem[] = [
     { id: "projects", label: "Projects", type: "scroll" },
     { id: "work", label: "Work", type: "link", href: "/work" },
     { id: "games", label: "Games", type: "link", href: "/games" },
+    { id: "blog", label: "Blog", type: "link", href: "https://blogs.ahsanafzal.com", external: true },
     { id: "contact", label: "Contact", type: "scroll" }
 ];
 

@@ -98,6 +98,19 @@ const Navbar: React.FC = () => {
                 <nav className="m-navbar-links" aria-label="Main Navigation">
                     {navItems.map((item: NavItem) => {
                         if (item.type === "link" && item.href) {
+                            if (item.external) {
+                                return (
+                                    <a
+                                        key={item.id}
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="m-navbar-btn"
+                                    >
+                                        {item.label}
+                                    </a>
+                                );
+                            }
                             const isActive = pathname.startsWith(item.href);
                             return (
                                 <Link
@@ -153,6 +166,21 @@ const Navbar: React.FC = () => {
                 <div className="m-navbar-drawer" style={{ animation: "m-pop-in 0.2s ease-out" }}>
                     {navItems.map((item: NavItem) => {
                         if (item.type === "link" && item.href) {
+                            if (item.external) {
+                                return (
+                                    <a
+                                        key={item.id}
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => setMobileOpen(false)}
+                                        className="m-navbar-btn"
+                                        style={{ justifyContent: "flex-start", width: "100%" }}
+                                    >
+                                        {item.label}
+                                    </a>
+                                );
+                            }
                             const isActive = pathname.startsWith(item.href);
                             return (
                                 <Link

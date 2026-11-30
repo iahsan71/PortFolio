@@ -96,66 +96,52 @@ export const metadata: Metadata = {
     },
     icons: {
         icon: [
-            { url: "/favicon.ico?v=2", sizes: "any" },
-            { url: "/favicon-48x48.png?v=2", sizes: "48x48", type: "image/png" },
-            { url: "/favicon.svg?v=2", type: "image/svg+xml" }
+            { url: "/favicon.ico", sizes: "48x48" },
+            { url: "/favicon.svg", type: "image/svg+xml" },
+            { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" }
         ],
-        apple: "/apple-touch-icon.png?v=2"
+        apple: "/apple-touch-icon.png"
     },
     manifest: "/manifest.json"
 };
 
-const jsonLd = {
+const personJsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "Person",
-            "@id": "https://www.ahsanafzal.com/#person",
-            "name": "Ahsan Afzal",
-            "jobTitle": "Full Stack AI Developer",
-            "worksFor": {
-                "@type": "Organization",
-                "name": "NextPak Agile Solutions",
-                "url": "https://nextpak.org"
-            },
-            "url": "https://www.ahsanafzal.com",
-            "image": "https://www.ahsanafzal.com/og-image.png",
-            "email": personalInfo.email,
-            "telephone": personalInfo.phone,
-            "address": {
-                "@type": "PostalAddress",
-                "addressCountry": personalInfo.location
-            },
-            "description": "Full Stack AI Developer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN/Next.js foundation.",
-            "sameAs": [
-                "https://www.linkedin.com/in/dev-ahsanafzal/",
-                "https://github.com/iahsan71"
-            ],
-            "knowsAbout": [
-                "Full-Stack AI Development",
-                "AI Chatbot Development",
-                "WhatsApp Integrations & Automations",
-                "Model Context Protocol (MCP) Servers",
-                "Full-Stack Web Development",
-                "MERN Stack (MongoDB, Express, React, Node.js)",
-                "Next.js 14 App Router",
-                "TypeScript",
-                "RESTful API Architecture",
-                "Real-time WebSockets (Socket.io)",
-                "MongoDB Aggregation Pipelines & Compound Indexing",
-                "Web Performance Optimization & Technical SEO"
-            ]
-        },
-        {
-            "@type": "WebSite",
-            "@id": "https://www.ahsanafzal.com/#website",
-            "url": "https://www.ahsanafzal.com/",
-            "name": "Ahsan Afzal",
-            "alternateName": ["Ahsan Afzal Portfolio", "AA"],
-            "publisher": {
-                "@id": "https://www.ahsanafzal.com/#person"
-            }
-        }
+    "@type": "Person",
+    "@id": "https://www.ahsanafzal.com/#person",
+    "name": "Ahsan Afzal",
+    "jobTitle": "Full Stack AI Developer",
+    "worksFor": {
+        "@type": "Organization",
+        "name": "NextPak Agile Solutions",
+        "url": "https://nextpak.org"
+    },
+    "url": "https://www.ahsanafzal.com/",
+    "image": "https://www.ahsanafzal.com/og-image.png",
+    "email": personalInfo.email,
+    "telephone": personalInfo.phone,
+    "address": {
+        "@type": "PostalAddress",
+        "addressCountry": personalInfo.location
+    },
+    "description": "Full Stack AI Developer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN/Next.js foundation.",
+    "sameAs": [
+        "https://www.linkedin.com/in/dev-ahsanafzal/",
+        "https://github.com/iahsan71"
+    ],
+    "knowsAbout": [
+        "Full-Stack AI Development",
+        "AI Chatbot Development",
+        "WhatsApp Integrations & Automations",
+        "Model Context Protocol (MCP) Servers",
+        "Full-Stack Web Development",
+        "MERN Stack (MongoDB, Express, React, Node.js)",
+        "Next.js 14 App Router",
+        "TypeScript",
+        "RESTful API Architecture",
+        "Real-time WebSockets (Socket.io)",
+        "MongoDB Aggregation Pipelines & Compound Indexing",
+        "Web Performance Optimization & Technical SEO"
     ]
 };
 
@@ -171,7 +157,7 @@ export default function RootLayout({
             <head>
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
                 />
             </head>
             <body>

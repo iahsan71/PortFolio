@@ -95,7 +95,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                 <div className="editorial-container-narrow">
                     {/* Breadcrumb Navigation */}
                     <div className="d-flex align-items-center gap-2 mb-4 font-mono-m" style={{ fontSize: "clamp(0.7rem, 1.8vw, 0.775rem)", color: "var(--m-muted)" }}>
-                        <Link href="/work" style={{ color: "var(--m-muted)", textDecoration: "none" }}>
+                        <Link href="/work/" style={{ color: "var(--m-muted)", textDecoration: "none" }}>
                             ALL WORK
                         </Link>
                         <span>/</span>
@@ -402,7 +402,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                     <span>Inspect Repository</span>
                                 </a>
                             )}
-                            <Link href="/work" className="m-btn-secondary" style={{ marginLeft: "auto", gap: "0.5rem" }}>
+                            <Link href="/work/" className="m-btn-secondary" style={{ marginLeft: "auto", gap: "0.5rem" }}>
                                 <ArrowLeft size={15} style={{ marginRight: "0.25rem" }} />
                                 <span>Back to all projects</span>
                             </Link>
@@ -422,7 +422,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 {related.map((rel) => (
                                     <div key={rel.id} className="col-md-6">
                                         <Link
-                                            href={`/work/${rel.slug}`}
+                                            href={`/work/${rel.slug}/`}
                                             className="m-card d-block h-100"
                                             style={{ padding: "1.25rem", textDecoration: "none" }}
                                         >

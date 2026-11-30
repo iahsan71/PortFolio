@@ -24,6 +24,15 @@
   ],
   "headers": [
     {
+      "source": "/(favicon\\.ico|favicon\\.svg|favicon-48x48\\.png|favicon-96x96\\.png|favicon-192x192\\.png|favicon-512x512\\.png|icon-48x48\\.png|icon-96x96\\.png|icon-192x192\\.png|icon-512x512\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
       "source": "/_next/static/(.*)",
       "headers": [
         {

@@ -19,12 +19,25 @@ export default function WorkView() {
     }, []);
 
     const categoryCounts = useMemo(() => {
-        const counts: Record<string, number> = { ALL: projectsData.length };
+        const counts: Record<string, number> = { ALL: projectsData.length + 1 };
         projectsData.forEach((p) => {
             counts[p.category] = (counts[p.category] || 0) + 1;
         });
+        counts["AI Products"] = (counts["AI Products"] || 0) + 1;
         return counts;
     }, []);
+
+    const showDevReality = useMemo(() => {
+        const matchesCategory = selectedCategory === "ALL" || selectedCategory === "AI Products";
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch =
+            !q ||
+            "dev//reality".includes(q) ||
+            "devreality".includes(q) ||
+            "free ai developer profile and portfolio assessment".includes(q) ||
+            "github audit portfolio review ai".includes(q);
+        return matchesCategory && matchesSearch;
+    }, [selectedCategory, searchQuery]);
 
     const filteredProjects = useMemo(() => {
         return projectsData.filter((project) => {
@@ -159,7 +172,7 @@ export default function WorkView() {
 
                     {/* Project Grid */}
                     <h2 className="visually-hidden">Case Studies &amp; Projects Directory</h2>
-                    {filteredProjects.length === 0 ? (
+                    {filteredProjects.length === 0 && !showDevReality ? (
                         <div className="text-center py-5" style={{ color: "var(--m-muted)" }}>
                             <p style={{ fontSize: "1.1rem" }}>No projects match your current filter criteria.</p>
                             <button
@@ -228,7 +241,7 @@ export default function WorkView() {
                                             <div className="m-project-body">
                                                 <h3 className="m-project-title d-flex align-items-center gap-2">
                                                     <Link
-                                                        href={`/work/${project.slug}`}
+                                                        href={`/work/${project.slug}/`}
                                                         style={{ color: "inherit", textDecoration: "none" }}
                                                     >
                                                         {project.title}
@@ -271,7 +284,7 @@ export default function WorkView() {
                                                 <div className="d-flex justify-content-between align-items-center pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)", marginTop: "auto" }}>
                                                     <div className="d-flex align-items-center gap-2">
                                                         <Link
-                                                            href={`/work/${project.slug}`}
+                                                            href={`/work/${project.slug}/`}
                                                             className="m-project-btn-cta"
                                                         >
                                                             <span>EXPLORE</span>
@@ -299,6 +312,127 @@ export default function WorkView() {
                                         </motion.article>
                                     </div>
                                 ))}
+                                {showDevReality && (
+                                    <div key="devreality-project" className="col-12 col-md-6">
+                                        <motion.article
+                                            className="m-project-card h-100"
+                                            layout
+                                            initial={{ opacity: 0, scale: 0.98 }}
+                                            animate={{ opacity: 1, scale: 1 }}
+                                            exit={{ opacity: 0, scale: 0.98 }}
+                                            transition={{ duration: 0.3 }}
+                                        >
+                                            {/* Top Card Meta Row */}
+                                            <div className="d-flex flex-wrap justify-content-between align-items-center px-3 px-sm-4 pt-3 pb-2 font-mono-m gap-2" style={{ fontSize: "0.725rem", borderBottom: "1px solid var(--m-border)" }}>
+                                                <div className="d-flex align-items-center gap-2">
+                                                    <span style={{ display: "inline-block", width: "7px", height: "7px", borderRadius: "50%", background: "#10b981", boxShadow: "0 0 8px #10b981" }} />
+                                                    <span style={{ color: "#10b981", letterSpacing: "0.15em", fontWeight: 700 }}>LIVE</span>
+                                                    <span style={{ opacity: 0.35, color: "var(--m-muted)" }}>•</span>
+                                                    <span
+                                                        style={{
+                                                            fontSize: "0.68rem",
+                                                            padding: "0.12rem 0.5rem",
+                                                            borderRadius: "999px",
+                                                            background: "rgba(37, 99, 235, 0.12)",
+                                                            color: "var(--m-accent)",
+                                                            fontWeight: 600,
+                                                            letterSpacing: "0.04em"
+                                                        }}
+                                                    >
+                                                        Personal Project
+                                                    </span>
+                                                </div>
+                                                <span style={{ color: "var(--m-muted)", letterSpacing: "0.15em", textTransform: "uppercase" }}>AI ASSESSMENT TOOL</span>
+                                            </div>
+
+                                            {/* Visual Header Panel */}
+                                            <div style={{ padding: "0.85rem 0.85rem 0" }}>
+                                                <div
+                                                    style={{
+                                                        borderRadius: "0.85rem",
+                                                        overflow: "hidden",
+                                                        border: "1px solid var(--m-border)",
+                                                        aspectRatio: "16 / 9",
+                                                        background: "linear-gradient(135deg, #0B0F14 0%, #111827 65%, rgba(45, 212, 191, 0.16) 100%)",
+                                                        display: "flex",
+                                                        flexDirection: "column",
+                                                        justifyContent: "center",
+                                                        padding: "1.75rem"
+                                                    }}
+                                                >
+                                                    <span className="font-mono-m" style={{ fontSize: "0.72rem", color: "#2dd4bf", letterSpacing: "0.18em", marginBottom: "0.5rem" }}>
+                                                        DEVREALITY.AHSANAFZAL.COM
+                                                    </span>
+                                                    <div className="font-display" style={{ fontSize: "clamp(1.4rem, 3vw, 1.9rem)", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.02em" }}>
+                                                        DEV//REALITY
+                                                    </div>
+                                                    <p style={{ fontSize: "0.85rem", color: "#94a3b8", margin: "0.4rem 0 0", maxWidth: "24rem" }}>
+                                                        Evidence-based GitHub audit, 30-second recruiter scan &amp; actionable portfolio roadmap.
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            {/* Card Content */}
+                                            <div className="m-project-body">
+                                                <h3 className="m-project-title d-flex align-items-center gap-2">
+                                                    <a
+                                                        href="https://devreality.ahsanafzal.com"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        style={{ color: "inherit", textDecoration: "none" }}
+                                                    >
+                                                        DEV//REALITY: free AI developer profile and portfolio assessment
+                                                    </a>
+                                                    <span
+                                                        className="font-mono-m d-inline-flex align-items-center"
+                                                        style={{
+                                                            fontSize: "0.625rem",
+                                                            padding: "0.15rem 0.45rem",
+                                                            borderRadius: "999px",
+                                                            background: "rgba(59, 130, 246, 0.15)",
+                                                            color: "var(--m-accent)",
+                                                            border: "1px solid rgba(59, 130, 246, 0.4)",
+                                                            fontWeight: 700,
+                                                            letterSpacing: "0.08em",
+                                                            lineHeight: 1
+                                                        }}
+                                                    >
+                                                        AI
+                                                    </span>
+                                                    <ArrowUpRight size={20} className="m-project-arrow transition-all ms-auto" />
+                                                </h3>
+
+                                                <p className="m-project-desc">
+                                                    Get a free developer audit for GitHub and your portfolio. Receive an evidence-based code roast, 30-second recruiter scan, and an actionable roadmap.
+                                                </p>
+
+                                                <div className="m-project-tags">
+                                                    {["AI Assessment", "GitHub Audit", "Portfolio Review", "Next.js"].map((tag) => (
+                                                        <span key={tag} className="m-tag">
+                                                            {tag}
+                                                        </span>
+                                                    ))}
+                                                </div>
+
+                                                <div className="d-flex justify-content-between align-items-center pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)", marginTop: "auto" }}>
+                                                    <a
+                                                        href="https://devreality.ahsanafzal.com"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="m-project-btn-cta"
+                                                    >
+                                                        <span>OPEN TOOL</span>
+                                                        <ExternalLink size={14} />
+                                                    </a>
+
+                                                    <span className="font-mono-m" style={{ fontSize: "0.8rem", color: "var(--m-dim)", fontWeight: 700 }}>
+                                                        07
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </motion.article>
+                                    </div>
+                                )}
                             </AnimatePresence>
                         </div>
                     )}

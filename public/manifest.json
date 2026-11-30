@@ -14,28 +14,28 @@
       "sizes": "any"
     },
     {
-      "src": "/icon-48x48.png",
+      "src": "/favicon-48x48.png",
       "type": "image/png",
       "sizes": "48x48"
     },
     {
-      "src": "/icon-96x96.png",
+      "src": "/favicon-96x96.png",
       "type": "image/png",
       "sizes": "96x96"
     },
     {
-      "src": "/icon-192x192.png",
+      "src": "/favicon-192x192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/icon-512x512.png",
+      "src": "/favicon-512x512.png",
       "type": "image/png",
       "sizes": "512x512"
     }
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#0a0a0b",
-  "background_color": "#0a0a0b"
+  "theme_color": "#0F1419",
+  "background_color": "#0F1419"
 }

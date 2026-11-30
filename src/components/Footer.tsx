@@ -93,12 +93,20 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Sub Navigation Links (Blog removed as requested) */}
+                {/* Sub Navigation Links */}
                 <div className="m-footer-nav">
                     <Link href="/" className="m-footer-link">Home</Link>
                     <Link href="/about" className="m-footer-link">About</Link>
                     <Link href="/work" className="m-footer-link">All Projects</Link>
                     <Link href="/games" className="m-footer-link">Games</Link>
+                    <a
+                        href="https://blogs.ahsanafzal.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="m-footer-link"
+                    >
+                        Blog
+                    </a>
                     <button type="button" onClick={scrollToContact} className="m-footer-link">Contact</button>
                 </div>
 
