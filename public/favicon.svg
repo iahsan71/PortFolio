@@ -1,4 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#0F1419"/>
-  <path fill="#2DD4BF" fill-rule="evenodd" d="M 218 112 L 294 112 L 376 384 L 308 384 L 292 330 L 220 330 L 204 384 L 136 384 Z M 256 178 L 284 274 L 228 274 Z"/>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#0a163a"/>
+      <stop offset="100%" stop-color="#020512"/>
+    </radialGradient>
+    <linearGradient id="border" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0055ff"/>
+      <stop offset="50%" stop-color="#0099ff"/>
+      <stop offset="100%" stop-color="#00eeff"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0044ff"/>
+      <stop offset="50%" stop-color="#00a2ff"/>
+      <stop offset="100%" stop-color="#00f0ff"/>
+    </linearGradient>
+    <mask id="aCut">
+      <rect width="512" height="512" fill="white"/>
+      <!-- Thick black swoosh cutout leaving clean separation gap -->
+      <path d="M 74 390 C 165 292 275 232 375 198 C 445 174 432 138 355 148 C 448 122 482 172 440 218 C 402 258 340 264 268 294 C 192 326 132 362 74 390 Z" fill="black" stroke="black" stroke-width="18" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="#000000"/>
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#bg)" stroke="url(#border)" stroke-width="10"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" mask="url(#aCut)" d="M 256 106 L 416 376 L 354 376 L 324 316 L 188 316 L 158 376 L 96 376 Z M 256 196 L 292 264 L 220 264 Z"/>
+  <path fill="url(#swoosh)" d="M 74 390 C 165 292 275 232 375 198 C 445 174 432 138 355 148 C 448 122 482 172 440 218 C 402 258 340 264 268 294 C 192 326 132 362 74 390 Z"/>
 </svg>
