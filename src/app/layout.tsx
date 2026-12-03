@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         default: "Ahsan Afzal | Full Stack AI Developer",
         template: "%s | Ahsan Afzal"
     },
-    description: "Full Stack AI Developer with 3+ years of experience engineering AI chatbots, WhatsApp automations, and MCP servers with React, Next.js, Node.js, and MongoDB.",
+    description: "Full Stack AI Engineer with 3+ years of experience building AI chatbots, WhatsApp automations, MCP servers, and Next.js web apps.",
     keywords: [
         "Ahsan Afzal",
         "Full Stack AI Developer",
@@ -127,7 +127,13 @@ const personJsonLd = {
     "description": "Full Stack AI Developer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN/Next.js foundation.",
     "sameAs": [
         "https://www.linkedin.com/in/dev-ahsanafzal/",
-        "https://github.com/iahsan71"
+        "https://github.com/iahsan71",
+        "https://dev.to/imahsan71",
+        "https://ahsanafzal.hashnode.dev",
+        "https://www.youtube.com/@dailydecode71",
+        "https://blogs.ahsanafzal.com",
+        "https://devreality.ahsanafzal.com",
+        "https://apis.ahsanafzal.com"
     ],
     "knowsAbout": [
         "Full-Stack AI Development",

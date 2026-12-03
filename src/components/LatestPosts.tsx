@@ -4,47 +4,20 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import SectionHeader from "./SectionHeader";
+import { BlogPostPreview } from "../lib/rss";
 
-interface BlogPostPreview {
-    title: string;
-    url: string;
-    description: string;
-    category: string;
-    date: string;
+interface LatestPostsProps {
+    posts: BlogPostPreview[];
 }
 
-const LATEST_POSTS: BlogPostPreview[] = [
-    {
-        title: "Next.js Site Not Indexed: 6 Technical Fixes & Diagnostics",
-        url: "https://blogs.ahsanafzal.com/blog/nextjs-site-not-indexed-by-google",
-        description: "Discover why Google fails to index Next.js pages, from canonical redirects and sitemap lastmod errors to thin hubs.",
-        category: "Next.js",
-        date: "Nov 22, 2026"
-    },
-    {
-        title: "Speeding up MongoDB queries with compound indexes",
-        url: "https://blogs.ahsanafzal.com/blog/speeding-up-mongodb-queries-with-compound-indexes",
-        description: "Learn how to optimize MongoDB queries with compound indexes using the ESR rule to eliminate in-memory sorts and full scans.",
-        category: "Performance",
-        date: "Nov 22, 2026"
-    },
-    {
-        title: "What is an MCP server and how to build one in TypeScript",
-        url: "https://blogs.ahsanafzal.com/blog/what-is-an-mcp-server-and-how-to-build-one-in-typescript",
-        description: "Build a Model Context Protocol (MCP) server in TypeScript with the official SDK, stdio transport, and Zod schema validation.",
-        category: "AI Agents",
-        date: "Nov 22, 2026"
-    }
-];
-
-const LatestPosts: React.FC = () => {
+const LatestPosts: React.FC<LatestPostsProps> = ({ posts }) => {
     return (
         <section id="insights" style={{ padding: "clamp(3.5rem, 7vw, 5rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
                 <SectionHeader
                     number="07"
                     tag="BUILD//LOG"
-                    title="Latest posts"
+                    title="Latest from the blog"
                     subtitle="Engineering notes from building production AI agents, full-stack Next.js systems, and high-throughput databases."
                     rightAction={
                         <a
@@ -53,14 +26,14 @@ const LatestPosts: React.FC = () => {
                             rel="noopener noreferrer"
                             className="m-btn-secondary d-none d-sm-inline-flex"
                         >
-                            <span>Read the blog</span>
+                            <span>Engineering blog (BUILD//LOG)</span>
                             <ArrowUpRight size={15} />
                         </a>
                     }
                 />
 
                 <div className="row g-3 g-md-4">
-                    {LATEST_POSTS.map((post, idx) => (
+                    {posts.map((post, idx) => (
                         <div key={post.url} className="col-12 col-md-4">
                             <motion.article
                                 initial={{ opacity: 0, y: 18 }}
@@ -150,7 +123,7 @@ const LatestPosts: React.FC = () => {
                         rel="noopener noreferrer"
                         className="m-btn-secondary w-100"
                     >
-                        <span>Read the blog</span>
+                        <span>Engineering blog (BUILD//LOG)</span>
                         <ArrowUpRight size={15} />
                     </a>
                 </div>

@@ -1,4 +1,5 @@
 import MainView from "../views/MainView";
+import { getLatestBlogPosts } from "../lib/rss";
 
 const websiteJsonLd = {
     "@context": "https://schema.org",
@@ -8,14 +9,16 @@ const websiteJsonLd = {
     "url": "https://www.ahsanafzal.com/"
 };
 
-export default function Home() {
+export default async function Home() {
+    const latestPosts = await getLatestBlogPosts(3);
+
     return (
         <>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
             />
-            <MainView />
+            <MainView latestPosts={latestPosts} />
         </>
     );
 }

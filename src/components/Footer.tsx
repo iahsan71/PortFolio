@@ -93,7 +93,7 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Sub Navigation Links */}
+                {/* Sub Navigation & Cross-Site Links */}
                 <div className="m-footer-nav">
                     <Link href="/" className="m-footer-link">Home</Link>
                     <Link href="/about" className="m-footer-link">About</Link>
@@ -105,7 +105,23 @@ const Footer: React.FC = () => {
                         rel="noopener noreferrer"
                         className="m-footer-link"
                     >
-                        Blog
+                        Engineering blog (BUILD//LOG)
+                    </a>
+                    <a
+                        href="https://devreality.ahsanafzal.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="m-footer-link"
+                    >
+                        DEV//REALITY: free AI developer profile check
+                    </a>
+                    <a
+                        href="https://apis.ahsanafzal.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="m-footer-link"
+                    >
+                        API Radar: verified free API directory
                     </a>
                     <button type="button" onClick={scrollToContact} className="m-footer-link">Contact</button>
                 </div>

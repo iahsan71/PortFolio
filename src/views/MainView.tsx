@@ -15,8 +15,13 @@ import LatestPosts from "../components/LatestPosts";
 import FAQ from "../components/FAQ";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import { BlogPostPreview } from "../lib/rss";
 
-const MainView: React.FC = () => {
+interface MainViewProps {
+    latestPosts: BlogPostPreview[];
+}
+
+const MainView: React.FC<MainViewProps> = ({ latestPosts }) => {
     useEffect(() => {
         if (typeof window !== "undefined" && window.location.hash) {
             const targetId = window.location.hash.replace("#", "");
@@ -45,7 +50,7 @@ const MainView: React.FC = () => {
                 <Projects />
                 <Awards />
                 <Education />
-                <LatestPosts />
+                <LatestPosts posts={latestPosts} />
                 <FAQ />
                 <Contact />
             </main>
@@ -55,4 +60,3 @@ const MainView: React.FC = () => {
 };
 
 export default MainView;
-
