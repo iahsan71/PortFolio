@@ -88,6 +88,7 @@ export const metadata: Metadata = {
     manifest: "/manifest.json"
 };
 
+// Canonical single Person @id ("https://www.ahsanafzal.com/#person") used across all sites
 const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -106,7 +107,6 @@ const personJsonLd = {
     "url": "https://www.ahsanafzal.com",
     "image": "https://www.ahsanafzal.com/og-image.png",
     "email": personalInfo.email,
-    "telephone": personalInfo.phone,
     "address": {
         "@type": "PostalAddress",
         "addressCountry": personalInfo.location

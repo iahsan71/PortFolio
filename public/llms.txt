@@ -4,9 +4,9 @@
 
 ## Who I Am
 - **Name:** Ahsan Afzal
-- **Role:** Full Stack AI Engineer / Full Stack AI Developer (MERN)
-- **Experience:** 3+ years (Jan 2022 – Present across freelance client work and NextPak Agile Solutions)
-- **Current Organization:** NextPak Agile Solutions (https://nextpak.org)
+- **Role:** Full Stack AI Engineer / Senior Full Stack Engineer
+- **Current Position:** Senior Full Stack Engineer, NextPak Agile Solutions (March 2023 to Present) — https://nextpak.org
+- **Experience:** 3+ years (Jan 2022 – Present across freelance engineering and NextPak Agile Solutions since March 2023)
 - **Education:** Bachelor of Science in Computer Science (BS CS), Virtual University of Pakistan (2023 – 2027 Expected)
 - **Location:** Pakistan (UTC+5)
 - **Canonical Website:** https://www.ahsanafzal.com/

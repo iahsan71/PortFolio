@@ -128,11 +128,11 @@ export const skillsData: { categories: SkillGroup[]; marquee: string[] } = {
 
 export const experiencesData: Experience[] = [
     {
-        period: "March 2025 to Present",
-        role: "Full Stack AI Developer (MERN)",
+        period: "March 2023 to Present",
+        role: "Senior Full Stack Engineer",
         company: "NextPak Agile Solutions",
         location: "Pakistan (Hybrid)",
-        type: "Part-time",
+        type: "Full-time",
         description: "Architecting and engineering end-to-end full-stack web applications, REST APIs, and database schemas for flagship client platforms.",
         responsibilities: [
             "AI chatbot used by different businesses for bookings and orders.",
