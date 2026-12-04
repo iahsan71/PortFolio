@@ -20,18 +20,6 @@ function renderAwardDescription(desc: string): React.ReactNode {
             </>
         );
     }
-    if (desc.includes("100% project completion rate")) {
-        const [before, after] = desc.split("100% project completion rate");
-        return (
-            <>
-                {before}
-                <Link href="/work/" aria-label="View shipped projects and case studies" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
-                    100% project completion rate
-                </Link>
-                {after}
-            </>
-        );
-    }
     return desc;
 }
 
@@ -39,9 +27,8 @@ const Awards: React.FC = () => {
     return (
         <section id="awards" style={{ padding: "clamp(3.5rem, 7vw, 5rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
-                {/* Reference Section Header: 05 —— AWARDS */}
                 <SectionHeader
-                    number="05"
+                    number="06"
                     tag="AWARDS"
                     title="Awards"
                     subtitle="Milestones and professional recognitions achieved throughout my engineering journey."
@@ -85,13 +72,15 @@ const Awards: React.FC = () => {
                                 </h3>
                                 <div
                                     className="font-mono-m"
-                                    style={{ fontSize: "0.8rem", color: "var(--m-muted)", marginBottom: "0.75rem" }}
+                                    style={{ fontSize: "0.8rem", color: "var(--m-muted)", marginBottom: award.description ? "0.75rem" : 0 }}
                                 >
                                     {award.issuer}
                                 </div>
-                                <p style={{ fontSize: "0.9rem", color: "var(--m-muted)", margin: 0, lineHeight: 1.6 }}>
-                                    {renderAwardDescription(award.description)}
-                                </p>
+                                {award.description && (
+                                    <p style={{ fontSize: "0.9rem", color: "var(--m-muted)", margin: 0, lineHeight: 1.6 }}>
+                                        {renderAwardDescription(award.description)}
+                                    </p>
+                                )}
                             </motion.div>
                         </div>
                     ))}

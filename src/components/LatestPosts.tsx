@@ -15,7 +15,7 @@ const LatestPosts: React.FC<LatestPostsProps> = ({ posts }) => {
         <section id="insights" style={{ padding: "clamp(3.5rem, 7vw, 5rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
                 <SectionHeader
-                    number="07"
+                    number="08"
                     tag="BUILD//LOG"
                     title="Latest from the blog"
                     subtitle="Engineering notes from building production AI agents, full-stack Next.js systems, and high-throughput databases."

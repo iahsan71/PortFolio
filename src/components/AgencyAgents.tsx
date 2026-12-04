@@ -49,7 +49,7 @@ const AgencyAgents: React.FC = () => {
         >
             <div className="editorial-container">
                 <SectionHeader
-                    number="01.5"
+                    number="01"
                     tag="AGENCY SOLUTIONS"
                     title="AI agents for marketing agencies"
                     subtitle="Autonomous AI workflows engineered to eliminate manual bottlenecks, capture every lead, and automate weekly client reporting."

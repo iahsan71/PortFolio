@@ -27,9 +27,9 @@ const Skills: React.FC = () => {
     return (
         <section id="skills" style={{ padding: "clamp(4rem, 8vw, 6rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
-                {/* Reference Section Header: 02 —— SKILLS */}
+                {/* Reference Section Header: 03 —— SKILLS */}
                 <SectionHeader
-                    number="02"
+                    number="03"
                     tag="SKILLS"
                     title="Skills"
                     subtitle="A curated overview of languages, frameworks, databases, and AI tooling I use daily in production."

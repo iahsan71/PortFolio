@@ -52,9 +52,9 @@ const Experience: React.FC = () => {
     return (
         <section id="experience" style={{ padding: "clamp(4rem, 8vw, 6rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
-                {/* Reference Section Header: 03 —— EXPERIENCE */}
+                {/* Reference Section Header: 04 —— EXPERIENCE */}
                 <SectionHeader
-                    number="03"
+                    number="04"
                     tag="EXPERIENCE"
                     title="Experience"
                     subtitle="My professional roles across software leadership, client architectures, and independent deliveries."

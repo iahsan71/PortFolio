@@ -42,7 +42,7 @@ const MoreFromMe: React.FC = () => {
         <section id="more" style={{ padding: "clamp(3rem, 6vw, 4.5rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
                 <SectionHeader
-                    number="07.5"
+                    number="09"
                     tag="ECOSYSTEM"
                     title="More from me"
                     subtitle="Companion sites, engineering publications, and free developer tools maintained alongside client work."

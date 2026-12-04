@@ -120,6 +120,35 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
 
     const isStructuredCaseStudy = Boolean(project.summaryParagraph);
 
+    const structuredTags = (() => {
+        let idx = 0;
+        const next = (show: boolean, label: string) =>
+            show ? `${String(++idx).padStart(2, "0")} · ${label}` : "";
+        return {
+            summary: next(true, "SUMMARY"),
+            role: next(Boolean(project.roleOwnership), "MY ROLE"),
+            problem: next(Boolean(project.problem), "PROBLEM"),
+            whatIBuilt: next(Boolean(project.whatIBuilt && project.whatIBuilt.length > 0), "WHAT I BUILT"),
+            architecture: next(Boolean(project.architectureDiagram), "ARCHITECTURE"),
+            result: next(Boolean(project.verifiedResults && project.verifiedResults.length > 0), "RESULT"),
+            stack: next(Boolean(project.technologies && project.technologies.length > 0), "STACK"),
+            lessons: next(Boolean(project.lessons && project.lessons.length > 0), "LESSONS"),
+            faq: next(Boolean(project.faqs && project.faqs.length > 0), "FAQ")
+        };
+    })();
+
+    const legacyTags = (() => {
+        let idx = 0;
+        const next = (show: boolean, label: string) =>
+            show ? `${String(++idx).padStart(2, "0")} · ${label}` : "";
+        return {
+            overview: next(true, "OVERVIEW"),
+            capabilities: next(true, "CAPABILITIES"),
+            architecture: next(true, "ARCHITECTURE & TECH STACK"),
+            challenges: next(project.challenges.length > 0, "CHALLENGES & OVERCOMING BOTTLENECKS")
+        };
+    })();
+
     return (
         <div className="App">
             <script
@@ -290,7 +319,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                             <section aria-labelledby="section-summary">
                                 <div className="m-section-tag">
                                     <span className="m-tag-accent" />
-                                    <span>01 · SUMMARY</span>
+                                    <span>{structuredTags.summary}</span>
                                 </div>
                                 <h2 id="section-summary" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.85rem" }}>
                                     Product Overview
@@ -305,7 +334,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-role">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>02 · MY ROLE</span>
+                                        <span>{structuredTags.role}</span>
                                     </div>
                                     <h2 id="section-role" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.85rem" }}>
                                         Role &amp; Ownership
@@ -323,7 +352,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-problem">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>03 · PROBLEM</span>
+                                        <span>{structuredTags.problem}</span>
                                     </div>
                                     <h2 id="section-problem" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.85rem" }}>
                                         The Engineering Problem
@@ -341,7 +370,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-built">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>04 · WHAT I BUILT</span>
+                                        <span>{structuredTags.whatIBuilt}</span>
                                     </div>
                                     <h2 id="section-built" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                         What I Built
@@ -368,7 +397,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-architecture">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>05 · ARCHITECTURE</span>
+                                        <span>{structuredTags.architecture}</span>
                                     </div>
                                     <h2 id="section-architecture" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                         System Architecture
@@ -411,7 +440,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-result">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>06 · RESULT</span>
+                                        <span>{structuredTags.result}</span>
                                     </div>
                                     <h2 id="section-result" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                         Measured Results &amp; Verification
@@ -447,7 +476,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-stack">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>07 · STACK</span>
+                                        <span>{structuredTags.stack}</span>
                                     </div>
                                     <h2 id="section-stack" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                         Technology Stack
@@ -478,7 +507,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-lessons">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>08 · LESSONS</span>
+                                        <span>{structuredTags.lessons}</span>
                                     </div>
                                     <h2 id="section-lessons" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                         Lessons Learned
@@ -498,7 +527,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <section aria-labelledby="section-faq">
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>09 · FAQ</span>
+                                        <span>{structuredTags.faq}</span>
                                     </div>
                                     <h2 id="section-faq" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                         Frequently Asked Questions
@@ -552,7 +581,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                             <div>
                                 <div className="m-section-tag">
                                     <span className="m-tag-accent" />
-                                    <span>01 · OVERVIEW</span>
+                                    <span>{legacyTags.overview}</span>
                                 </div>
                                 <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                     Project Background &amp; Mission
@@ -595,7 +624,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                             <div>
                                 <div className="m-section-tag">
                                     <span className="m-tag-accent" />
-                                    <span>02 · CAPABILITIES</span>
+                                    <span>{legacyTags.capabilities}</span>
                                 </div>
                                 <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.25rem" }}>
                                     Key System Capabilities
@@ -613,7 +642,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                             <div>
                                 <div className="m-section-tag">
                                     <span className="m-tag-accent" />
-                                    <span>03 · ARCHITECTURE &amp; TECH STACK</span>
+                                    <span>{legacyTags.architecture}</span>
                                 </div>
                                 <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
                                     Technical Implementation
@@ -639,7 +668,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 <div>
                                     <div className="m-section-tag">
                                         <span className="m-tag-accent" />
-                                        <span>04 · CHALLENGES &amp; OVERCOMING BOTTLENECKS</span>
+                                        <span>{legacyTags.challenges}</span>
                                     </div>
                                     <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.25rem" }}>
                                         Engineering Hurdles Solved

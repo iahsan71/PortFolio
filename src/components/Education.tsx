@@ -10,9 +10,9 @@ const Education: React.FC = () => {
     return (
         <section id="education" style={{ padding: "clamp(3.5rem, 7vw, 5rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
-                {/* Reference Section Header: 06 —— EDUCATION */}
+                {/* Reference Section Header: 07 —— EDUCATION */}
                 <SectionHeader
-                    number="06"
+                    number="07"
                     tag="EDUCATION"
                     title="Education"
                     subtitle="Academic degree in Computer Science from Virtual University of Pakistan and language proficiencies."

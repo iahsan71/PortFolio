@@ -15,9 +15,9 @@ const Projects: React.FC = () => {
     return (
         <section id="projects" style={{ padding: "clamp(4rem, 8vw, 6rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
-                {/* Reference Section Header: 04 —— PROJECTS */}
+                {/* Reference Section Header: 05 —— PROJECTS */}
                 <SectionHeader
-                    number="04"
+                    number="05"
                     tag="PROJECTS"
                     title="Projects"
                     subtitle="Featured full-stack web applications, AI platforms, and marketplaces shipped to production."

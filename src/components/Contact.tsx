@@ -71,7 +71,7 @@ const Contact: React.FC = () => {
         <section id="contact" style={{ padding: "clamp(4rem, 8vw, 6rem) 1rem clamp(3rem, 6vw, 5rem)", position: "relative" }}>
             <div className="editorial-container">
                 <SectionHeader
-                    number="09"
+                    number="11"
                     tag="CONTACT"
                     title="Contact"
                     subtitle="Have a project in mind, an engineering role, or a technical inquiry? Send a direct note below."

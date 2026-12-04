@@ -52,9 +52,9 @@ const About: React.FC = () => {
     return (
         <section id="about" style={{ padding: "clamp(4rem, 8vw, 6rem) 1rem", position: "relative" }}>
             <div className="editorial-container">
-                {/* Reference Section Header: 01 —— ABOUT */}
+                {/* Reference Section Header: 02 —— ABOUT */}
                 <SectionHeader
-                    number="01"
+                    number="02"
                     tag="ABOUT"
                     title="About"
                     subtitle="A look into my development philosophy, daily engineering practices, and core strengths."

@@ -8,7 +8,7 @@ const FAQ: React.FC = () => {
         <section id="faq" style={{ padding: "clamp(3.5rem, 7vw, 5rem) 1rem", position: "relative" }}>
             <div className="editorial-container-narrow">
                 <SectionHeader
-                    number="08"
+                    number="10"
                     tag="COMMON INQUIRIES"
                     title="Frequently Asked Questions"
                     subtitle="Clear answers regarding technical capabilities, project ownership, availability, and engineering practices."

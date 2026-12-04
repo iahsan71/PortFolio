@@ -189,11 +189,11 @@ export const projectsData: Project[] = [
         technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "Tailwind CSS", "Framer Motion"],
         problem: "Customer service teams needed an automated way to handle customer bookings, orders, and FAQs around the clock without manual ticket triage bottlenecks, disconnected web and WhatsApp messaging channels, slow aggregation queries on high-load datasets, or unrefreshing dashboards.",
         whatIBuilt: [
-            "AI chatbot workflows automating 24/7 customer interactions for bookings, orders, lead qualification, and FAQs.",
-            "WhatsApp webhook integration supporting automated customer messaging, appointment scheduling, and dispatch.",
-            "Model Context Protocol (MCP) server connecting AI agents securely to internal tools, APIs, and data sources.",
-            "Real-time WebSocket (Socket.io) telemetry dashboards streaming live metrics and ticket routing state without manual page refreshes.",
-            "JWT sessions, RBAC endpoint guards, and MongoDB compound indexes reducing high-load aggregation query latency."
+            "AI chatbot workflows automating 24/7 customer interactions for bookings, orders, lead qualification, and FAQs; tested booking and order workflows, response accuracy, and task completion rates.",
+            "WhatsApp webhook integration supporting automated customer messaging, appointment scheduling, and dispatch; tested message delivery, scheduling accuracy, and webhook response handling.",
+            "Model Context Protocol (MCP) server providing unified AI-agent access to tools, APIs, and internal data; tested tool discovery, execution success, API responses, and error handling.",
+            "Real-time WebSocket (Socket.io) telemetry dashboards delivering live updates without manual page refreshes; tested event delivery latency, connection stability, and update frequency.",
+            "JWT sessions and role-based access control (RBAC) across protected internal endpoints alongside MongoDB compound indexes; tested JWT validation, token expiration, role permissions, and unauthorized access attempts."
         ],
         solution: "Built AI chatbots, WhatsApp integrations, MCP server tooling, Socket.io real-time telemetry dashboards, JWT/RBAC security, and MongoDB compound indexing across a unified Next.js and Express architecture.",
         architecture: "Modular multi-tier stack with Next.js/React on the client, Node.js/Express REST APIs with JWT/RBAC, Socket.io WebSocket rooms, WhatsApp & MCP agent integrations, and MongoDB compound-indexed collections.",
@@ -218,34 +218,9 @@ export const projectsData: Project[] = [
                 claim: "MongoDB compound indexing",
                 baselineAndResult: "Up to 45% reduction in aggregation query latency",
                 howMeasured: "Compared MongoDB aggregation execution times before and after compound indexing using the same dataset and queries."
-            },
-            {
-                claim: "AI chatbot for bookings and orders",
-                baselineAndResult: "24/7 automated customer interactions for bookings, orders, and FAQs",
-                howMeasured: "Evaluated successful booking/order workflows, response accuracy, and task completion rates."
-            },
-            {
-                claim: "WhatsApp integration",
-                baselineAndResult: "Automated messaging and scheduling through WhatsApp",
-                howMeasured: "Tested message delivery, scheduling accuracy, and webhook response handling."
-            },
-            {
-                claim: "MCP server",
-                baselineAndResult: "Unified AI-agent access to tools, APIs, and internal data",
-                howMeasured: "Validated tool discovery, execution success, API responses, and error handling."
-            },
-            {
-                claim: "Real-time WebSocket dashboards",
-                baselineAndResult: "Live telemetry updates without manual page refreshes",
-                howMeasured: "Measured event delivery latency, connection stability, and update frequency."
-            },
-            {
-                claim: "JWT sessions and RBAC",
-                baselineAndResult: "Role-based access control across protected internal endpoints",
-                howMeasured: "Tested JWT validation, token expiration, role permissions, and unauthorized access attempts."
             }
         ],
-        results: "Up to 45% reduction in MongoDB aggregation query latency alongside 24/7 AI chatbot, WhatsApp, MCP, WebSocket telemetry, and JWT/RBAC capabilities.",
+        results: "Up to 45% reduction in MongoDB aggregation query latency compared across the same dataset and queries.",
         faqs: [
             {
                 question: "What does NextAssist AI automate for businesses?",
@@ -289,7 +264,7 @@ export const projectsData: Project[] = [
             "React.js and Next.js frontend interfaces integrated with backend REST APIs for resume parsing and job-fit scoring.",
             "Interactive recruiting pipeline boards enabling hiring teams to track applicants across screening and interview stages.",
             "Team collaboration evaluation scorecards and structured candidate profile comments.",
-            "JWT sessions and role-based access protection securing internal recruiting endpoints."
+            "JWT sessions and role-based access control (RBAC) across protected internal endpoints; tested JWT validation, token expiration, role permissions, and unauthorized access attempts."
         ],
         solution: "Built a unified recruitment interface integrating resume parsing, candidate fit scoring, drag-and-drop review pipelines, and protected JWT/RBAC session endpoints.",
         architecture: "React 18 and Next.js frontend connected to an Express/Node.js REST API layer and MongoDB document store with JWT authentication.",
@@ -308,14 +283,8 @@ export const projectsData: Project[] = [
             "Team collaboration comments and candidate rating scorecards"
         ],
         challenges: [],
-        verifiedResults: [
-            {
-                claim: "JWT sessions and RBAC",
-                baselineAndResult: "Role-based access control across protected internal endpoints",
-                howMeasured: "Tested JWT validation, token expiration, role permissions, and unauthorized access attempts."
-            }
-        ],
-        results: "Delivered protected JWT/RBAC recruiting workspaces alongside candidate resume parsing, job-fit scoring, and pipeline collaboration.",
+        verifiedResults: [],
+        results: "",
         faqs: [
             {
                 question: "What is my role on the Nexa hiring platform?",
@@ -537,7 +506,7 @@ export const awardsData: Award[] = [
         year: "2024",
         title: "Top Rated Full-Stack Developer",
         issuer: "Independent Freelance Network",
-        description: "Achieved consistent 100% project completion rate and 5-star client ratings across MERN stack deliveries."
+        description: ""
     },
     {
         year: "2023",
