@@ -1,10 +1,36 @@
-# Ahsan Afzal Portfolio
+# Ahsan Afzal — Full Stack AI Engineer
 
-This is the portfolio website of Ahsan Afzal, a Full Stack AI Developer.
+> Portfolio of Ahsan Afzal: Full Stack AI Developer & MERN Engineer building AI chatbots, WhatsApp automations, MCP servers, and production web applications.
 
-## About
-Ahsan Afzal is a results-driven Full Stack AI Developer specializing in building high-performance full-stack web applications, AI chatbots, WhatsApp automations, and MCP servers with React, Next.js, Node.js, Express, and MongoDB.
+## Who I Am
+- **Name:** Ahsan Afzal
+- **Role:** Full Stack AI Engineer / Full Stack AI Developer (MERN)
+- **Experience:** 3+ years (Jan 2022 – Present across freelance client work and NextPak Agile Solutions)
+- **Current Organization:** NextPak Agile Solutions (https://nextpak.org)
+- **Education:** Bachelor of Science in Computer Science (BS CS), Virtual University of Pakistan (2023 – 2027 Expected)
+- **Location:** Pakistan (UTC+5)
+- **Canonical Website:** https://www.ahsanafzal.com/
+- **Contact:** imahsan000@gmail.com | +92 349 3082202 (WhatsApp: https://wa.me/923493082202)
 
-## Links
-- [Main Site](https://www.ahsanafzal.com)
-- [GitHub](https://github.com/iahsan71)
+## What I Build
+- **AI Chatbots & Agents:** Production customer support, automated ticket triage, lead qualification, and agency reporting workflows.
+- **WhatsApp Cloud API Integrations:** Messaging webhooks, verification handshakes, booking flows, and automated customer communication.
+- **Model Context Protocol (MCP) Servers:** TypeScript and Node.js servers connecting AI models securely to internal APIs, databases, and tools.
+- **Full-Stack Web Applications:** End-to-end systems built with React.js, Next.js 14, TypeScript, Node.js, Express.js, Socket.io, MongoDB, and Firebase.
+
+## Projects
+- **NextAssist AI** (Company Project): Enterprise ticket routing and business automation platform with Socket.io real-time updates and RBAC — https://www.ahsanafzal.com/work/nextassist-ai/ (Live: https://nextassistai.nextpak.org/)
+- **Nexa** (Company Project): Candidate screening and applicant tracking system with interview pipelines and resume parsing — https://www.ahsanafzal.com/work/nexa/ (Live: https://trynexa.com/)
+- **Tealpot** (Company Project): On-demand local services marketplace connecting homeowners with verified professionals — https://www.ahsanafzal.com/work/tealpot/ (Live: https://tealpot.com/)
+- **Vootee** (Company Project): Real-time digital polling and voting platform with live SVG tally visualizations and Redis de-duplication — https://www.ahsanafzal.com/work/vootee/ (Live: https://vootee.com/)
+- **Lord's Hub** (Client Project): Gaming marketplace for Lords Mobile accounts, gems, and automated bot services — https://www.ahsanafzal.com/work/lordshub/ (Live: https://lordshub.store)
+- **Editorial Developer Portfolio** (Personal Project): Next.js 14 portfolio featuring keyboard command palette, logic games, and structured SEO — https://www.ahsanafzal.com/work/developer-portfolio/ (Repo: https://github.com/iahsan71/PortFolio)
+- **DEV//REALITY** (Personal Project): Free AI developer profile and portfolio assessment inspecting public GitHub repositories and portfolio performance — https://devreality.ahsanafzal.com
+- **API Radar** (Personal Project): Free verified public API directory with live availability, CORS, HTTPS, latency probes, and an AI idea-to-API-stack tool — https://apis.ahsanafzal.com
+
+## Companion Sites & Developer Profiles
+- **Engineering Blog (BUILD//LOG):** https://blogs.ahsanafzal.com
+- **DEV//REALITY (AI Developer Profile Check):** https://devreality.ahsanafzal.com
+- **API Radar (Verified Free API Directory):** https://apis.ahsanafzal.com
+- **GitHub:** https://github.com/iahsan71
+- **LinkedIn:** https://www.linkedin.com/in/dev-ahsanafzal/

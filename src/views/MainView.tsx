@@ -12,6 +12,7 @@ import Projects from "../components/Projects";
 import Awards from "../components/Awards";
 import Education from "../components/Education";
 import LatestPosts from "../components/LatestPosts";
+import MoreFromMe from "../components/MoreFromMe";
 import FAQ from "../components/FAQ";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
@@ -51,6 +52,7 @@ const MainView: React.FC<MainViewProps> = ({ latestPosts }) => {
                 <Awards />
                 <Education />
                 <LatestPosts posts={latestPosts} />
+                <MoreFromMe />
                 <FAQ />
                 <Contact />
             </main>

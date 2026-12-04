@@ -1,63 +1,103 @@
 import { MetadataRoute } from "next";
+import { execSync } from "child_process";
+import fs from "fs";
+import path from "path";
 import { projectsData } from "../data/portfolioData";
+
+function getLastModified(files: string[], fallbackIso: string): Date {
+    for (const relPath of files) {
+        try {
+            const gitDate = execSync(`git log -1 --format=%cI -- "${relPath}"`, {
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "ignore"]
+            }).trim();
+            if (gitDate) {
+                const parsed = new Date(gitDate);
+                if (!Number.isNaN(parsed.getTime())) return parsed;
+            }
+        } catch {
+            // Fall through to filesystem mtime or explicit content date on shallow CI clones
+        }
+    }
+
+    for (const relPath of files) {
+        try {
+            const absPath = path.join(process.cwd(), relPath);
+            if (fs.existsSync(absPath)) {
+                return fs.statSync(absPath).mtime;
+            }
+        } catch {
+            // Ignore stat errors
+        }
+    }
+
+    return new Date(fallbackIso);
+}
+
+const PROJECT_LAST_MODIFIED: Record<string, string> = {
+    "nextassist-ai": "2026-12-03T17:20:00.000Z",
+    "nexa": "2026-11-30T17:26:40.000Z",
+    "tealpot": "2026-11-30T17:26:40.000Z",
+    "vootee": "2026-11-30T17:26:40.000Z",
+    "lordshub": "2026-12-04T09:00:00.000Z",
+    "developer-portfolio": "2026-12-04T09:00:00.000Z",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = "https://www.ahsanafzal.com";
-    // Signal search engines that the site content was refreshed
-    const siteLastModified = new Date("2026-11-24T00:00:00.000Z");
 
     const staticRoutes: MetadataRoute.Sitemap = [
         {
             url: `${baseUrl}/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/page.tsx", "src/views/MainView.tsx"], "2026-12-04T09:00:00.000Z"),
             changeFrequency: "weekly",
             priority: 1.0,
         },
         {
             url: `${baseUrl}/about/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/about/page.tsx"], "2026-12-04T09:00:00.000Z"),
             changeFrequency: "monthly",
             priority: 0.85,
         },
         {
             url: `${baseUrl}/work/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/components/WorkView.tsx", "src/app/work/page.tsx"], "2026-12-04T09:00:00.000Z"),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${baseUrl}/games/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/games/page.tsx"], "2026-11-21T11:19:42.000Z"),
             changeFrequency: "weekly",
             priority: 0.85,
         },
         {
             url: `${baseUrl}/games/zip/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/games/zip/page.tsx"], "2026-11-21T11:19:42.000Z"),
             changeFrequency: "monthly",
             priority: 0.75,
         },
         {
             url: `${baseUrl}/games/signal/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/games/signal/page.tsx"], "2026-11-21T11:19:42.000Z"),
             changeFrequency: "monthly",
             priority: 0.75,
         },
         {
             url: `${baseUrl}/games/flood/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/games/flood/page.tsx"], "2026-11-21T11:19:42.000Z"),
             changeFrequency: "monthly",
             priority: 0.75,
         },
         {
             url: `${baseUrl}/games/merge/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/games/merge/page.tsx"], "2026-11-21T11:19:42.000Z"),
             changeFrequency: "monthly",
             priority: 0.75,
         },
         {
             url: `${baseUrl}/games/mines/`,
-            lastModified: siteLastModified,
+            lastModified: getLastModified(["src/app/games/mines/page.tsx"], "2026-11-21T11:19:42.000Z"),
             changeFrequency: "monthly",
             priority: 0.75,
         },
@@ -65,11 +105,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const projectRoutes: MetadataRoute.Sitemap = projectsData.map((project) => ({
         url: `${baseUrl}/work/${project.slug}/`,
-        lastModified: siteLastModified,
+        lastModified: new Date(PROJECT_LAST_MODIFIED[project.slug] || "2026-11-30T17:26:40.000Z"),
         changeFrequency: "monthly",
         priority: 0.8,
     }));
 
     return [...staticRoutes, ...projectRoutes];
 }
-

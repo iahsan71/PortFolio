@@ -39,10 +39,9 @@ export const personalInfo: PersonalInfo = {
     linkedin: "https://www.linkedin.com/in/dev-ahsanafzal/",
     formspreeEndpoint: "https://formspree.io/f/xzzbojvp",
     stats: [
-        { value: "3+", numeric: 3, suffix: "+", label: "Years Experience", description: "Delivering production-grade full-stack web software" },
-        { value: "25+", numeric: 25, suffix: "+", label: "Projects Completed", description: "From enterprise platforms to SaaS products" },
-        { value: "30+", numeric: 30, suffix: "+", label: "Technologies Mastered", description: "Across modern frontend, backend, databases, and AI tooling" },
-        { value: "15+", numeric: 15, suffix: "+", label: "Clients Served", description: "International clients and agile product teams" },
+        { value: "3+ years", numeric: 3, suffix: "+ years", label: "Years Experience", description: "Building full-stack web apps and AI products since Jan 2022" },
+        { value: "8", numeric: 8, suffix: "", label: "Shipped Projects", description: "6 case studies and 2 live AI developer tools featured on /work" },
+        { value: "35", numeric: 35, suffix: "", label: "Technologies Listed", description: "Unique skills across AI engineering, React, Next.js, Node.js, and MongoDB" },
     ]
 };
 
@@ -335,7 +334,7 @@ export const projectsData: Project[] = [
         featured: true,
         projectNumber: "05",
         ownership: "Client Project",
-        liveUrl: "https://lordshub.com",
+        liveUrl: "https://lordshub.store",
         githubUrl: "https://github.com/iahsan71",
         client: "Lordhub (Client Project)",
         timeline: "2023 — 2024",

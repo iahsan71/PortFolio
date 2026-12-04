@@ -82,7 +82,8 @@ const Projects: React.FC = () => {
                                 <div className="m-project-body">
                                     <h3 className="m-project-title d-flex align-items-center gap-2">
                                         <Link
-                                            href={`/work/${project.slug}`}
+                                            href={`/work/${project.slug}/`}
+                                            aria-label={`View ${project.title} case study`}
                                             style={{ color: "inherit", textDecoration: "none" }}
                                         >
                                             {project.title}
@@ -125,7 +126,8 @@ const Projects: React.FC = () => {
                                     <div className="d-flex justify-content-between align-items-center pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)", marginTop: "auto" }}>
                                         <div className="d-flex align-items-center gap-2">
                                             <Link
-                                                href={`/work/${project.slug}`}
+                                                href={`/work/${project.slug}/`}
+                                                aria-label={`View ${project.title} case study`}
                                                 className="m-project-btn-cta"
                                             >
                                                 <span>EXPLORE</span>
@@ -136,6 +138,7 @@ const Projects: React.FC = () => {
                                                     href={project.liveUrl}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
+                                                    aria-label={`Open ${project.title} live website`}
                                                     className="m-project-link font-mono-m"
                                                     style={{ fontSize: "0.775rem", padding: "0.4rem 0.6rem" }}
                                                 >

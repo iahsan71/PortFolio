@@ -254,6 +254,7 @@ export default function WorkView() {
                                                 <h3 className="m-project-title d-flex align-items-center gap-2">
                                                     <Link
                                                         href={`/work/${project.slug}/`}
+                                                        aria-label={`View ${project.title} case study`}
                                                         style={{ color: "inherit", textDecoration: "none" }}
                                                     >
                                                         {project.title}
@@ -297,6 +298,7 @@ export default function WorkView() {
                                                     <div className="d-flex align-items-center gap-2">
                                                         <Link
                                                             href={`/work/${project.slug}/`}
+                                                            aria-label={`View ${project.title} case study`}
                                                             className="m-project-btn-cta"
                                                         >
                                                             <span>EXPLORE</span>
@@ -307,6 +309,7 @@ export default function WorkView() {
                                                                 href={project.liveUrl}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
+                                                                aria-label={`Open ${project.title} live website`}
                                                                 className="m-project-link font-mono-m"
                                                                 style={{ fontSize: "0.775rem", padding: "0.4rem 0.6rem" }}
                                                             >
@@ -431,6 +434,7 @@ export default function WorkView() {
                                                         href="https://devreality.ahsanafzal.com"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
+                                                        aria-label="Open DEV//REALITY live tool"
                                                         className="m-project-btn-cta"
                                                     >
                                                         <span>OPEN TOOL</span>
@@ -552,6 +556,7 @@ export default function WorkView() {
                                                         href="https://apis.ahsanafzal.com"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
+                                                        aria-label="Open API Radar live directory"
                                                         className="m-project-btn-cta"
                                                     >
                                                         <span>OPEN DIRECTORY</span>

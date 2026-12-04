@@ -737,12 +737,48 @@
 /* Stats Section Grid */
 .m-stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   gap: 1.25rem;
 
   @media (min-width: 768px) {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
+  }
+}
+
+/* Native FAQ <details> Styling */
+.m-faq-details {
+  border: 1px solid var(--m-border);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &[open] {
+    border-color: var(--m-accent);
+  }
+
+  > summary {
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .m-faq-chevron {
+    color: var(--m-dim);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+  }
+
+  .m-faq-icon {
+    color: var(--m-dim);
+    transition: color 0.2s ease;
+  }
+
+  &[open] .m-faq-chevron {
+    transform: rotate(180deg);
+    color: var(--m-accent);
+  }
+
+  &[open] .m-faq-icon {
+    color: var(--m-accent);
   }
 }
 
@@ -1273,8 +1309,8 @@ body.light-theme {
   }
 
   .m-stats-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 0.65rem !important;
+    grid-template-columns: repeat(1, 1fr) !important;
+    gap: 0.75rem !important;
   }
 
   .m-stat-box {

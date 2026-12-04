@@ -89,7 +89,16 @@ export default function AboutPage() {
                             I build AI-powered products, including chatbots, WhatsApp integrations and MCP servers, on top of a solid MERN foundation. I use Cursor, Claude Code, Antigravity and Kiro in my daily workflow.
                         </p>
                         <p>
-                            I am a results-driven <strong style={{ color: "var(--m-text)" }}>Full Stack AI Developer</strong> based in Pakistan with over 3 years of hands-on software development experience. Currently at <strong style={{ color: "var(--m-text)" }}>{personalInfo.company}</strong>, I architect and build resilient web applications from the database schema up to the user-facing interface.
+                            I am a results-driven <strong style={{ color: "var(--m-text)" }}>Full Stack AI Developer</strong> based in Pakistan with over 3 years of hands-on software development experience. Currently at{" "}
+                            <a
+                                href={personalInfo.companyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ color: "var(--m-text)", fontWeight: 700, textDecoration: "underline", textDecorationStyle: "dotted", textUnderlineOffset: "3px" }}
+                            >
+                                {personalInfo.company}
+                            </a>
+                            , I architect and build resilient web applications from the database schema up to the user-facing interface.
                         </p>
                         <p>
                             My engineering journey began with an insatiable curiosity for how internet platforms operate at scale. Over the years, I&apos;ve transformed that passion into delivering mission-critical applications: business automation engines with AI ticket routing (<strong style={{ color: "var(--m-text)" }}>NextAssist AI</strong>), candidate screening suites (<strong style={{ color: "var(--m-text)" }}>Nexa</strong>), and high-traffic consumer marketplaces (<strong style={{ color: "var(--m-text)" }}>Tealpot</strong> and <strong style={{ color: "var(--m-text)" }}>Lordhub</strong>).

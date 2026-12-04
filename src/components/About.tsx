@@ -62,7 +62,16 @@ const About: React.FC = () => {
                                 I build AI-powered products, including chatbots, WhatsApp integrations and MCP servers, on top of a solid MERN foundation. I use Cursor, Claude Code, Antigravity and Kiro in my daily workflow.
                             </p>
                             <p>
-                                I&apos;m <strong style={{ color: "var(--m-text)" }}>{personalInfo.name}</strong>, a Full Stack AI Developer at <strong style={{ color: "var(--m-text)" }}>{personalInfo.company}</strong> with over 3 years of hands-on experience delivering production web platforms.
+                                I&apos;m <strong style={{ color: "var(--m-text)" }}>{personalInfo.name}</strong>, a Full Stack AI Developer at{" "}
+                                <a
+                                    href={personalInfo.companyUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ color: "var(--m-text)", fontWeight: 700, textDecoration: "underline", textDecorationStyle: "dotted", textUnderlineOffset: "3px" }}
+                                >
+                                    {personalInfo.company}
+                                </a>{" "}
+                                with over 3 years of hands-on experience delivering production web platforms.
                             </p>
                             <p>
                                 I specialize in building end-to-end architectures—from schema design and aggregation pipelines in MongoDB to secure RESTful Express/Node backends and highly responsive, accessible React/Next.js client applications.

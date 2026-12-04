@@ -38,23 +38,6 @@ export const metadata: Metadata = {
         template: "%s | Ahsan Afzal"
     },
     description: "Full Stack AI Engineer with 3+ years of experience building AI chatbots, WhatsApp automations, MCP servers, and Next.js web apps.",
-    keywords: [
-        "Ahsan Afzal",
-        "Full Stack AI Developer",
-        "AI Developer",
-        "AI Chatbot Developer",
-        "WhatsApp Integration",
-        "MCP Server",
-        "MERN Stack Developer",
-        "Full Stack Developer in Pakistan",
-        "Senior React Developer",
-        "Next.js Developer",
-        "Node.js Backend Engineer",
-        "TypeScript Engineer",
-        "MongoDB Aggregation Pipelines",
-        "REST API Architect",
-        "NextPak Agile Solutions"
-    ],
     authors: [{ name: "Ahsan Afzal", url: "https://www.ahsanafzal.com" }],
     creator: "Ahsan Afzal",
     alternates: {
@@ -110,13 +93,17 @@ const personJsonLd = {
     "@type": "Person",
     "@id": "https://www.ahsanafzal.com/#person",
     "name": "Ahsan Afzal",
-    "jobTitle": "Full Stack AI Developer",
+    "jobTitle": "Full Stack AI Engineer",
     "worksFor": {
         "@type": "Organization",
         "name": "NextPak Agile Solutions",
         "url": "https://nextpak.org"
     },
-    "url": "https://www.ahsanafzal.com/",
+    "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Virtual University of Pakistan"
+    },
+    "url": "https://www.ahsanafzal.com",
     "image": "https://www.ahsanafzal.com/og-image.png",
     "email": personalInfo.email,
     "telephone": personalInfo.phone,
@@ -124,30 +111,19 @@ const personJsonLd = {
         "@type": "PostalAddress",
         "addressCountry": personalInfo.location
     },
-    "description": "Full Stack AI Developer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN/Next.js foundation.",
+    "description": "Full Stack AI Engineer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN and Next.js foundation.",
     "sameAs": [
-        "https://www.linkedin.com/in/dev-ahsanafzal/",
         "https://github.com/iahsan71",
-        "https://dev.to/imahsan71",
-        "https://ahsanafzal.hashnode.dev",
-        "https://www.youtube.com/@dailydecode71",
-        "https://blogs.ahsanafzal.com",
-        "https://devreality.ahsanafzal.com",
-        "https://apis.ahsanafzal.com"
+        "https://www.linkedin.com/in/dev-ahsanafzal"
     ],
     "knowsAbout": [
-        "Full-Stack AI Development",
-        "AI Chatbot Development",
-        "WhatsApp Integrations & Automations",
-        "Model Context Protocol (MCP) Servers",
-        "Full-Stack Web Development",
-        "MERN Stack (MongoDB, Express, React, Node.js)",
-        "Next.js 14 App Router",
-        "TypeScript",
-        "RESTful API Architecture",
-        "Real-time WebSockets (Socket.io)",
-        "MongoDB Aggregation Pipelines & Compound Indexing",
-        "Web Performance Optimization & Technical SEO"
+        "React",
+        "Next.js",
+        "Node.js",
+        "MongoDB",
+        "AI agents",
+        "MCP servers",
+        "WhatsApp automation"
     ]
 };
 

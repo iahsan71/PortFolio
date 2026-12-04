@@ -157,9 +157,7 @@ const AgencyAgents: React.FC = () => {
                     </div>
 
                     <a
-                        href={personalInfo.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="#contact"
                         className="m-btn-primary flex-shrink-0"
                         style={{ whiteSpace: "nowrap" }}
                     >

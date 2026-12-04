@@ -114,6 +114,7 @@ const Hero: React.FC = () => {
                         >
                             {personalInfo.name}
                         </span>
+                        {" "}
                         <span
                             className="font-mono-m d-flex align-items-center"
                             style={{
@@ -367,7 +368,7 @@ const Hero: React.FC = () => {
                         </a>
                         <span style={{ color: "var(--m-border-strong)" }}>·</span>
                         <a
-                            href="https://lordshub.com"
+                            href="https://lordshub.store"
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{ color: "var(--m-text)", textDecoration: "none", fontWeight: 600, borderBottom: "1px dotted var(--m-border-strong)" }}
