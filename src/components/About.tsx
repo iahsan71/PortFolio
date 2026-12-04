@@ -10,7 +10,7 @@ import SectionHeader from "./SectionHeader";
 interface Pillar {
     icon: React.ReactNode;
     title: string;
-    description: string;
+    description: React.ReactNode;
 }
 
 const About: React.FC = () => {
@@ -23,7 +23,19 @@ const About: React.FC = () => {
         {
             icon: <Database size={20} />,
             title: "Database Performance",
-            description: "Designing aggregation pipelines, compound indexing, and reducing query latency by up to 45%."
+            description: (
+                <>
+                    Designing aggregation pipelines, compound indexing, and reducing query latency{" "}
+                    <Link
+                        href="/work/nextassist-ai/"
+                        aria-label="Read the NextAssist AI case study for MongoDB latency reduction"
+                        style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                    >
+                        by up to 45%
+                    </Link>
+                    .
+                </>
+            )
         },
         {
             icon: <ShieldCheck size={20} />,

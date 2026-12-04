@@ -50,6 +50,22 @@ export interface Experience {
     technologies: string[];
 }
 
+export interface CaseStudyResultItem {
+    claim: string;
+    baselineAndResult: string;
+    howMeasured: string;
+}
+
+export interface CaseStudyFAQ {
+    question: string;
+    answer: string;
+}
+
+export interface CaseStudyArchitectureNode {
+    layer: string;
+    detail: string;
+}
+
 export interface ProjectChallenge {
     challenge: string;
     solution: string;
@@ -65,6 +81,16 @@ export interface Project {
     badge: string;
     shortDescription: string;
     fullDescription: string;
+    summaryParagraph?: string;
+    roleOwnership?: string;
+    whatIBuilt?: string[];
+    architectureDiagram?: {
+        flow: string;
+        layers: CaseStudyArchitectureNode[];
+    };
+    verifiedResults?: CaseStudyResultItem[];
+    lessons?: string[];
+    faqs?: CaseStudyFAQ[];
     image: StaticImageData | string;
     featured: boolean;
     projectNumber: string;

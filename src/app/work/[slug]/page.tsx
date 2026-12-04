@@ -9,13 +9,11 @@ import { personalInfo, projectsData } from "../../../data/portfolioData";
 import {
     ArrowLeft,
     ArrowUpRight,
+    ChevronDown,
     ExternalLink,
     Github,
     CheckCircle2,
-    Layers,
-    Cpu,
-    Calendar,
-    User
+    HelpCircle
 } from "lucide-react";
 
 interface PageProps {
@@ -31,16 +29,16 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
     const project = projectsData.find((p) => p.slug === params.slug);
     if (!project) return { title: "Project Not Found" };
-    
+
     return {
         title: `${project.title} — Case Study`,
-        description: project.shortDescription,
+        description: project.summaryParagraph || project.shortDescription,
         alternates: {
             canonical: `https://www.ahsanafzal.com/work/${project.slug}/`
         },
         openGraph: {
             title: `${project.title} — Case Study | ${personalInfo.name}`,
-            description: project.shortDescription,
+            description: project.summaryParagraph || project.shortDescription,
             url: `https://www.ahsanafzal.com/work/${project.slug}/`,
             type: "article",
             images: [
@@ -55,7 +53,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
         twitter: {
             card: "summary_large_image",
             title: `${project.title} — Case Study | ${personalInfo.name}`,
-            description: project.shortDescription,
+            description: project.summaryParagraph || project.shortDescription,
             images: ["https://www.ahsanafzal.com/og-image.png"]
         }
     };
@@ -65,42 +63,96 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
     const project = projectsData.find((p) => p.slug === params.slug);
     if (!project) notFound();
 
-    // Related projects (other projects)
     const related = projectsData.filter((p) => p.slug !== project.slug).slice(0, 2);
 
-    const projectJsonLd = {
+    const softwareAppJsonLd = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": project.title,
         "applicationCategory": "WebApplication",
         "operatingSystem": "All modern browsers",
         "author": {
-            "@type": "Person",
-            "name": personalInfo.name,
-            "url": "https://www.ahsanafzal.com"
+            "@id": "https://www.ahsanafzal.com/#person"
         },
-        "description": project.shortDescription,
+        "description": project.summaryParagraph || project.shortDescription,
         "url": project.liveUrl || `https://www.ahsanafzal.com/work/${project.slug}/`
     };
+
+    const breadcrumbJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.ahsanafzal.com/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://www.ahsanafzal.com/work/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": project.title,
+                "item": `https://www.ahsanafzal.com/work/${project.slug}/`
+            }
+        ]
+    };
+
+    const faqJsonLd = project.faqs && project.faqs.length > 0
+        ? {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": project.faqs.map((item) => ({
+                "@type": "Question",
+                "name": item.question,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item.answer
+                }
+            }))
+        }
+        : null;
+
+    const isStructuredCaseStudy = Boolean(project.summaryParagraph);
 
     return (
         <div className="App">
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
             />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+            />
+            {faqJsonLd && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+                />
+            )}
+
             <Navbar />
 
             <main style={{ paddingTop: "clamp(5.5rem, 8vw, 7rem)", paddingBottom: "clamp(3.5rem, 6vw, 6rem)" }}>
                 <div className="editorial-container-narrow">
                     {/* Breadcrumb Navigation */}
-                    <div className="d-flex align-items-center gap-2 mb-4 font-mono-m" style={{ fontSize: "clamp(0.7rem, 1.8vw, 0.775rem)", color: "var(--m-muted)" }}>
+                    <nav aria-label="Breadcrumb" className="d-flex align-items-center gap-2 mb-4 font-mono-m" style={{ fontSize: "clamp(0.7rem, 1.8vw, 0.775rem)", color: "var(--m-muted)" }}>
+                        <Link href="/" style={{ color: "var(--m-muted)", textDecoration: "none" }}>
+                            HOME
+                        </Link>
+                        <span>/</span>
                         <Link href="/work/" style={{ color: "var(--m-muted)", textDecoration: "none" }}>
-                            ALL WORK
+                            WORK
                         </Link>
                         <span>/</span>
                         <span style={{ color: "var(--m-accent)" }}>{project.title}</span>
-                    </div>
+                    </nav>
 
                     {/* Project Header */}
                     <div className="mb-4">
@@ -187,10 +239,11 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                         href={project.liveUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label={`Open ${project.title} live website`}
                                         className="m-pill m-pill-accent"
                                         style={{ padding: "0.2rem 0.5rem", textDecoration: "none" }}
                                     >
-                                        <span>Demo</span>
+                                        <span>Live Product</span>
                                         <ArrowUpRight size={12} />
                                     </a>
                                 )}
@@ -199,6 +252,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                         href={project.githubUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label={`View ${project.title} GitHub repository`}
                                         className="m-pill"
                                         style={{ padding: "0.2rem 0.5rem", textDecoration: "none" }}
                                     >
@@ -229,216 +283,458 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                         />
                     </div>
 
-                    {/* Case Study Content Sections */}
-                    <div style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
-                        {/* 1. Overview */}
-                        <div>
-                            <div className="m-section-tag">
-                                <span className="m-tag-accent" />
-                                <span>01 · OVERVIEW</span>
-                            </div>
-                            <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
-                                Project Background & Mission
-                            </h2>
-                            <p style={{ fontSize: "1.1rem", lineHeight: 1.75, color: "var(--m-muted)", margin: 0 }}>
-                                {project.fullDescription}
-                            </p>
-                        </div>
-
-                        {/* 2. Problem & Solution Split */}
-                        <div className="row g-4">
-                            <div className="col-md-6">
-                                <div className="m-card h-100" style={{ padding: "1.75rem", borderColor: "rgba(239, 68, 68, 0.25)" }}>
-                                    <span className="font-mono-m d-block mb-2" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "#f87171", fontWeight: 700 }}>
-                                        THE CORE BOTTLENECK
-                                    </span>
-                                    <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.75rem" }}>
-                                        The Challenge
-                                    </h3>
-                                    <p style={{ fontSize: "0.95rem", color: "var(--m-muted)", lineHeight: 1.65, margin: 0 }}>
-                                        {project.problem}
-                                    </p>
+                    {isStructuredCaseStudy ? (
+                        /* Structured Case Study Order: Summary -> My role -> Problem -> What I built -> Architecture -> Result -> Stack -> Lessons -> FAQ */
+                        <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
+                            {/* 1. Summary */}
+                            <section aria-labelledby="section-summary">
+                                <div className="m-section-tag">
+                                    <span className="m-tag-accent" />
+                                    <span>01 · SUMMARY</span>
                                 </div>
-                            </div>
+                                <h2 id="section-summary" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.85rem" }}>
+                                    Product Overview
+                                </h2>
+                                <p style={{ fontSize: "1.08rem", lineHeight: 1.75, color: "var(--m-muted)", margin: 0 }}>
+                                    {project.summaryParagraph}
+                                </p>
+                            </section>
 
-                            <div className="col-md-6">
-                                <div className="m-card h-100" style={{ padding: "1.75rem", borderColor: "rgba(16, 185, 129, 0.25)" }}>
-                                    <span className="font-mono-m d-block mb-2" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "#34d399", fontWeight: 700 }}>
-                                        ENGINEERED RESOLUTION
-                                    </span>
-                                    <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.75rem" }}>
-                                        The Solution
-                                    </h3>
-                                    <p style={{ fontSize: "0.95rem", color: "var(--m-muted)", lineHeight: 1.65, margin: 0 }}>
-                                        {project.solution}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* 3. Core Features */}
-                        <div>
-                            <div className="m-section-tag">
-                                <span className="m-tag-accent" />
-                                <span>02 · CAPABILITIES</span>
-                            </div>
-                            <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.25rem" }}>
-                                Key System Capabilities
-                            </h2>
-
-                            <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-                                {project.features.map((feat, idx) => (
-                                    <div
-                                        key={idx}
-                                        className="m-card d-flex align-items-start gap-3"
-                                        style={{ padding: "1.25rem" }}
-                                    >
-                                        <CheckCircle2 size={18} style={{ color: "var(--m-accent)", marginTop: "2px", flexShrink: 0 }} />
-                                        <span style={{ fontSize: "1rem", color: "var(--m-text)", lineHeight: 1.5 }}>
-                                            {feat}
-                                        </span>
+                            {/* 2. My Role */}
+                            {project.roleOwnership && (
+                                <section aria-labelledby="section-role">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>02 · MY ROLE</span>
                                     </div>
-                                ))}
-                            </div>
-                        </div>
+                                    <h2 id="section-role" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.85rem" }}>
+                                        Role &amp; Ownership
+                                    </h2>
+                                    <div className="m-card" style={{ padding: "1.5rem" }}>
+                                        <p style={{ fontSize: "1rem", lineHeight: 1.7, color: "var(--m-text)", margin: 0 }}>
+                                            {project.roleOwnership}
+                                        </p>
+                                    </div>
+                                </section>
+                            )}
 
-                        {/* 4. Architecture & Technical Stack */}
-                        <div>
-                            <div className="m-section-tag">
-                                <span className="m-tag-accent" />
-                                <span>03 · ARCHITECTURE & TECH STACK</span>
-                            </div>
-                            <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
-                                Technical Implementation
-                            </h2>
-                            <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--m-muted)", marginBottom: "1.5rem" }}>
-                                {project.architecture}
-                            </p>
+                            {/* 3. Problem */}
+                            {project.problem && (
+                                <section aria-labelledby="section-problem">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>03 · PROBLEM</span>
+                                    </div>
+                                    <h2 id="section-problem" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.85rem" }}>
+                                        The Engineering Problem
+                                    </h2>
+                                    <div className="m-card" style={{ padding: "1.5rem", borderColor: "rgba(239, 68, 68, 0.25)" }}>
+                                        <p style={{ fontSize: "1rem", color: "var(--m-muted)", lineHeight: 1.7, margin: 0 }}>
+                                            {project.problem}
+                                        </p>
+                                    </div>
+                                </section>
+                            )}
 
-                            <div className="m-card" style={{ padding: "1.5rem" }}>
-                                <span className="font-mono-m d-block mb-3" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "var(--m-dim)" }}>
-                                    STACK USED ON THIS SYSTEM
-                                </span>
-                                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                                    {project.technologies.map((tech, tIdx) => (
-                                        <span
-                                            key={tIdx}
-                                            className="m-tag font-mono-m"
+                            {/* 4. What I Built */}
+                            {project.whatIBuilt && project.whatIBuilt.length > 0 && (
+                                <section aria-labelledby="section-built">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>04 · WHAT I BUILT</span>
+                                    </div>
+                                    <h2 id="section-built" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                        What I Built
+                                    </h2>
+                                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+                                        {project.whatIBuilt.map((item, idx) => (
+                                            <li
+                                                key={idx}
+                                                className="m-card d-flex align-items-start gap-3"
+                                                style={{ padding: "1.15rem 1.35rem" }}
+                                            >
+                                                <CheckCircle2 size={18} style={{ color: "var(--m-accent)", marginTop: "2px", flexShrink: 0 }} />
+                                                <span style={{ fontSize: "0.98rem", color: "var(--m-text)", lineHeight: 1.55 }}>
+                                                    {item}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
+
+                            {/* 5. Architecture */}
+                            {project.architectureDiagram && (
+                                <section aria-labelledby="section-architecture">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>05 · ARCHITECTURE</span>
+                                    </div>
+                                    <h2 id="section-architecture" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                        System Architecture
+                                    </h2>
+
+                                    <div className="m-card mb-3" style={{ padding: "1.25rem", overflowX: "auto" }}>
+                                        <pre
+                                            className="font-mono-m"
                                             style={{
-                                                padding: "0.45rem 0.85rem",
-                                                fontSize: "0.825rem",
-                                                background: "rgba(255, 255, 255, 0.04)",
-                                                border: "1px solid var(--m-border)"
+                                                fontSize: "0.8rem",
+                                                color: "var(--m-accent)",
+                                                margin: 0,
+                                                lineHeight: 1.65,
+                                                whiteSpace: "pre"
                                             }}
                                         >
-                                            {tech}
+                                            {project.architectureDiagram.flow}
+                                        </pre>
+                                    </div>
+
+                                    <div className="row g-3">
+                                        {project.architectureDiagram.layers.map((node) => (
+                                            <div key={node.layer} className="col-md-6">
+                                                <div className="m-card h-100" style={{ padding: "1.15rem" }}>
+                                                    <span className="font-mono-m d-block mb-1" style={{ fontSize: "0.75rem", color: "var(--m-accent)", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 700 }}>
+                                                        {node.layer}
+                                                    </span>
+                                                    <p style={{ fontSize: "0.9rem", color: "var(--m-muted)", margin: 0, lineHeight: 1.55 }}>
+                                                        {node.detail}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+                            )}
+
+                            {/* 6. Result (Omitted automatically if verifiedResults is empty) */}
+                            {project.verifiedResults && project.verifiedResults.length > 0 && (
+                                <section aria-labelledby="section-result">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>06 · RESULT</span>
+                                    </div>
+                                    <h2 id="section-result" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                        Measured Results &amp; Verification
+                                    </h2>
+                                    <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                                        {project.verifiedResults.map((res) => (
+                                            <div
+                                                key={res.claim}
+                                                className="m-card"
+                                                style={{
+                                                    padding: "1.25rem 1.4rem",
+                                                    background: "rgba(16, 185, 129, 0.04)",
+                                                    border: "1px solid rgba(16, 185, 129, 0.22)"
+                                                }}
+                                            >
+                                                <div className="font-mono-m mb-1" style={{ fontSize: "0.75rem", color: "#34d399", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 700 }}>
+                                                    {res.claim}
+                                                </div>
+                                                <div style={{ fontSize: "1.02rem", color: "var(--m-text)", fontWeight: 600, marginBottom: "0.35rem" }}>
+                                                    Baseline &amp; Result: {res.baselineAndResult}
+                                                </div>
+                                                <p style={{ fontSize: "0.9rem", color: "var(--m-muted)", margin: 0, lineHeight: 1.55 }}>
+                                                    <strong style={{ color: "var(--m-text)" }}>How measured:</strong> {res.howMeasured}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+                            )}
+
+                            {/* 7. Stack */}
+                            {project.technologies && project.technologies.length > 0 && (
+                                <section aria-labelledby="section-stack">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>07 · STACK</span>
+                                    </div>
+                                    <h2 id="section-stack" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                        Technology Stack
+                                    </h2>
+                                    <div className="m-card" style={{ padding: "1.35rem" }}>
+                                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                                            {project.technologies.map((tech, tIdx) => (
+                                                <span
+                                                    key={tIdx}
+                                                    className="m-tag font-mono-m"
+                                                    style={{
+                                                        padding: "0.45rem 0.85rem",
+                                                        fontSize: "0.825rem",
+                                                        background: "rgba(255, 255, 255, 0.04)",
+                                                        border: "1px solid var(--m-border)"
+                                                    }}
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </section>
+                            )}
+
+                            {/* 8. Lessons (Omitted when empty) */}
+                            {project.lessons && project.lessons.length > 0 && (
+                                <section aria-labelledby="section-lessons">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>08 · LESSONS</span>
+                                    </div>
+                                    <h2 id="section-lessons" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                        Lessons Learned
+                                    </h2>
+                                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                                        {project.lessons.map((lesson, lIdx) => (
+                                            <li key={lIdx} className="m-card" style={{ padding: "1.15rem", color: "var(--m-muted)", fontSize: "0.95rem" }}>
+                                                {lesson}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
+
+                            {/* 9. FAQ */}
+                            {project.faqs && project.faqs.length > 0 && (
+                                <section aria-labelledby="section-faq">
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>09 · FAQ</span>
+                                    </div>
+                                    <h2 id="section-faq" className="font-display" style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                        Frequently Asked Questions
+                                    </h2>
+                                    <div className="d-flex flex-column gap-3">
+                                        {project.faqs.map((faq, fIdx) => (
+                                            <details
+                                                key={faq.question}
+                                                open={fIdx === 0}
+                                                className="m-card m-faq-details"
+                                                style={{ padding: 0, overflow: "hidden" }}
+                                            >
+                                                <summary
+                                                    className="w-100 text-start d-flex align-items-center justify-content-between"
+                                                    style={{
+                                                        background: "transparent",
+                                                        color: "var(--m-text)",
+                                                        cursor: "pointer",
+                                                        padding: "clamp(0.75rem, 2.5vw, 1.15rem)",
+                                                        gap: "0.65rem"
+                                                    }}
+                                                >
+                                                    <span className="d-flex align-items-center" style={{ gap: "0.65rem" }}>
+                                                        <HelpCircle size={16} className="m-faq-icon" style={{ flexShrink: 0 }} aria-hidden="true" />
+                                                        <span style={{ fontSize: "clamp(0.9rem, 2vw, 1rem)", fontWeight: 600, lineHeight: 1.4 }}>
+                                                            {faq.question}
+                                                        </span>
+                                                    </span>
+                                                    <ChevronDown size={16} className="m-faq-chevron" style={{ flexShrink: 0 }} aria-hidden="true" />
+                                                </summary>
+                                                <div
+                                                    style={{
+                                                        padding: "0 clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.25rem)",
+                                                        color: "var(--m-muted)",
+                                                        fontSize: "0.925rem",
+                                                        lineHeight: 1.6,
+                                                        borderTop: "1px solid var(--m-border)"
+                                                    }}
+                                                >
+                                                    <div style={{ paddingTop: "0.75rem" }}>{faq.answer}</div>
+                                                </div>
+                                            </details>
+                                        ))}
+                                    </div>
+                                </section>
+                            )}
+                        </div>
+                    ) : (
+                        /* Existing layout preserved for non-upgraded entries (Lord's Hub & Portfolio) */
+                        <div style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
+                            <div>
+                                <div className="m-section-tag">
+                                    <span className="m-tag-accent" />
+                                    <span>01 · OVERVIEW</span>
+                                </div>
+                                <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                    Project Background &amp; Mission
+                                </h2>
+                                <p style={{ fontSize: "1.1rem", lineHeight: 1.75, color: "var(--m-muted)", margin: 0 }}>
+                                    {project.fullDescription}
+                                </p>
+                            </div>
+
+                            <div className="row g-4">
+                                <div className="col-md-6">
+                                    <div className="m-card h-100" style={{ padding: "1.75rem", borderColor: "rgba(239, 68, 68, 0.25)" }}>
+                                        <span className="font-mono-m d-block mb-2" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "#f87171", fontWeight: 700 }}>
+                                            THE CORE BOTTLENECK
                                         </span>
+                                        <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.75rem" }}>
+                                            The Challenge
+                                        </h3>
+                                        <p style={{ fontSize: "0.95rem", color: "var(--m-muted)", lineHeight: 1.65, margin: 0 }}>
+                                            {project.problem}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="col-md-6">
+                                    <div className="m-card h-100" style={{ padding: "1.75rem", borderColor: "rgba(16, 185, 129, 0.25)" }}>
+                                        <span className="font-mono-m d-block mb-2" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "#34d399", fontWeight: 700 }}>
+                                            ENGINEERED RESOLUTION
+                                        </span>
+                                        <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.75rem" }}>
+                                            The Solution
+                                        </h3>
+                                        <p style={{ fontSize: "0.95rem", color: "var(--m-muted)", lineHeight: 1.65, margin: 0 }}>
+                                            {project.solution}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div className="m-section-tag">
+                                    <span className="m-tag-accent" />
+                                    <span>02 · CAPABILITIES</span>
+                                </div>
+                                <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.25rem" }}>
+                                    Key System Capabilities
+                                </h2>
+                                <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                                    {project.features.map((feat, idx) => (
+                                        <div key={idx} className="m-card d-flex align-items-start gap-3" style={{ padding: "1.25rem" }}>
+                                            <CheckCircle2 size={18} style={{ color: "var(--m-accent)", marginTop: "2px", flexShrink: 0 }} />
+                                            <span style={{ fontSize: "1rem", color: "var(--m-text)", lineHeight: 1.5 }}>{feat}</span>
+                                        </div>
                                     ))}
                                 </div>
                             </div>
-                        </div>
 
-                        {/* 5. Engineering Challenges & Solutions */}
-                        <div>
-                            <div className="m-section-tag">
-                                <span className="m-tag-accent" />
-                                <span>04 · CHALLENGES & OVERCOMING BOTTLENECKS</span>
-                            </div>
-                            <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.25rem" }}>
-                                Engineering Hurdles Solved
-                            </h2>
-
-                            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                                {project.challenges.map((c, idx) => (
-                                    <div key={idx} className="m-card" style={{ padding: "1.5rem" }}>
-                                        <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.5rem" }}>
-                                            Issue {idx + 1}: {c.challenge}
-                                        </h3>
-                                        <p style={{ fontSize: "0.925rem", color: "var(--m-muted)", lineHeight: 1.6, margin: 0 }}>
-                                            <strong style={{ color: "var(--m-accent)" }}>Resolution:</strong> {c.solution}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* 6. Measurable Results */}
-                        <div
-                            className="m-card p-4 rounded-4"
-                            style={{
-                                background: "rgba(16, 185, 129, 0.05)",
-                                border: "1px solid rgba(16, 185, 129, 0.2)"
-                            }}
-                        >
-                            <span className="font-mono-m d-block mb-1 text-success" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", fontWeight: 700 }}>
-                                IMPACT & RESULTS
-                            </span>
-                            <p style={{ fontSize: "1.1rem", color: "var(--m-text)", fontWeight: 500, margin: 0, lineHeight: 1.6 }}>
-                                {project.results}
-                            </p>
-                        </div>
-
-                        {/* Action CTAs */}
-                        <div className="d-flex flex-wrap align-items-center gap-3 pt-3" style={{ borderTop: "1px solid var(--m-border)" }}>
-                            {project.liveUrl && (
-                                <a
-                                    href={project.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="m-btn-primary"
-                                >
-                                    <span>Launch Live App</span>
-                                    <ExternalLink size={15} />
-                                </a>
-                            )}
-                            {project.githubUrl && (
-                                <a
-                                    href={project.githubUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="m-btn-secondary"
-                                >
-                                    <Github size={15} />
-                                    <span>Inspect Repository</span>
-                                </a>
-                            )}
-                            <Link href="/work/" className="m-btn-secondary" style={{ marginLeft: "auto", gap: "0.5rem" }}>
-                                <ArrowLeft size={15} style={{ marginRight: "0.25rem" }} />
-                                <span>Back to all projects</span>
-                            </Link>
-                        </div>
-
-                        {/* Related Projects */}
-                        <div className="mt-4 pt-5" style={{ borderTop: "1px solid var(--m-border)" }}>
-                            <div className="m-section-tag">
-                                <span className="m-tag-accent" />
-                                <span>EXPLORE MORE</span>
-                            </div>
-                            <h3 className="font-display" style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.5rem" }}>
-                                Related Systems
-                            </h3>
-
-                            <div className="row g-3">
-                                {related.map((rel) => (
-                                    <div key={rel.id} className="col-md-6">
-                                        <Link
-                                            href={`/work/${rel.slug}/`}
-                                            className="m-card d-block h-100"
-                                            style={{ padding: "1.25rem", textDecoration: "none" }}
-                                        >
-                                            <span className="font-mono-m d-block mb-1" style={{ fontSize: "0.7rem", color: "var(--m-accent)" }}>
-                                                {rel.categoryTag}
+                            <div>
+                                <div className="m-section-tag">
+                                    <span className="m-tag-accent" />
+                                    <span>03 · ARCHITECTURE &amp; TECH STACK</span>
+                                </div>
+                                <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1rem" }}>
+                                    Technical Implementation
+                                </h2>
+                                <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--m-muted)", marginBottom: "1.5rem" }}>
+                                    {project.architecture}
+                                </p>
+                                <div className="m-card" style={{ padding: "1.5rem" }}>
+                                    <span className="font-mono-m d-block mb-3" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "var(--m-dim)" }}>
+                                        STACK USED ON THIS SYSTEM
+                                    </span>
+                                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                                        {project.technologies.map((tech, tIdx) => (
+                                            <span key={tIdx} className="m-tag font-mono-m" style={{ padding: "0.45rem 0.85rem", fontSize: "0.825rem", background: "rgba(255, 255, 255, 0.04)", border: "1px solid var(--m-border)" }}>
+                                                {tech}
                                             </span>
-                                            <h4 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.4rem" }}>
-                                                {rel.title}
-                                            </h4>
-                                            <p style={{ fontSize: "0.85rem", color: "var(--m-muted)", margin: 0, lineHeight: 1.5 }}>
-                                                {rel.shortDescription}
-                                            </p>
-                                        </Link>
+                                        ))}
                                     </div>
-                                ))}
+                                </div>
                             </div>
+
+                            {project.challenges.length > 0 && (
+                                <div>
+                                    <div className="m-section-tag">
+                                        <span className="m-tag-accent" />
+                                        <span>04 · CHALLENGES &amp; OVERCOMING BOTTLENECKS</span>
+                                    </div>
+                                    <h2 className="font-display" style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.25rem" }}>
+                                        Engineering Hurdles Solved
+                                    </h2>
+                                    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                                        {project.challenges.map((c, idx) => (
+                                            <div key={idx} className="m-card" style={{ padding: "1.5rem" }}>
+                                                <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.5rem" }}>
+                                                    Issue {idx + 1}: {c.challenge}
+                                                </h3>
+                                                <p style={{ fontSize: "0.925rem", color: "var(--m-muted)", lineHeight: 1.6, margin: 0 }}>
+                                                    <strong style={{ color: "var(--m-accent)" }}>Resolution:</strong> {c.solution}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {project.results && (
+                                <div className="m-card p-4 rounded-4" style={{ background: "rgba(16, 185, 129, 0.05)", border: "1px solid rgba(16, 185, 129, 0.2)" }}>
+                                    <span className="font-mono-m d-block mb-1 text-success" style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", fontWeight: 700 }}>
+                                        IMPACT &amp; RESULTS
+                                    </span>
+                                    <p style={{ fontSize: "1.1rem", color: "var(--m-text)", fontWeight: 500, margin: 0, lineHeight: 1.6 }}>
+                                        {project.results}
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {/* Action CTAs */}
+                    <div className="d-flex flex-wrap align-items-center gap-3 pt-4 mt-5" style={{ borderTop: "1px solid var(--m-border)" }}>
+                        {project.liveUrl && (
+                            <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open ${project.title} live website`}
+                                className="m-btn-primary"
+                            >
+                                <span>Launch Live App</span>
+                                <ExternalLink size={15} />
+                            </a>
+                        )}
+                        {project.githubUrl && (
+                            <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Inspect ${project.title} repository`}
+                                className="m-btn-secondary"
+                            >
+                                <Github size={15} />
+                                <span>Inspect Repository</span>
+                            </a>
+                        )}
+                        <Link href="/work/" className="m-btn-secondary" style={{ marginLeft: "auto", gap: "0.5rem" }}>
+                            <ArrowLeft size={15} style={{ marginRight: "0.25rem" }} />
+                            <span>Back to all projects</span>
+                        </Link>
+                    </div>
+
+                    {/* Related Projects */}
+                    <div className="mt-5 pt-5" style={{ borderTop: "1px solid var(--m-border)" }}>
+                        <div className="m-section-tag">
+                            <span className="m-tag-accent" />
+                            <span>EXPLORE MORE</span>
+                        </div>
+                        <h3 className="font-display" style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.5rem" }}>
+                            Related Systems
+                        </h3>
+
+                        <div className="row g-3">
+                            {related.map((rel) => (
+                                <div key={rel.id} className="col-md-6">
+                                    <Link
+                                        href={`/work/${rel.slug}/`}
+                                        aria-label={`Read the ${rel.title} case study`}
+                                        className="m-card d-block h-100"
+                                        style={{ padding: "1.25rem", textDecoration: "none" }}
+                                    >
+                                        <span className="font-mono-m d-block mb-1" style={{ fontSize: "0.7rem", color: "var(--m-accent)" }}>
+                                            {rel.categoryTag}
+                                        </span>
+                                        <h4 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.4rem" }}>
+                                            {rel.title}
+                                        </h4>
+                                        <p style={{ fontSize: "0.85rem", color: "var(--m-muted)", margin: 0, lineHeight: 1.5 }}>
+                                            {rel.shortDescription}
+                                        </p>
+                                    </Link>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>
@@ -448,4 +744,3 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
         </div>
     );
 }
-

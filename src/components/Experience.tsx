@@ -1,10 +1,52 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { experiencesData } from "../data/portfolioData";
 import { CheckCircle2, MapPin } from "lucide-react";
 import SectionHeader from "./SectionHeader";
+
+function renderResponsibilityWithCaseStudyLinks(text: string): React.ReactNode {
+    if (text.includes("up to 45%")) {
+        const [before, after] = text.split("up to 45%");
+        return (
+            <>
+                {before}
+                <Link
+                    href="/work/nextassist-ai/"
+                    aria-label="Read the NextAssist AI case study for MongoDB compound indexing metric"
+                    style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                >
+                    up to 45%
+                </Link>
+                {after}
+            </>
+        );
+    }
+
+    if (text.includes("NextAssist AI, Tealpot and Nexa")) {
+        return (
+            <>
+                Full-stack modules for flagship products including{" "}
+                <Link href="/work/nextassist-ai/" aria-label="Read the NextAssist AI case study" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                    NextAssist AI
+                </Link>
+                ,{" "}
+                <Link href="/work/tealpot/" aria-label="Read the Tealpot case study" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                    Tealpot
+                </Link>
+                {" "}and{" "}
+                <Link href="/work/nexa/" aria-label="Read the Nexa case study" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                    Nexa
+                </Link>
+                .
+            </>
+        );
+    }
+
+    return text;
+}
 
 const Experience: React.FC = () => {
     return (
@@ -69,7 +111,7 @@ const Experience: React.FC = () => {
                                     {exp.responsibilities.map((item, hIdx) => (
                                         <li key={hIdx} className="d-flex align-items-start gap-2" style={{ fontSize: "0.9rem", color: "var(--m-muted)", lineHeight: 1.5 }}>
                                             <CheckCircle2 size={15} style={{ color: "var(--m-accent)", marginTop: "3px", flexShrink: 0 }} />
-                                            <span>{item}</span>
+                                            <span>{renderResponsibilityWithCaseStudyLinks(item)}</span>
                                         </li>
                                     ))}
                                 </ul>

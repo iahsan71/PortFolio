@@ -1,10 +1,39 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { awardsData } from "../data/portfolioData";
 import { Trophy } from "lucide-react";
 import SectionHeader from "./SectionHeader";
+
+function renderAwardDescription(desc: string): React.ReactNode {
+    if (desc.includes("NextAssist AI")) {
+        const [before, after] = desc.split("NextAssist AI");
+        return (
+            <>
+                {before}
+                <Link href="/work/nextassist-ai/" aria-label="Read the NextAssist AI case study" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                    NextAssist AI
+                </Link>
+                {after}
+            </>
+        );
+    }
+    if (desc.includes("100% project completion rate")) {
+        const [before, after] = desc.split("100% project completion rate");
+        return (
+            <>
+                {before}
+                <Link href="/work/" aria-label="View shipped projects and case studies" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                    100% project completion rate
+                </Link>
+                {after}
+            </>
+        );
+    }
+    return desc;
+}
 
 const Awards: React.FC = () => {
     return (
@@ -61,7 +90,7 @@ const Awards: React.FC = () => {
                                     {award.issuer}
                                 </div>
                                 <p style={{ fontSize: "0.9rem", color: "var(--m-muted)", margin: 0, lineHeight: 1.6 }}>
-                                    {award.description}
+                                    {renderAwardDescription(award.description)}
                                 </p>
                             </motion.div>
                         </div>

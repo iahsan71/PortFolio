@@ -35,10 +35,10 @@ function getLastModified(files: string[], fallbackIso: string): Date {
 }
 
 const PROJECT_LAST_MODIFIED: Record<string, string> = {
-    "nextassist-ai": "2026-12-03T17:20:00.000Z",
-    "nexa": "2026-11-30T17:26:40.000Z",
-    "tealpot": "2026-11-30T17:26:40.000Z",
-    "vootee": "2026-11-30T17:26:40.000Z",
+    "nextassist-ai": "2026-12-04T10:30:00.000Z",
+    "nexa": "2026-12-04T10:30:00.000Z",
+    "tealpot": "2026-12-04T10:30:00.000Z",
+    "vootee": "2026-12-04T10:30:00.000Z",
     "lordshub": "2026-12-04T09:00:00.000Z",
     "developer-portfolio": "2026-12-04T09:00:00.000Z",
 };

@@ -174,7 +174,8 @@ export const projectsData: Project[] = [
         badge: "PRODUCTION",
         hasAiTag: true,
         shortDescription: "Enterprise business automation and ticket routing platform with real-time analytics graphs, AI-assisted triage, and live customer booking dashboard.",
-        fullDescription: "NextAssist AI is an enterprise-grade platform engineered to streamline customer inquiry routing, automated triage, and live support operations. Built with a scalable MERN stack and real-time Socket.io communication, it gives support teams and managers comprehensive analytics, granular role permissions, and instant ticket sync.",
+        fullDescription: "NextAssist AI is an enterprise AI virtual-employee and business automation platform built at NextPak Agile Solutions. It handles 24/7 customer support, lead qualification, appointment bookings, orders, and ticket routing across web chat and WhatsApp, backed by Model Context Protocol (MCP) servers, real-time WebSocket telemetry dashboards, and JWT role-based access control.",
+        summaryParagraph: "NextAssist AI is an enterprise AI virtual-employee and business automation platform built at NextPak Agile Solutions. It handles 24/7 customer support, lead qualification, appointment bookings, orders, and ticket routing across web chat and WhatsApp, backed by Model Context Protocol (MCP) servers, real-time WebSocket telemetry dashboards, and JWT role-based access control.",
         image: nextassistImg,
         featured: true,
         projectNumber: "01",
@@ -182,30 +183,83 @@ export const projectsData: Project[] = [
         liveUrl: "https://nextassistai.nextpak.org/",
         githubUrl: null,
         client: "NextPak Agile Solutions",
-        timeline: "2025 — Present",
-        role: "Lead Full-Stack Developer",
+        timeline: "March 2023 — Present",
+        role: "Senior Full Stack Engineer",
+        roleOwnership: "Senior Full Stack Engineer at NextPak Agile Solutions (March 2023 to Present). Owned end-to-end full-stack modules from MongoDB schema design and compound indexing to Express.js REST APIs, JWT/RBAC authorization, Socket.io telemetry dashboards, AI chatbot workflows, WhatsApp integrations, MCP server tool connectivity, and Next.js/React interfaces.",
         technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "Tailwind CSS", "Framer Motion"],
-        problem: "Customer service departments faced crippling ticket backlogs due to manual assignment, lack of real-time collaboration, and slow database analytics.",
-        solution: "Engineered an intelligent routing dashboard featuring automated ticket triage, live Socket.io updates across agent workspaces, and optimized aggregation pipelines.",
-        architecture: "Modular multi-tier architecture with an Express REST API layer, MongoDB cluster with compound indexing, Socket.io clustering for bidirectional pub/sub, and Next.js on the client.",
+        problem: "Customer service teams needed an automated way to handle customer bookings, orders, and FAQs around the clock without manual ticket triage bottlenecks, disconnected web and WhatsApp messaging channels, slow aggregation queries on high-load datasets, or unrefreshing dashboards.",
+        whatIBuilt: [
+            "AI chatbot workflows automating 24/7 customer interactions for bookings, orders, lead qualification, and FAQs.",
+            "WhatsApp webhook integration supporting automated customer messaging, appointment scheduling, and dispatch.",
+            "Model Context Protocol (MCP) server connecting AI agents securely to internal tools, APIs, and data sources.",
+            "Real-time WebSocket (Socket.io) telemetry dashboards streaming live metrics and ticket routing state without manual page refreshes.",
+            "JWT sessions, RBAC endpoint guards, and MongoDB compound indexes reducing high-load aggregation query latency."
+        ],
+        solution: "Built AI chatbots, WhatsApp integrations, MCP server tooling, Socket.io real-time telemetry dashboards, JWT/RBAC security, and MongoDB compound indexing across a unified Next.js and Express architecture.",
+        architecture: "Modular multi-tier stack with Next.js/React on the client, Node.js/Express REST APIs with JWT/RBAC, Socket.io WebSocket rooms, WhatsApp & MCP agent integrations, and MongoDB compound-indexed collections.",
+        architectureDiagram: {
+            flow: "[Next.js / React UI] ──(REST + JWT/RBAC)──▶ [Node.js / Express API] ──▶ [MongoDB + Compound Indexes]\n        ▲                                                 │\n        └──────────────(Socket.io Telemetry)──────────────┴──▶ [WhatsApp Integration + AI Chatbot + MCP Server]",
+            layers: [
+                { layer: "Frontend UI", detail: "Next.js & React.js client dashboards styled with Tailwind CSS and Framer Motion." },
+                { layer: "API & Auth", detail: "Node.js & Express.js REST endpoints guarded by JWT sessions and role-based access control." },
+                { layer: "Real-Time & AI", detail: "Socket.io WebSockets for live telemetry plus AI chatbots, WhatsApp webhooks, and MCP server tool calls." },
+                { layer: "Database", detail: "MongoDB schemas with compound indexes tuned for high-load aggregation queries." }
+            ]
+        },
         features: [
             "Real-time ticket dispatch and live agent presence monitoring via Socket.io",
-            "Granular Role-Based Access Control (RBAC) across Agent, Lead, and SuperAdmin tiers",
-            "Executive metrics telemetry visualizing average resolution time and resolution velocity",
-            "Sub-50ms search and filter across tens of thousands of support records using MongoDB compound indexes",
-            "Responsive administrative dashboard styled with Tailwind CSS and subtle micro-interactions"
+            "Granular Role-Based Access Control (RBAC) across protected internal endpoints",
+            "Executive metrics telemetry without manual page refreshes",
+            "AI chatbot workflows, WhatsApp messaging/scheduling, and MCP server tool access"
         ],
-        challenges: [
+        challenges: [],
+        verifiedResults: [
             {
-                challenge: "High WebSocket connection churn under fluctuating client network conditions led to memory spikes.",
-                solution: "Implemented heartbeat telemetry, automatic reconnect backoff with exponential jitter, and room-scoped event emission."
+                claim: "MongoDB compound indexing",
+                baselineAndResult: "Up to 45% reduction in aggregation query latency",
+                howMeasured: "Compared MongoDB aggregation execution times before and after compound indexing using the same dataset and queries."
             },
             {
-                challenge: "Complex analytics aggregations slowed down dashboard initial paint as ticket volumes scaled past 100K.",
-                solution: "Redesigned aggregation pipelines with $facet and early $match projection, slashing execution time by 62%."
+                claim: "AI chatbot for bookings and orders",
+                baselineAndResult: "24/7 automated customer interactions for bookings, orders, and FAQs",
+                howMeasured: "Evaluated successful booking/order workflows, response accuracy, and task completion rates."
+            },
+            {
+                claim: "WhatsApp integration",
+                baselineAndResult: "Automated messaging and scheduling through WhatsApp",
+                howMeasured: "Tested message delivery, scheduling accuracy, and webhook response handling."
+            },
+            {
+                claim: "MCP server",
+                baselineAndResult: "Unified AI-agent access to tools, APIs, and internal data",
+                howMeasured: "Validated tool discovery, execution success, API responses, and error handling."
+            },
+            {
+                claim: "Real-time WebSocket dashboards",
+                baselineAndResult: "Live telemetry updates without manual page refreshes",
+                howMeasured: "Measured event delivery latency, connection stability, and update frequency."
+            },
+            {
+                claim: "JWT sessions and RBAC",
+                baselineAndResult: "Role-based access control across protected internal endpoints",
+                howMeasured: "Tested JWT validation, token expiration, role permissions, and unauthorized access attempts."
             }
         ],
-        results: "Boosted team ticket resolution speed by 40% and eliminated duplicate customer escalations across all enterprise trial deployments."
+        results: "Up to 45% reduction in MongoDB aggregation query latency alongside 24/7 AI chatbot, WhatsApp, MCP, WebSocket telemetry, and JWT/RBAC capabilities.",
+        faqs: [
+            {
+                question: "What does NextAssist AI automate for businesses?",
+                answer: "NextAssist AI automates 24/7 customer support, lead qualification, appointment scheduling, order handling, and FAQ responses across web chat and WhatsApp. Built with React, Next.js, Node.js, and MongoDB, it also connects AI workflows to internal tools through an MCP server and streams live operational telemetry to team dashboards via WebSockets."
+            },
+            {
+                question: "How was MongoDB aggregation latency reduced in NextAssist AI?",
+                answer: "We created targeted MongoDB compound indexes matched to the platform's high-load aggregation queries. By comparing aggregation execution times before and after adding compound indexes on the exact same dataset and query workloads, query latency dropped by up to 45%, keeping analytics and search views responsive under production traffic."
+            },
+            {
+                question: "How are internal endpoints and live dashboards secured?",
+                answer: "All protected internal APIs use stateless JWT sessions paired with role-based access control (RBAC) across admin and team roles. Security was verified by testing JWT signature validation, token expiration handling, role permission boundaries, and unauthorized access attempts, while real-time dashboards receive live Socket.io updates without manual refreshes."
+            }
+        ]
     },
     {
         id: "prof-2",
@@ -217,7 +271,8 @@ export const projectsData: Project[] = [
         badge: "PRODUCTION",
         hasAiTag: true,
         shortDescription: "Next-generation hiring and applicant tracking system featuring candidate profile scoring, interview pipeline stages, and resume parsing.",
-        fullDescription: "Nexa is a modern applicant tracking system (ATS) crafted to eliminate friction in modern technical recruiting. It provides recruiters and hiring managers with candidate scoring, drag-and-drop pipeline management, and structured evaluation rubrics.",
+        fullDescription: "Nexa is an AI hiring and applicant tracking platform built during my work at NextPak Agile Solutions. It helps recruiting teams source, screen, and evaluate candidates through automated resume parsing, job-fit scoring, drag-and-drop interview pipelines, team evaluation scorecards, and JWT-authenticated recruiting workspaces.",
+        summaryParagraph: "Nexa is an AI hiring and applicant tracking platform built during my work at NextPak Agile Solutions. It helps recruiting teams source, screen, and evaluate candidates through automated resume parsing, job-fit scoring, drag-and-drop interview pipelines, team evaluation scorecards, and JWT-authenticated recruiting workspaces.",
         image: nexaImg,
         featured: true,
         projectNumber: "02",
@@ -225,25 +280,52 @@ export const projectsData: Project[] = [
         liveUrl: "https://trynexa.com/",
         githubUrl: null,
         client: "Nexa Technologies",
-        timeline: "2025",
-        role: "Full-Stack Engineer",
+        timeline: "March 2023 — Present",
+        role: "Senior Full Stack Engineer",
+        roleOwnership: "Senior Full Stack Engineer at NextPak Agile Solutions (March 2023 to Present). Owned React.js and Next.js frontend interfaces integrated with Node.js/Express REST APIs for resume parsing and AI job-fit scoring, interactive candidate pipeline boards, and JWT-authenticated recruiting workflows.",
         technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT"],
-        problem: "Recruiting teams were overwhelmed by unstructured PDF resumes and disconnected spreadsheets, leading to lost applicants and slow hiring cycles.",
-        solution: "Architected a unified recruitment SaaS that extracts candidate qualifications, computes fit scores, and provides an intuitive drag-and-drop candidate pipeline.",
-        architecture: "Client-side React 18 interface with optimistic UI updates, backed by an Express REST API and a MongoDB document store with schema validation.",
+        problem: "Recruiting teams faced manual overhead sorting unstructured PDF resumes across disconnected spreadsheets without unified candidate scoring, structured pipeline boards, or role-protected collaboration.",
+        whatIBuilt: [
+            "React.js and Next.js frontend interfaces integrated with backend REST APIs for resume parsing and job-fit scoring.",
+            "Interactive recruiting pipeline boards enabling hiring teams to track applicants across screening and interview stages.",
+            "Team collaboration evaluation scorecards and structured candidate profile comments.",
+            "JWT sessions and role-based access protection securing internal recruiting endpoints."
+        ],
+        solution: "Built a unified recruitment interface integrating resume parsing, candidate fit scoring, drag-and-drop review pipelines, and protected JWT/RBAC session endpoints.",
+        architecture: "React 18 and Next.js frontend connected to an Express/Node.js REST API layer and MongoDB document store with JWT authentication.",
+        architectureDiagram: {
+            flow: "[Next.js / React Pipeline UI] ──(REST + JWT/RBAC)──▶ [Node.js / Express API] ──▶ [MongoDB Candidate Store]",
+            layers: [
+                { layer: "Frontend UI", detail: "React.js & Next.js application with candidate pipeline boards and scoring views styled in Tailwind CSS." },
+                { layer: "API & Auth", detail: "Express.js REST endpoints enforcing JWT sessions and role-based access control." },
+                { layer: "Database", detail: "MongoDB document schemas storing parsed candidate profiles, scores, and evaluation notes." }
+            ]
+        },
         features: [
-            "Candidate qualification summary and automated skill tag extraction",
-            "Interactive sprint board for tracking applicants through review stages",
-            "Encrypted JWT authentication with secure HTTP-only session cookies",
+            "Candidate qualification summary and automated skill extraction views",
+            "Interactive hiring pipeline board for tracking applicants through review stages",
+            "JWT session authentication and role-based access control on internal routes",
             "Team collaboration comments and candidate rating scorecards"
         ],
-        challenges: [
+        challenges: [],
+        verifiedResults: [
             {
-                challenge: "Kanban board card drag-and-drop state conflicts during concurrent recruiter evaluations.",
-                solution: "Integrated optimistic UI mutations via React Query with server-side rollback guarantees."
+                claim: "JWT sessions and RBAC",
+                baselineAndResult: "Role-based access control across protected internal endpoints",
+                howMeasured: "Tested JWT validation, token expiration, role permissions, and unauthorized access attempts."
             }
         ],
-        results: "Decreased initial candidate screening time from 20 minutes to under 2 minutes per applicant."
+        results: "Delivered protected JWT/RBAC recruiting workspaces alongside candidate resume parsing, job-fit scoring, and pipeline collaboration.",
+        faqs: [
+            {
+                question: "What is my role on the Nexa hiring platform?",
+                answer: "As a Senior Full Stack Engineer at NextPak Agile Solutions (March 2023 to Present), I built React and Next.js modules for Nexa integrated with Node.js and Express backend APIs. My work covered candidate resume parsing views, job-fit scoring interfaces, interactive pipeline boards, team evaluation scorecards, and protected JWT authentication flows."
+            },
+            {
+                question: "How does Nexa protect candidate and recruiting data?",
+                answer: "Nexa secures internal recruiting endpoints with JWT sessions and role-based access control (RBAC) backed by HTTP-only session handling. Endpoint security was verified by testing JWT token validation, token expiration behavior, role permission boundaries across team accounts, and blocking unauthorized API access attempts before production deployment."
+            }
+        ]
     },
     {
         id: "prof-4",
@@ -254,7 +336,8 @@ export const projectsData: Project[] = [
         status: "LIVE",
         badge: "PRODUCTION",
         shortDescription: "On-demand local services marketplace connecting homeowners with vetted professionals for home maintenance, repair, and short-term jobs.",
-        fullDescription: "Tealpot is a complete on-demand services marketplace platform connecting customers with vetted local professionals for short-term maintenance and technical repairs. It handles real-time listings, work orders, scheduling, and secure job confirmations.",
+        fullDescription: "Tealpot is an on-demand local services marketplace connecting homeowners with verified local professionals for home maintenance, repairs, and short-term jobs. Engineered with Next.js, Node.js, Express, and MongoDB at NextPak Agile Solutions, it powers category and location discovery, work order management, provider verification, and booking notifications.",
+        summaryParagraph: "Tealpot is an on-demand local services marketplace connecting homeowners with verified local professionals for home maintenance, repairs, and short-term jobs. Engineered with Next.js, Node.js, Express, and MongoDB at NextPak Agile Solutions, it powers category and location discovery, work order management, provider verification, and booking notifications.",
         image: tealpotImg,
         featured: true,
         projectNumber: "03",
@@ -262,26 +345,52 @@ export const projectsData: Project[] = [
         liveUrl: "https://tealpot.com/",
         githubUrl: null,
         client: "Tealpot Global",
-        timeline: "2025",
-        role: "Full-Stack Developer",
+        timeline: "March 2023 — Present",
+        role: "Senior Full Stack Engineer",
+        roleOwnership: "Senior Full Stack Engineer at NextPak Agile Solutions (March 2023 to Present). Owned full-stack marketplace modules spanning Next.js App Router pages, Node.js/Express listing and work-order REST APIs, MongoDB compound indexing for multi-filter queries, and responsive booking flows.",
         technologies: ["Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-        problem: "Homeowners needed a trustworthy, fast way to discover vetted local tradespeople, while service providers lacked a frictionless platform to manage bookings and invoices.",
-        solution: "Built a high-performance Next.js web application featuring geolocation search, verified provider profiles, and transparent work order booking.",
-        architecture: "Next.js App Router for server-rendered SEO and fast first-contentful paint, connected to Node.js microservices and an indexed MongoDB database.",
-        features: [
-            "Category and location-based contractor search with radius filtering",
-            "Transparent work order generation and milestone tracking",
-            "Provider verification badges and customer rating systems",
-            "Real-time booking notification dispatch via SMS and email",
-            "Responsive layout optimized for mobile-first home service bookings"
+        problem: "Homeowners needed a reliable platform to find verified local service providers by location and trade, while tradespeople needed organized work-order scheduling and responsive multi-filter queries on growing MongoDB collections.",
+        whatIBuilt: [
+            "Responsive Next.js marketplace pages built with Tailwind CSS for mobile-first home service discovery and bookings.",
+            "Category and location-filtered contractor search APIs on Node.js and Express.",
+            "Work-order scheduling workflows, provider verification badges, and customer rating systems.",
+            "MongoDB compound indexing tuned for high-load aggregation and marketplace search queries."
         ],
-        challenges: [
+        solution: "Engineered a Next.js marketplace application connected to Node.js/Express work-order services and compound-indexed MongoDB collections.",
+        architecture: "Next.js App Router client UI communicating with Node.js/Express REST services and compound-indexed MongoDB collections.",
+        architectureDiagram: {
+            flow: "[Next.js Marketplace UI] ──(REST API)──▶ [Node.js / Express Services] ──▶ [MongoDB + Compound Indexes]",
+            layers: [
+                { layer: "Frontend", detail: "Next.js App Router pages styled with Tailwind CSS for mobile-first service bookings." },
+                { layer: "Backend Services", detail: "Node.js & Express APIs managing provider listings, work orders, verification, and notifications." },
+                { layer: "Database", detail: "MongoDB collections using compound indexing across category and location fields." }
+            ]
+        },
+        features: [
+            "Category and location-based contractor search",
+            "Work order generation, scheduling, and milestone tracking",
+            "Provider verification badges and customer rating systems",
+            "Booking confirmation dispatch via SMS and email"
+        ],
+        challenges: [],
+        verifiedResults: [
             {
-                challenge: "Spatial and category search queries slowed down when querying thousands of local provider entries.",
-                solution: "Created 2dsphere compound indexing on MongoDB location coordinates, slashing query latency to sub-30ms."
+                claim: "MongoDB compound indexing",
+                baselineAndResult: "Up to 45% reduction in aggregation query latency",
+                howMeasured: "Compared MongoDB aggregation execution times before and after compound indexing using the same dataset and queries."
             }
         ],
-        results: "Powered hundreds of local service transactions across multiple cities with zero downtime."
+        results: "Achieved up to 45% reduction in MongoDB aggregation query latency for marketplace search and listing workloads.",
+        faqs: [
+            {
+                question: "How does Tealpot keep multi-filter service searches responsive?",
+                answer: "Tealpot uses MongoDB compound indexing tuned for category and location query filters across service provider listings. Comparing MongoDB aggregation execution times on the same dataset before and after introducing compound indexes showed up to a 45% reduction in aggregation query latency for marketplace search workloads."
+            },
+            {
+                question: "What full-stack features did I work on in Tealpot?",
+                answer: "As Senior Full Stack Engineer at NextPak Agile Solutions (March 2023 to Present), I developed Next.js marketplace pages, Node.js and Express REST APIs, work-order booking flows, provider verification displays, notification triggers, and MongoDB compound indexes supporting mobile-first customer and tradesperson scheduling."
+            }
+        ]
     },
     {
         id: "prof-3",
@@ -292,7 +401,8 @@ export const projectsData: Project[] = [
         status: "LIVE",
         badge: "VERIFIED",
         shortDescription: "Secure real-time digital polling and voting portal featuring live SVG charts, anti-fraud vote protection, and custom team workspaces.",
-        fullDescription: "Vootee is a real-time online voting and polling web app designed for communities, teams, and conferences. It guarantees voting integrity through multi-layer verification and provides instant visual feedback through interactive tally charts.",
+        fullDescription: "Vootee is a real-time digital polling and online voting platform built for communities, teams, and live events. Focused on instant smartphone browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, live SVG bar-chart visualizations, and Redis-backed duplicate-vote protection.",
+        summaryParagraph: "Vootee is a real-time digital polling and online voting platform built for communities, teams, and live events. Focused on instant smartphone browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, live SVG bar-chart visualizations, and Redis-backed duplicate-vote protection.",
         image: vooteeImg,
         featured: true,
         projectNumber: "04",
@@ -302,23 +412,43 @@ export const projectsData: Project[] = [
         client: "Vootee Inc.",
         timeline: "2024",
         role: "Frontend & Full-Stack Lead",
+        roleOwnership: "Frontend & Full-Stack Lead (2024). Owned reusable React component architecture, SEO-friendly client rendering, animated SVG bar-chart tally visualizations, multi-layer duplicate-vote validation APIs, and Redis-backed ballot handling.",
         technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "SVG Charts", "CSS3"],
-        problem: "Organizers lacked an easy, fraud-resistant voting tool that worked seamlessly on smartphones without mandatory heavy app downloads.",
-        solution: "Built a lightweight progressive web app with instant QR code join flows, fingerprint vote de-duplication, and SVG bar charts that animate live as votes arrive.",
-        architecture: "React frontend with SVG data visualizations, powered by an Express API with Redis-based de-duplication and MongoDB tally storage.",
+        problem: "Organizers needed an accessible online polling tool that worked smoothly inside mobile web browsers without forcing attendees to install native apps, while keeping live ballot tallies responsive and preventing duplicate votes.",
+        whatIBuilt: [
+            "Reusable React web interface and SEO-friendly component structure designed for direct smartphone browser participation.",
+            "Poll creation workflows supporting custom option cards, QR code join links, and countdown timers.",
+            "Live SVG bar-chart visualizations and exportable voting audit logs.",
+            "Node.js and Express voting endpoints backed by Redis ballot de-duplication and MongoDB storage."
+        ],
+        solution: "Built a lightweight React polling interface with animated SVG charts, Express REST endpoints, and Redis-based duplicate-vote checks.",
+        architecture: "React frontend with SVG tally visualizations backed by an Express API, Redis de-duplication layer, and MongoDB ballot storage.",
+        architectureDiagram: {
+            flow: "[React Browser UI + SVG Charts] ──(REST API)──▶ [Node.js / Express API] ──▶ [Redis De-duplication + MongoDB]",
+            layers: [
+                { layer: "Frontend UI", detail: "Reusable React.js components with CSS3 styling and animated SVG tally charts." },
+                { layer: "API & Cache", detail: "Node.js & Express API validating votes and buffering tallies in Redis." },
+                { layer: "Database", detail: "MongoDB persistent storage for polls, ballots, and exportable audit summaries." }
+            ]
+        },
         features: [
             "Instant poll creation with custom option cards and countdown timers",
-            "Live vote aggregation with smooth SVG chart animations",
-            "Multi-factor vote validation preventing duplicate entries",
-            "Exportable voting audit logs and analytical summaries"
+            "Live vote aggregation with smooth SVG chart displays",
+            "Multi-factor duplicate-vote validation via Redis",
+            "Exportable voting audit logs and poll summaries"
         ],
-        challenges: [
+        challenges: [],
+        results: "",
+        faqs: [
             {
-                challenge: "Rapid burst traffic during live event keynotes overwhelmed standard database write operations.",
-                solution: "Buffered vote tallies in an in-memory Redis pipeline and flushed to MongoDB in batched transactions."
+                question: "How does Vootee render live poll results cleanly in browsers?",
+                answer: "Vootee renders poll tallies using lightweight custom SVG bar charts directly inside a React web interface styled with CSS3. Attendees participate immediately through mobile web browsers without downloading any native application, while batch-processed votes update chart displays smoothly across community and event polls."
+            },
+            {
+                question: "How does Vootee prevent duplicate ballot submissions?",
+                answer: "The Node.js and Express backend runs multi-layer ballot validation using in-memory Redis checks before persisting finalized tally transactions to MongoDB. Keeping duplicate detection in Redis avoids database bottlenecks during concentrated voting periods while maintaining exportable audit logs for poll organizers."
             }
-        ],
-        results: "Successfully hosted live polling across 50+ virtual community events with over 15,000 recorded ballots."
+        ]
     },
     {
         id: "prof-5",
