@@ -8,6 +8,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "../assets/scss/style.scss";
 import "../assets/scss/editorial-reference.scss";
 import ClientShell from "../components/ClientShell";
+import TrackClicks from "../components/TrackClicks";
 import { personalInfo } from "../data/portfolioData";
 
 const poppins = Poppins({
@@ -163,6 +164,7 @@ export default function RootLayout({
                     {children}
                 </ClientShell>
                 <Analytics />
+                <TrackClicks />
                 <SpeedInsights />
             </body>
         </html>

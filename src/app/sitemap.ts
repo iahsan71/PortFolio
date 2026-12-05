@@ -54,6 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1.0,
         },
         {
+            url: `${baseUrl}/privacy/`,
+            lastModified: "2026-12-05T00:00:00.000Z",
+            changeFrequency: "yearly",
+            priority: 0.3,
+        },
+        {
             url: `${baseUrl}/about/`,
             lastModified: getLastModified(["src/app/about/page.tsx"], "2026-12-04T09:00:00.000Z"),
             changeFrequency: "monthly",

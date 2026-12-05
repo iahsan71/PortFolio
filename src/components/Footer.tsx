@@ -99,6 +99,7 @@ const Footer: React.FC = () => {
                     <Link href="/about" className="m-footer-link">About</Link>
                     <Link href="/work" className="m-footer-link">All Projects</Link>
                     <Link href="/games" className="m-footer-link">Games</Link>
+                    <Link href="/privacy" className="m-footer-link">Privacy</Link>
                     <a
                         href="https://blogs.ahsanafzal.com"
                         target="_blank"

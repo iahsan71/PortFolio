@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@vercel/analytics";
 
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -50,6 +51,7 @@ const CommandPalette: React.FC = () => {
                 link.href = personalInfo.resumeUrl;
                 link.download = "Ahsan-Afzal-Resume.pdf";
                 link.click();
+                try { track("resume_download"); } catch { /* ignore */ }
             }
         },
         { name: "Open GitHub Profile", category: "External", icon: <Github size={16} />, action: () => window.open(personalInfo.github, "_blank", "noopener,noreferrer") },
