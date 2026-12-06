@@ -496,6 +496,39 @@ export const projectsData: Project[] = [
                 solution: "Implemented hardware-accelerated CSS animations and disabled heavy particle rendering on mobile screens."
             }
         ],
+        roleOwnership: "Personal project. I designed and built this portfolio myself: the typed data layer, the page and component structure, the styling, the routing for every case study and the static export. The Git history for this repository was written by me alone.",
+        whatIBuilt: [
+            "A command palette opened with Ctrl+K or Cmd+K and driven with the arrow keys, Enter and Escape.",
+            "A custom cursor that is switched off on touch devices and on screens narrower than 1024 px.",
+            "A canvas particle background whose particle count scales with the screen area (between 40 and 85) and which is skipped when the visitor prefers reduced motion.",
+            "A skills marquee built from the same typed data as the rest of the site, with the list duplicated so the loop is seamless.",
+            "One statically generated page per case study, each with its own metadata, breadcrumb structured data and, where FAQs exist, FAQ structured data.",
+            "A static export (output: export, trailing slashes) with unoptimized images, so the site needs no image server."
+        ],
+        architectureDiagram: {
+            flow: "[Typed data modules: src/data + src/types]\n            |\n            v\n[Next.js 14 App Router + React 18 components (SCSS, Bootstrap, Framer Motion)]\n            |\n            v\n[Static export: output \"export\" -> out/ (HTML, CSS, JS)]",
+            alt: "Architecture flow: typed data modules feed Next.js 14 App Router pages and React components, which are exported as static HTML, CSS and JavaScript.",
+            layers: [
+                { layer: "Data", detail: "Portfolio content lives in typed TypeScript modules in src/data, with their interfaces in src/types/portfolio.ts." },
+                { layer: "UI", detail: "React 18 components styled with SCSS and Bootstrap, with Framer Motion for animation." },
+                { layer: "Rendering", detail: "Next.js 14 App Router pages generated at build time (generateStaticParams for each case study)." },
+                { layer: "Output", detail: "A static export written to the out folder: plain HTML, CSS and JavaScript files." }
+            ]
+        },
+        faqs: [
+            {
+                question: "What is this portfolio built with?",
+                answer: "Next.js 14 with the App Router, React 18 and TypeScript, styled with SCSS and Bootstrap, with Framer Motion for animation. The site is exported as static HTML, CSS and JavaScript."
+            },
+            {
+                question: "Can the site be navigated with a keyboard?",
+                answer: "Yes. The command palette opens with Ctrl+K or Cmd+K, moves with the arrow keys, selects with Enter and closes with Escape."
+            },
+            {
+                question: "How are the case study pages generated?",
+                answer: "At build time from typed data. Each case study is a statically generated page with its own metadata and breadcrumb structured data, plus FAQ structured data when the case study has FAQs."
+            }
+        ],
         results: "Achieved 98+ Lighthouse scores across Performance, Accessibility, and SEO."
     }
 ];

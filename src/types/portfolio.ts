@@ -88,6 +88,7 @@ export interface Project {
     whatIBuilt?: string[];
     architectureDiagram?: {
         flow: string;
+        alt?: string;
         layers: CaseStudyArchitectureNode[];
     };
     verifiedResults?: CaseStudyResultItem[];

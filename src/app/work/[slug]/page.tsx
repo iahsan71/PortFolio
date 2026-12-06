@@ -7,6 +7,7 @@ import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import { personalInfo, projectsData } from "../../../data/portfolioData";
 import { getRelatedCaseStudies } from "../../../data/caseStudyLinks";
+import CaseStudyExtras from "../../../components/CaseStudyExtras";
 import {
     ArrowLeft,
     ArrowUpRight,
@@ -700,6 +701,9 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                     </p>
                                 </div>
                             )}
+
+                            {/* Additive sections (role, what I built, architecture, FAQ) when the entry provides them */}
+                            <CaseStudyExtras project={project} />
                         </div>
                     )}
 
