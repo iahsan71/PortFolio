@@ -200,6 +200,10 @@ export default function AboutPage() {
                         </div>
                     </div>
 
+                    <p className="mt-5" style={{ fontSize: "1rem", color: "var(--m-muted)", lineHeight: 1.6 }}>
+                        To see what I have built, read the <Link href="/work/" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>full-stack and AI project case studies</Link>.
+                    </p>
+
                     {/* Get in Touch CTA Card */}
                     <div className="mt-5 pt-5" style={{ borderTop: "1px solid var(--m-border)" }}>
                         <div

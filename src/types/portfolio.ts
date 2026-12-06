@@ -80,6 +80,8 @@ export interface Project {
     status: string;
     badge: string;
     shortDescription: string;
+    /** SEO meta description (140-158 chars). Falls back to summaryParagraph, then shortDescription. */
+    metaDescription?: string;
     fullDescription: string;
     summaryParagraph?: string;
     roleOwnership?: string;
