@@ -432,7 +432,7 @@ export const projectsData: Project[] = [
         status: "LIVE",
         badge: "DEPLOYED",
         shortDescription: "Gaming marketplace for Lords Mobile accounts, gems and automated bot services.",
-        metaDescription: "Lord's Hub case study: client gaming marketplace for Lords Mobile accounts and gems with real-time order tracking, built with React and Firebase.",
+        metaDescription: "Lord's Hub case study: client gaming marketplace for Lords Mobile accounts and gems with real-time order tracking, built with React.",
         fullDescription: "Lord's Hub is a specialized gaming marketplace and automation service portal built for competitive gamers. It provides authenticated order pipelines, real-time inventory listings for Lords Mobile accounts and gems, and automated bot delivery services.",
         image: lordshubImg,
         featured: true,
