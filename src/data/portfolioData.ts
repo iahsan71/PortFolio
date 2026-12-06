@@ -506,7 +506,7 @@ export const projectsData: Project[] = [
             "A static export (output: export, trailing slashes) with unoptimized images, so the site needs no image server."
         ],
         architectureDiagram: {
-            flow: "[Typed data modules: src/data + src/types]\n            |\n            v\n[Next.js 14 App Router + React 18 components (SCSS, Bootstrap, Framer Motion)]\n            |\n            v\n[Static export: output \"export\" -> out/ (HTML, CSS, JS)]",
+            flow: "[Typed data: src/data, src/types]\n            |\n            v\n[Next.js 14 App Router + React]\n            |\n            v\n[Static export: out/]",
             alt: "Architecture flow: typed data modules feed Next.js 14 App Router pages and React components, which are exported as static HTML, CSS and JavaScript.",
             layers: [
                 { layer: "Data", detail: "Portfolio content lives in typed TypeScript modules in src/data, with their interfaces in src/types/portfolio.ts." },
