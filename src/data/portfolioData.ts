@@ -459,7 +459,7 @@ export const projectsData: Project[] = [
                 solution: "Implemented memoized selector hooks and targeted Firestore snapshot listeners scoped to active categories."
             }
         ],
-        results: "Facilitated over $35,000 in peer-to-peer services with a 99.4% positive seller satisfaction rating."
+        results: ""
     },
     {
         id: "prof-6",
