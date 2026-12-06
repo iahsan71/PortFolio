@@ -492,8 +492,8 @@ export const projectsData: Project[] = [
         ],
         challenges: [
             {
-                challenge: "Canvas background particles created CPU spikes on lower-end mobile devices.",
-                solution: "Implemented hardware-accelerated CSS animations and disabled heavy particle rendering on mobile screens."
+                challenge: "A full-screen canvas particle background can cost more than it should on small or low-powered screens.",
+                solution: "The particle count scales with the screen area (between 40 and 85 particles) and the effect is skipped when the visitor prefers reduced motion. It still renders on mobile screens. The custom cursor, by contrast, is switched off on touch devices and below 1024 px."
             }
         ],
         roleOwnership: "Personal project. I designed and built this portfolio myself: the typed data layer, the page and component structure, the styling, the routing for every case study and the static export. The Git history for this repository was written by me alone.",
@@ -529,7 +529,7 @@ export const projectsData: Project[] = [
                 answer: "At build time from typed data. Each case study is a statically generated page with its own metadata and breadcrumb structured data, plus FAQ structured data when the case study has FAQs."
             }
         ],
-        results: "Achieved 98+ Lighthouse scores across Performance, Accessibility, and SEO."
+        results: "Lab results, not field data: Lighthouse 12.8.2, mobile emulation, median of 3 runs on 6 December 2026 against the production site. This page scored Performance 87, Accessibility 100, Best Practices 96 and SEO 100. The home page scored Performance 80, Accessibility 100, Best Practices 96 and SEO 100."
     }
 ];
 
