@@ -141,7 +141,7 @@ export const experiencesData: Experience[] = [
             "Full-stack modules for flagship products including NextAssist AI, Tealpot and Nexa.",
             "JWT sessions and RBAC (role-based access control) protecting internal platform endpoints.",
             "Real-time websocket telemetry dashboards with live metrics and data visualization.",
-            "MongoDB compound indexing reducing high-load aggregation query latency by up to 45%.",
+            "MongoDB compound indexing tuned for high-load aggregation queries.",
             "AI tooling (Cursor, Claude Code, Antigravity) with structured prompt engineering to accelerate shipping velocity."
         ],
         technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "Tailwind CSS", "Redux Toolkit"]
@@ -214,22 +214,16 @@ export const projectsData: Project[] = [
             "AI chatbot workflows, WhatsApp messaging/scheduling, and MCP server tool access"
         ],
         challenges: [],
-        verifiedResults: [
-            {
-                claim: "MongoDB compound indexing",
-                baselineAndResult: "Up to 45% reduction in aggregation query latency",
-                howMeasured: "Compared MongoDB aggregation execution times before and after compound indexing using the same dataset and queries."
-            }
-        ],
-        results: "Up to 45% reduction in MongoDB aggregation query latency compared across the same dataset and queries.",
+        verifiedResults: [],
+        results: "",
         faqs: [
             {
                 question: "What does NextAssist AI automate for businesses?",
                 answer: "NextAssist AI automates 24/7 customer support, lead qualification, appointment scheduling, order handling, and FAQ responses across web chat and WhatsApp. Built with React, Next.js, Node.js, and MongoDB, it also connects AI workflows to internal tools through an MCP server and streams live operational telemetry to team dashboards via WebSockets."
             },
             {
-                question: "How was MongoDB aggregation latency reduced in NextAssist AI?",
-                answer: "We created targeted MongoDB compound indexes matched to the platform's high-load aggregation queries. By comparing aggregation execution times before and after adding compound indexes on the exact same dataset and query workloads, query latency dropped by up to 45%, keeping analytics and search views responsive under production traffic."
+                question: "How does NextAssist AI use MongoDB compound indexes?",
+                answer: "We created targeted MongoDB compound indexes matched to the platform's high-load aggregation queries, which power the analytics and search views."
             },
             {
                 question: "How are internal endpoints and live dashboards secured?",
@@ -345,18 +339,12 @@ export const projectsData: Project[] = [
             "Booking confirmation dispatch via SMS and email"
         ],
         challenges: [],
-        verifiedResults: [
-            {
-                claim: "MongoDB compound indexing",
-                baselineAndResult: "Up to 45% reduction in aggregation query latency",
-                howMeasured: "Compared MongoDB aggregation execution times before and after compound indexing using the same dataset and queries."
-            }
-        ],
-        results: "Achieved up to 45% reduction in MongoDB aggregation query latency for marketplace search and listing workloads.",
+        verifiedResults: [],
+        results: "",
         faqs: [
             {
-                question: "How does Tealpot keep multi-filter service searches responsive?",
-                answer: "Tealpot uses MongoDB compound indexing tuned for category and location query filters across service provider listings. Comparing MongoDB aggregation execution times on the same dataset before and after introducing compound indexes showed up to a 45% reduction in aggregation query latency for marketplace search workloads."
+                question: "How does Tealpot index its multi-filter service searches?",
+                answer: "Tealpot uses MongoDB compound indexing tuned for category and location query filters across service provider listings."
             },
             {
                 question: "What full-stack features did I work on in Tealpot?",

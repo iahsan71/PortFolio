@@ -25,13 +25,13 @@ const About: React.FC = () => {
             title: "Database Performance",
             description: (
                 <>
-                    Designing aggregation pipelines, compound indexing, and reducing query latency{" "}
+                    Designing aggregation pipelines and compound indexes for high-load queries, as in the{" "}
                     <Link
                         href="/work/nextassist-ai/"
-                        aria-label="Read the NextAssist AI case study for MongoDB latency reduction"
+                        aria-label="Read the NextAssist AI case study"
                         style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}
                     >
-                        by up to 45%
+                        NextAssist AI case study
                     </Link>
                     .
                 </>
