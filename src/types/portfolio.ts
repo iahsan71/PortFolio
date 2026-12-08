@@ -78,7 +78,7 @@ export interface Project {
     category: string;
     categoryTag: string;
     status: string;
-    badge: string;
+    badge?: string;
     shortDescription: string;
     /** SEO meta description (140-158 chars). Falls back to summaryParagraph, then shortDescription. */
     metaDescription?: string;
