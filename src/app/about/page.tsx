@@ -101,7 +101,7 @@ export default function AboutPage() {
                             , I architect and build resilient web applications from the database schema up to the user-facing interface.
                         </p>
                         <p>
-                            My engineering journey began with an insatiable curiosity for how internet platforms operate at scale. Over the years, I&apos;ve transformed that passion into delivering mission-critical applications: business automation engines with AI ticket routing (<strong style={{ color: "var(--m-text)" }}>NextAssist AI</strong>), candidate screening suites (<strong style={{ color: "var(--m-text)" }}>Nexa</strong>), and high-traffic consumer marketplaces (<strong style={{ color: "var(--m-text)" }}>Tealpot</strong> and <strong style={{ color: "var(--m-text)" }}>Lordhub</strong>).
+                            My engineering journey began with an insatiable curiosity for how internet platforms operate at scale. Over the years, I&apos;ve transformed that passion into delivering mission-critical applications: business automation engines with AI ticket routing (<strong style={{ color: "var(--m-text)" }}>NextAssist AI</strong>), candidate screening suites (<strong style={{ color: "var(--m-text)" }}>Nexa</strong>), and consumer marketplaces (<strong style={{ color: "var(--m-text)" }}>Tealpot</strong> and <strong style={{ color: "var(--m-text)" }}>Lord&apos;s Hub</strong>).
                         </p>
                         <p>
                             I firmly believe that high-performing software is built at the intersection of clean architecture, defensive security, database query discipline, and empathetic user experience. When I&apos;m not designing REST API routers or tuning MongoDB pipelines, I explore AI developer tooling like Cursor AI, Claude Code, and Antigravity to dramatically amplify engineering velocity.
@@ -199,6 +199,10 @@ export default function AboutPage() {
                             </div>
                         </div>
                     </div>
+
+                    <p className="mt-5" style={{ fontSize: "1rem", color: "var(--m-muted)", lineHeight: 1.6 }}>
+                        To see what I have built, read the <Link href="/work/" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>full-stack and AI project case studies</Link>.
+                    </p>
 
                     {/* Get in Touch CTA Card */}
                     <div className="mt-5 pt-5" style={{ borderTop: "1px solid var(--m-border)" }}>
