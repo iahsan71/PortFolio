@@ -214,8 +214,8 @@ export default function WorkView() {
                                             {/* Top Card Meta Row */}
                                             <div className="d-flex flex-wrap justify-content-between align-items-center px-3 px-sm-4 pt-3 pb-2 font-mono-m gap-2" style={{ fontSize: "0.725rem", borderBottom: "1px solid var(--m-border)" }}>
                                                 <div className="d-flex align-items-center gap-2">
-                                                    <span style={{ display: "inline-block", width: "7px", height: "7px", borderRadius: "50%", background: "var(--m-accent)", boxShadow: "0 0 8px var(--m-accent)" }} />
-                                                    <span style={{ color: "var(--m-accent)", letterSpacing: "0.15em", fontWeight: 700 }}>{project.status || "LIVE"}</span>
+                                                    <span style={{ display: "inline-block", width: "7px", height: "7px", borderRadius: "50%", background: project.status === "OFFLINE" ? "var(--m-muted)" : "var(--m-accent)", boxShadow: project.status === "OFFLINE" ? "none" : "0 0 8px var(--m-accent)" }} />
+                                                    <span style={{ color: project.status === "OFFLINE" ? "var(--m-muted)" : "var(--m-accent)", letterSpacing: "0.15em", fontWeight: 700 }}>{project.status || "LIVE"}</span>
                                                     <span style={{ opacity: 0.35, color: "var(--m-muted)" }}>•</span>
                                                     <span
                                                         style={{

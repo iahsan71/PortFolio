@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import { personalInfo, projectsData } from "../../../data/portfolioData";
+import { getRelatedCaseStudies } from "../../../data/caseStudyLinks";
+import CaseStudyExtras from "../../../components/CaseStudyExtras";
 import {
     ArrowLeft,
     ArrowUpRight,
@@ -32,7 +34,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
 
     return {
         title: `${project.title} — Case Study`,
-        description: project.summaryParagraph || project.shortDescription,
+        description: project.metaDescription || project.summaryParagraph || project.shortDescription,
         alternates: {
             canonical: `https://www.ahsanafzal.com/work/${project.slug}/`
         },
@@ -63,6 +65,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
     const project = projectsData.find((p) => p.slug === params.slug);
     if (!project) notFound();
 
+    const relatedCaseStudies = getRelatedCaseStudies(project.slug);
     const related = projectsData.filter((p) => p.slug !== project.slug).slice(0, 2);
 
     const softwareAppJsonLd = {
@@ -191,7 +194,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                             </span>
                             <span className="m-pill">
                                 <span>STATUS:</span>
-                                <span style={{ color: "#10b981", fontWeight: 700 }}>{project.status}</span>
+                                <span style={{ color: project.status === "OFFLINE" ? "var(--m-muted)" : "#10b981", fontWeight: 700 }}>{project.status}</span>
                             </span>
                             <span className="m-pill">
                                 <span>TYPE:</span>
@@ -263,6 +266,9 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 ACTION
                             </span>
                             <div className="d-flex align-items-center gap-2">
+                                {!project.liveUrl && project.liveNote && (
+                                    <span style={{ fontSize: "0.95rem", color: "var(--m-muted)" }}>{project.liveNote}</span>
+                                )}
                                 {project.liveUrl && (
                                     <a
                                         href={project.liveUrl}
@@ -698,6 +704,9 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                     </p>
                                 </div>
                             )}
+
+                            {/* Additive sections (role, what I built, architecture, FAQ) when the entry provides them */}
+                            <CaseStudyExtras project={project} />
                         </div>
                     )}
 
@@ -766,6 +775,22 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                             ))}
                         </div>
                     </div>
+
+                    {/* Related case studies (links only) */}
+                    <nav aria-label="Related case studies" className="mt-4 pt-4" style={{ borderTop: "1px solid var(--m-border)" }}>
+                        <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.75rem" }}>
+                            Related case studies
+                        </h3>
+                        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.5rem" }}>
+                            {relatedCaseStudies.map((c) => (
+                                <li key={c.slug}>
+                                    <Link href={`/work/${c.slug}/`} style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                                        {c.anchor}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
                 </div>
             </main>
 

@@ -9,6 +9,7 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Experience from "../components/Experience";
 import Projects from "../components/Projects";
+import SelectedWork from "../components/SelectedWork";
 import Awards from "../components/Awards";
 import Education from "../components/Education";
 import LatestPosts from "../components/LatestPosts";
@@ -49,6 +50,7 @@ const MainView: React.FC<MainViewProps> = ({ latestPosts }) => {
                 <Skills />
                 <Experience />
                 <Projects />
+                <SelectedWork />
                 <Awards />
                 <Education />
                 <LatestPosts posts={latestPosts} />

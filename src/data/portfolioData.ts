@@ -141,7 +141,7 @@ export const experiencesData: Experience[] = [
             "Full-stack modules for flagship products including NextAssist AI, Tealpot and Nexa.",
             "JWT sessions and RBAC (role-based access control) protecting internal platform endpoints.",
             "Real-time websocket telemetry dashboards with live metrics and data visualization.",
-            "MongoDB compound indexing reducing high-load aggregation query latency by up to 45%.",
+            "MongoDB compound indexing tuned for high-load aggregation queries.",
             "AI tooling (Cursor, Claude Code, Antigravity) with structured prompt engineering to accelerate shipping velocity."
         ],
         technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "Tailwind CSS", "Redux Toolkit"]
@@ -174,6 +174,7 @@ export const projectsData: Project[] = [
         badge: "PRODUCTION",
         hasAiTag: true,
         shortDescription: "Enterprise business automation and ticket routing platform with real-time analytics graphs, AI-assisted triage, and live customer booking dashboard.",
+        metaDescription: "NextAssist AI case study: 24/7 AI support agent for web chat and WhatsApp, built on MCP servers, Next.js and MongoDB compound indexes.",
         fullDescription: "NextAssist AI is an enterprise AI virtual-employee and business automation platform built at NextPak Agile Solutions. It handles 24/7 customer support, lead qualification, appointment bookings, orders, and ticket routing across web chat and WhatsApp, backed by Model Context Protocol (MCP) servers, real-time WebSocket telemetry dashboards, and JWT role-based access control.",
         summaryParagraph: "NextAssist AI is an enterprise AI virtual-employee and business automation platform built at NextPak Agile Solutions. It handles 24/7 customer support, lead qualification, appointment bookings, orders, and ticket routing across web chat and WhatsApp, backed by Model Context Protocol (MCP) servers, real-time WebSocket telemetry dashboards, and JWT role-based access control.",
         image: nextassistImg,
@@ -213,22 +214,16 @@ export const projectsData: Project[] = [
             "AI chatbot workflows, WhatsApp messaging/scheduling, and MCP server tool access"
         ],
         challenges: [],
-        verifiedResults: [
-            {
-                claim: "MongoDB compound indexing",
-                baselineAndResult: "Up to 45% reduction in aggregation query latency",
-                howMeasured: "Compared MongoDB aggregation execution times before and after compound indexing using the same dataset and queries."
-            }
-        ],
-        results: "Up to 45% reduction in MongoDB aggregation query latency compared across the same dataset and queries.",
+        verifiedResults: [],
+        results: "",
         faqs: [
             {
                 question: "What does NextAssist AI automate for businesses?",
                 answer: "NextAssist AI automates 24/7 customer support, lead qualification, appointment scheduling, order handling, and FAQ responses across web chat and WhatsApp. Built with React, Next.js, Node.js, and MongoDB, it also connects AI workflows to internal tools through an MCP server and streams live operational telemetry to team dashboards via WebSockets."
             },
             {
-                question: "How was MongoDB aggregation latency reduced in NextAssist AI?",
-                answer: "We created targeted MongoDB compound indexes matched to the platform's high-load aggregation queries. By comparing aggregation execution times before and after adding compound indexes on the exact same dataset and query workloads, query latency dropped by up to 45%, keeping analytics and search views responsive under production traffic."
+                question: "How does NextAssist AI use MongoDB compound indexes?",
+                answer: "We created targeted MongoDB compound indexes matched to the platform's high-load aggregation queries, which power the analytics and search views."
             },
             {
                 question: "How are internal endpoints and live dashboards secured?",
@@ -246,6 +241,7 @@ export const projectsData: Project[] = [
         badge: "PRODUCTION",
         hasAiTag: true,
         shortDescription: "Next-generation hiring and applicant tracking system featuring candidate profile scoring, interview pipeline stages, and resume parsing.",
+        metaDescription: "Nexa case study: AI hiring and applicant tracking platform with resume parsing, job-fit scoring and drag-and-drop interview pipelines on Next.js.",
         fullDescription: "Nexa is an AI hiring and applicant tracking platform built during my work at NextPak Agile Solutions. It helps recruiting teams source, screen, and evaluate candidates through automated resume parsing, job-fit scoring, drag-and-drop interview pipelines, team evaluation scorecards, and JWT-authenticated recruiting workspaces.",
         summaryParagraph: "Nexa is an AI hiring and applicant tracking platform built during my work at NextPak Agile Solutions. It helps recruiting teams source, screen, and evaluate candidates through automated resume parsing, job-fit scoring, drag-and-drop interview pipelines, team evaluation scorecards, and JWT-authenticated recruiting workspaces.",
         image: nexaImg,
@@ -305,6 +301,7 @@ export const projectsData: Project[] = [
         status: "LIVE",
         badge: "PRODUCTION",
         shortDescription: "On-demand local services marketplace connecting homeowners with vetted professionals for home maintenance, repair, and short-term jobs.",
+        metaDescription: "Tealpot case study: on-demand local services marketplace built with Next.js, Node.js and MongoDB, using compound indexes for category and location search.",
         fullDescription: "Tealpot is an on-demand local services marketplace connecting homeowners with verified local professionals for home maintenance, repairs, and short-term jobs. Engineered with Next.js, Node.js, Express, and MongoDB at NextPak Agile Solutions, it powers category and location discovery, work order management, provider verification, and booking notifications.",
         summaryParagraph: "Tealpot is an on-demand local services marketplace connecting homeowners with verified local professionals for home maintenance, repairs, and short-term jobs. Engineered with Next.js, Node.js, Express, and MongoDB at NextPak Agile Solutions, it powers category and location discovery, work order management, provider verification, and booking notifications.",
         image: tealpotImg,
@@ -342,18 +339,12 @@ export const projectsData: Project[] = [
             "Booking confirmation dispatch via SMS and email"
         ],
         challenges: [],
-        verifiedResults: [
-            {
-                claim: "MongoDB compound indexing",
-                baselineAndResult: "Up to 45% reduction in aggregation query latency",
-                howMeasured: "Compared MongoDB aggregation execution times before and after compound indexing using the same dataset and queries."
-            }
-        ],
-        results: "Achieved up to 45% reduction in MongoDB aggregation query latency for marketplace search and listing workloads.",
+        verifiedResults: [],
+        results: "",
         faqs: [
             {
-                question: "How does Tealpot keep multi-filter service searches responsive?",
-                answer: "Tealpot uses MongoDB compound indexing tuned for category and location query filters across service provider listings. Comparing MongoDB aggregation execution times on the same dataset before and after introducing compound indexes showed up to a 45% reduction in aggregation query latency for marketplace search workloads."
+                question: "How does Tealpot index its multi-filter service searches?",
+                answer: "Tealpot uses MongoDB compound indexing tuned for category and location query filters across service provider listings."
             },
             {
                 question: "What full-stack features did I work on in Tealpot?",
@@ -367,55 +358,56 @@ export const projectsData: Project[] = [
         title: "Vootee",
         category: "Full-Stack",
         categoryTag: "SAAS PLATFORM",
-        status: "LIVE",
-        badge: "VERIFIED",
-        shortDescription: "Secure real-time digital polling and voting portal featuring live SVG charts, anti-fraud vote protection, and custom team workspaces.",
-        fullDescription: "Vootee is a real-time digital polling and online voting platform built for communities, teams, and live events. Focused on instant smartphone browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, live SVG bar-chart visualizations, and Redis-backed duplicate-vote protection.",
-        summaryParagraph: "Vootee is a real-time digital polling and online voting platform built for communities, teams, and live events. Focused on instant smartphone browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, live SVG bar-chart visualizations, and Redis-backed duplicate-vote protection.",
+        status: "OFFLINE",
+        shortDescription: "Online photo and video contest platform with free and paid voting, leaderboards, prizes and Stripe payments.",
+        metaDescription: "Vootee case study: online photo and video contest platform with free and paid voting, leaderboards and prize payouts, built with Next.js, React and Stripe.",
+        fullDescription: "Vootee is an online contest platform where organizers run photo or video contests and people vote for entries. Built for browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, free and paid voting, prize payouts through Stripe, and Redis-backed duplicate-vote protection.",
+        summaryParagraph: "Vootee is an online contest platform where organizers run photo or video contests and people vote for entries. Built for browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, free and paid voting, prize payouts through Stripe, and Redis-backed duplicate-vote protection.",
         image: vooteeImg,
         featured: true,
         projectNumber: "04",
         ownership: "Company Project",
-        liveUrl: "https://vootee.com/",
+        liveUrl: null,
+        liveNote: "The live site is currently offline.",
         githubUrl: null,
         client: "Vootee Inc.",
         timeline: "2024",
         role: "Frontend & Full-Stack Lead",
-        roleOwnership: "Frontend & Full-Stack Lead (2024). Owned reusable React component architecture, SEO-friendly client rendering, animated SVG bar-chart tally visualizations, multi-layer duplicate-vote validation APIs, and Redis-backed ballot handling.",
-        technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "SVG Charts", "CSS3"],
-        problem: "Organizers needed an accessible online polling tool that worked smoothly inside mobile web browsers without forcing attendees to install native apps, while keeping live ballot tallies responsive and preventing duplicate votes.",
+        roleOwnership: "Frontend & Full-Stack Lead (2024). Owned reusable React component architecture, SEO-friendly client rendering, contest and voting flows, multi-layer duplicate-vote validation APIs, and Redis-backed vote handling.",
+        technologies: ["Next.js", "React.js", "Redux Toolkit", "Tailwind CSS", "Firebase Auth", "Stripe", "Node.js", "Express.js", "MongoDB"],
+        problem: "Organizers needed an accessible online contest tool that worked in mobile web browsers without forcing participants to install native apps, while keeping vote counts up to date and preventing duplicate votes.",
         whatIBuilt: [
             "Reusable React web interface and SEO-friendly component structure designed for direct smartphone browser participation.",
-            "Poll creation workflows supporting custom option cards, QR code join links, and countdown timers.",
-            "Live SVG bar-chart visualizations and exportable voting audit logs.",
-            "Node.js and Express voting endpoints backed by Redis ballot de-duplication and MongoDB storage."
+            "Multi-step contest creation: details, participation rules, voting mode, dates and prizes.",
+            "Contest pages with leaderboards, countdown timers, and free or paid voting.",
+            "Node.js and Express voting endpoints backed by Redis vote de-duplication and MongoDB storage."
         ],
-        solution: "Built a lightweight React polling interface with animated SVG charts, Express REST endpoints, and Redis-based duplicate-vote checks.",
-        architecture: "React frontend with SVG tally visualizations backed by an Express API, Redis de-duplication layer, and MongoDB ballot storage.",
+        solution: "Built a Next.js contest interface with Stripe payments, Express REST endpoints, and Redis-based duplicate-vote checks.",
+        architecture: "Next.js frontend with Firebase Auth and Stripe, backed by an Express API, Redis de-duplication layer, and MongoDB vote storage.",
         architectureDiagram: {
-            flow: "[React Browser UI + SVG Charts] ──(REST API)──▶ [Node.js / Express API] ──▶ [Redis De-duplication + MongoDB]",
+            flow: "[Next.js Browser UI] ──(REST API)──▶ [Node.js / Express API] ──▶ [Redis De-duplication + MongoDB]",
             layers: [
-                { layer: "Frontend UI", detail: "Reusable React.js components with CSS3 styling and animated SVG tally charts." },
+                { layer: "Frontend UI", detail: "Reusable React components in Next.js with Tailwind CSS styling." },
                 { layer: "API & Cache", detail: "Node.js & Express API validating votes and buffering tallies in Redis." },
-                { layer: "Database", detail: "MongoDB persistent storage for polls, ballots, and exportable audit summaries." }
+                { layer: "Database", detail: "MongoDB persistent storage for contests and votes." }
             ]
         },
         features: [
-            "Instant poll creation with custom option cards and countdown timers",
-            "Live vote aggregation with smooth SVG chart displays",
+            "Photo and video contests, open or private with email invites",
+            "Free, paid or combined voting with vote packs, leaderboards and countdown timers",
             "Multi-factor duplicate-vote validation via Redis",
-            "Exportable voting audit logs and poll summaries"
+            "Cash, gift or title prizes with Stripe Connect payouts"
         ],
         challenges: [],
         results: "",
         faqs: [
             {
-                question: "How does Vootee render live poll results cleanly in browsers?",
-                answer: "Vootee renders poll tallies using lightweight custom SVG bar charts directly inside a React web interface styled with CSS3. Attendees participate immediately through mobile web browsers without downloading any native application, while batch-processed votes update chart displays smoothly across community and event polls."
+                question: "How does voting work in Vootee contests?",
+                answer: "Organizers choose free voting, paid voting or both. Signed-in users vote for entries from the contest leaderboard, which reloads after a vote. Paid votes use vote packs bought through Stripe."
             },
             {
-                question: "How does Vootee prevent duplicate ballot submissions?",
-                answer: "The Node.js and Express backend runs multi-layer ballot validation using in-memory Redis checks before persisting finalized tally transactions to MongoDB. Keeping duplicate detection in Redis avoids database bottlenecks during concentrated voting periods while maintaining exportable audit logs for poll organizers."
+                question: "How does Vootee prevent duplicate votes?",
+                answer: "The Node.js and Express backend runs multi-layer vote validation using in-memory Redis checks before persisting votes to MongoDB. Keeping duplicate detection in Redis avoids database bottlenecks during concentrated voting periods."
             }
         ]
     },
@@ -428,24 +420,24 @@ export const projectsData: Project[] = [
         status: "LIVE",
         badge: "DEPLOYED",
         shortDescription: "Gaming marketplace for Lords Mobile accounts, gems and automated bot services.",
-        fullDescription: "Lord's Hub is a specialized gaming marketplace and automation service portal built for competitive gamers. It provides authenticated order pipelines, real-time inventory listings for Lords Mobile accounts and gems, and automated bot delivery services.",
+        metaDescription: "Lord's Hub case study: client gaming marketplace for Lords Mobile accounts and gems, with a Next.js customer site and Vite/React admin dashboard on Firebase.",
+        fullDescription: "Lord's Hub is a specialized gaming marketplace and automation service portal built for competitive gamers. It provides listings for Lords Mobile accounts and gems, and bot services.",
         image: lordshubImg,
         featured: true,
         projectNumber: "05",
         ownership: "Client Project",
         liveUrl: "https://lordshub.store",
-        githubUrl: "https://github.com/iahsan71",
-        client: "Lordhub (Client Project)",
+        githubUrl: null,
+        client: "Lord's Hub (Client Project)",
         timeline: "2023 — 2024",
         role: "Full-Stack Developer",
         technologies: ["React.js", "Next.js", "Firebase", "Node.js", "REST APIs", "SCSS"],
-        problem: "Gamers relied on unvetted Discord direct messages for account services, suffering frequent payment fraud and zero order visibility.",
-        solution: "Engineered a dedicated escrow marketplace featuring verified listing status, automated order progress stages, and direct support integration.",
-        architecture: "React SPA deployed on Firebase Hosting with Firestore real-time synchronization and Cloud Functions for order state transitions.",
+        problem: "Gamers relied on unvetted Discord direct messages for account services, with zero order visibility.",
+        solution: "Engineered a dedicated marketplace with direct support integration.",
+        architecture: "A Next.js customer site and a Vite/React admin dashboard, both on Firebase (Firestore, Auth, Storage, Cloud Functions, Hosting).",
         features: [
-            "Comprehensive product catalog with multi-attribute filtering (tier, rank, price)",
-            "Real-time order status tracking from submission to fulfillment",
-            "Integrated customer reviews, star ratings, and seller badges",
+            "Product catalog with price-range filtering and sorting",
+            "Integrated customer reviews and star ratings",
             "Responsive layout crafted with custom SCSS utility components"
         ],
         challenges: [
@@ -454,7 +446,7 @@ export const projectsData: Project[] = [
                 solution: "Implemented memoized selector hooks and targeted Firestore snapshot listeners scoped to active categories."
             }
         ],
-        results: "Facilitated over $35,000 in peer-to-peer services with a 99.4% positive seller satisfaction rating."
+        results: ""
     },
     {
         id: "prof-6",
@@ -487,11 +479,44 @@ export const projectsData: Project[] = [
         ],
         challenges: [
             {
-                challenge: "Canvas background particles created CPU spikes on lower-end mobile devices.",
-                solution: "Implemented hardware-accelerated CSS animations and disabled heavy particle rendering on mobile screens."
+                challenge: "A full-screen canvas particle background can cost more than it should on small or low-powered screens.",
+                solution: "The particle count scales with the screen area (between 40 and 85 particles) and the effect is skipped when the visitor prefers reduced motion. It still renders on mobile screens. The custom cursor, by contrast, is switched off on touch devices and below 1024 px."
             }
         ],
-        results: "Achieved 98+ Lighthouse scores across Performance, Accessibility, and SEO."
+        roleOwnership: "Personal project. I designed and built this portfolio myself: the typed data layer, the page and component structure, the styling, the routing for every case study and the static export. The Git history for this repository was written by me alone.",
+        whatIBuilt: [
+            "A command palette opened with Ctrl+K or Cmd+K and driven with the arrow keys, Enter and Escape.",
+            "A custom cursor that is switched off on touch devices and on screens narrower than 1024 px.",
+            "A canvas particle background whose particle count scales with the screen area (between 40 and 85) and which is skipped when the visitor prefers reduced motion.",
+            "A skills marquee built from the same typed data as the rest of the site, with the list duplicated so the loop is seamless.",
+            "One statically generated page per case study, each with its own metadata, breadcrumb structured data and, where FAQs exist, FAQ structured data.",
+            "A static export (output: export, trailing slashes) with unoptimized images, so the site needs no image server."
+        ],
+        architectureDiagram: {
+            flow: "[Typed data: src/data, src/types]\n            |\n            v\n[Next.js 14 App Router + React]\n            |\n            v\n[Static export: out/]",
+            alt: "Architecture flow: typed data modules feed Next.js 14 App Router pages and React components, which are exported as static HTML, CSS and JavaScript.",
+            layers: [
+                { layer: "Data", detail: "Portfolio content lives in typed TypeScript modules in src/data, with their interfaces in src/types/portfolio.ts." },
+                { layer: "UI", detail: "React 18 components styled with SCSS and Bootstrap, with Framer Motion for animation." },
+                { layer: "Rendering", detail: "Next.js 14 App Router pages generated at build time (generateStaticParams for each case study)." },
+                { layer: "Output", detail: "A static export written to the out folder: plain HTML, CSS and JavaScript files." }
+            ]
+        },
+        faqs: [
+            {
+                question: "What is this portfolio built with?",
+                answer: "Next.js 14 with the App Router, React 18 and TypeScript, styled with SCSS and Bootstrap, with Framer Motion for animation. The site is exported as static HTML, CSS and JavaScript."
+            },
+            {
+                question: "Can the site be navigated with a keyboard?",
+                answer: "Yes. The command palette opens with Ctrl+K or Cmd+K, moves with the arrow keys, selects with Enter and closes with Escape."
+            },
+            {
+                question: "How are the case study pages generated?",
+                answer: "At build time from typed data. Each case study is a statically generated page with its own metadata and breadcrumb structured data, plus FAQ structured data when the case study has FAQs."
+            }
+        ],
+        results: "Lab results, not field data: Lighthouse 12.8.2, mobile emulation, median of 3 runs on 6 December 2026 against the production site. This page scored Performance 87, Accessibility 100, Best Practices 96 and SEO 100. The home page scored Performance 80, Accessibility 100, Best Practices 96 and SEO 100."
     }
 ];
 

@@ -78,14 +78,17 @@ export interface Project {
     category: string;
     categoryTag: string;
     status: string;
-    badge: string;
+    badge?: string;
     shortDescription: string;
+    /** SEO meta description (140-158 chars). Falls back to summaryParagraph, then shortDescription. */
+    metaDescription?: string;
     fullDescription: string;
     summaryParagraph?: string;
     roleOwnership?: string;
     whatIBuilt?: string[];
     architectureDiagram?: {
         flow: string;
+        alt?: string;
         layers: CaseStudyArchitectureNode[];
     };
     verifiedResults?: CaseStudyResultItem[];
@@ -97,6 +100,8 @@ export interface Project {
     ownership: "Personal Project" | "Company Project" | "Client Project";
     hasAiTag?: boolean;
     liveUrl: string | null;
+    /** Shown on the case study when there is no live link. */
+    liveNote?: string;
     githubUrl: string | null;
     client: string;
     timeline: string;

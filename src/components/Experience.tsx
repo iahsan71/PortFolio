@@ -8,23 +8,6 @@ import { CheckCircle2, MapPin } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 
 function renderResponsibilityWithCaseStudyLinks(text: string): React.ReactNode {
-    if (text.includes("up to 45%")) {
-        const [before, after] = text.split("up to 45%");
-        return (
-            <>
-                {before}
-                <Link
-                    href="/work/nextassist-ai/"
-                    aria-label="Read the NextAssist AI case study for MongoDB compound indexing metric"
-                    style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}
-                >
-                    up to 45%
-                </Link>
-                {after}
-            </>
-        );
-    }
-
     if (text.includes("NextAssist AI, Tealpot and Nexa")) {
         return (
             <>
