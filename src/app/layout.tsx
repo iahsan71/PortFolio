@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
-import { Poppins, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -10,13 +10,6 @@ import "../assets/scss/editorial-reference.scss";
 import ClientShell from "../components/ClientShell";
 import TrackClicks from "../components/TrackClicks";
 import { personalInfo } from "../data/portfolioData";
-
-const poppins = Poppins({
-    subsets: ["latin"],
-    weight: ["300", "400", "500", "600", "700", "800"],
-    variable: "--font-poppins",
-    display: "swap",
-});
 
 const inter = Inter({
     subsets: ["latin"],
@@ -136,7 +129,7 @@ export default function RootLayout({
     const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
     return (
-        <html lang="en" className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+        <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
             <head>
                 <script
                     type="application/ld+json"

@@ -412,6 +412,17 @@
   }
 }
 
+/* Tablet: nine links plus the theme toggle only fit the pill with tighter link spacing */
+@media (min-width: 768px) and (max-width: 899.98px) {
+  .m-navbar-links {
+    gap: 0;
+  }
+
+  .m-navbar-links .m-navbar-btn {
+    padding: 0.45rem 0.4rem;
+  }
+}
+
 .m-navbar-actions {
   display: flex;
   align-items: center;
