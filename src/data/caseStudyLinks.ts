@@ -13,7 +13,7 @@ export const CASE_STUDY_LINKS: CaseStudyLink[] = [
     { slug: "nextassist-ai", anchor: "NextAssist AI case study: AI chatbot platform" },
     { slug: "nexa", anchor: "Nexa case study: AI hiring and applicant tracking platform" },
     { slug: "tealpot", anchor: "Tealpot case study: on-demand local services marketplace" },
-    { slug: "vootee", anchor: "Vootee case study: real-time polling and voting platform" },
+    { slug: "vootee", anchor: "Vootee case study: photo and video contest platform" },
     { slug: "lordshub", anchor: "Lord's Hub case study: gaming marketplace built for a client" },
     { slug: "developer-portfolio", anchor: "Developer portfolio case study: editorial Next.js portfolio" },
 ];

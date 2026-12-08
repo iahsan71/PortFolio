@@ -194,7 +194,7 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                             </span>
                             <span className="m-pill">
                                 <span>STATUS:</span>
-                                <span style={{ color: "#10b981", fontWeight: 700 }}>{project.status}</span>
+                                <span style={{ color: project.status === "OFFLINE" ? "var(--m-muted)" : "#10b981", fontWeight: 700 }}>{project.status}</span>
                             </span>
                             <span className="m-pill">
                                 <span>TYPE:</span>
@@ -266,6 +266,9 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
                                 ACTION
                             </span>
                             <div className="d-flex align-items-center gap-2">
+                                {!project.liveUrl && project.liveNote && (
+                                    <span style={{ fontSize: "0.95rem", color: "var(--m-muted)" }}>{project.liveNote}</span>
+                                )}
                                 {project.liveUrl && (
                                     <a
                                         href={project.liveUrl}

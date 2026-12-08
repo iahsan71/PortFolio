@@ -358,55 +358,56 @@ export const projectsData: Project[] = [
         title: "Vootee",
         category: "Full-Stack",
         categoryTag: "SAAS PLATFORM",
-        status: "LIVE",
-        shortDescription: "Secure real-time digital polling and voting portal featuring live SVG charts, anti-fraud vote protection, and custom team workspaces.",
-        metaDescription: "Vootee case study: real-time online polling and voting platform with live SVG charts and Redis-backed duplicate-vote protection, built with React.",
-        fullDescription: "Vootee is a real-time digital polling and online voting platform built for communities, teams, and live events. Focused on instant smartphone browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, live SVG bar-chart visualizations, and Redis-backed duplicate-vote protection.",
-        summaryParagraph: "Vootee is a real-time digital polling and online voting platform built for communities, teams, and live events. Focused on instant smartphone browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, live SVG bar-chart visualizations, and Redis-backed duplicate-vote protection.",
+        status: "OFFLINE",
+        shortDescription: "Online photo and video contest platform with free and paid voting, leaderboards, prizes and Stripe payments.",
+        metaDescription: "Vootee case study: online photo and video contest platform with free and paid voting, leaderboards and prize payouts, built with Next.js, React and Stripe.",
+        fullDescription: "Vootee is an online contest platform where organizers run photo or video contests and people vote for entries. Built for browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, free and paid voting, prize payouts through Stripe, and Redis-backed duplicate-vote protection.",
+        summaryParagraph: "Vootee is an online contest platform where organizers run photo or video contests and people vote for entries. Built for browser participation without app downloads, it combines reusable React component architecture, SEO-friendly rendering, free and paid voting, prize payouts through Stripe, and Redis-backed duplicate-vote protection.",
         image: vooteeImg,
         featured: true,
         projectNumber: "04",
         ownership: "Company Project",
-        liveUrl: "https://vootee.com/",
+        liveUrl: null,
+        liveNote: "The live site is currently offline.",
         githubUrl: null,
         client: "Vootee Inc.",
         timeline: "2024",
         role: "Frontend & Full-Stack Lead",
-        roleOwnership: "Frontend & Full-Stack Lead (2024). Owned reusable React component architecture, SEO-friendly client rendering, animated SVG bar-chart tally visualizations, multi-layer duplicate-vote validation APIs, and Redis-backed ballot handling.",
-        technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "SVG Charts", "CSS3"],
-        problem: "Organizers needed an accessible online polling tool that worked smoothly inside mobile web browsers without forcing attendees to install native apps, while keeping live ballot tallies responsive and preventing duplicate votes.",
+        roleOwnership: "Frontend & Full-Stack Lead (2024). Owned reusable React component architecture, SEO-friendly client rendering, contest and voting flows, multi-layer duplicate-vote validation APIs, and Redis-backed vote handling.",
+        technologies: ["Next.js", "React.js", "Redux Toolkit", "Tailwind CSS", "Firebase Auth", "Stripe", "Node.js", "Express.js", "MongoDB"],
+        problem: "Organizers needed an accessible online contest tool that worked in mobile web browsers without forcing participants to install native apps, while keeping vote counts up to date and preventing duplicate votes.",
         whatIBuilt: [
             "Reusable React web interface and SEO-friendly component structure designed for direct smartphone browser participation.",
-            "Poll creation workflows supporting custom option cards, QR code join links, and countdown timers.",
-            "Live SVG bar-chart visualizations and exportable voting audit logs.",
-            "Node.js and Express voting endpoints backed by Redis ballot de-duplication and MongoDB storage."
+            "Multi-step contest creation: details, participation rules, voting mode, dates and prizes.",
+            "Contest pages with leaderboards, countdown timers, and free or paid voting.",
+            "Node.js and Express voting endpoints backed by Redis vote de-duplication and MongoDB storage."
         ],
-        solution: "Built a lightweight React polling interface with animated SVG charts, Express REST endpoints, and Redis-based duplicate-vote checks.",
-        architecture: "React frontend with SVG tally visualizations backed by an Express API, Redis de-duplication layer, and MongoDB ballot storage.",
+        solution: "Built a Next.js contest interface with Stripe payments, Express REST endpoints, and Redis-based duplicate-vote checks.",
+        architecture: "Next.js frontend with Firebase Auth and Stripe, backed by an Express API, Redis de-duplication layer, and MongoDB vote storage.",
         architectureDiagram: {
-            flow: "[React Browser UI + SVG Charts] ──(REST API)──▶ [Node.js / Express API] ──▶ [Redis De-duplication + MongoDB]",
+            flow: "[Next.js Browser UI] ──(REST API)──▶ [Node.js / Express API] ──▶ [Redis De-duplication + MongoDB]",
             layers: [
-                { layer: "Frontend UI", detail: "Reusable React.js components with CSS3 styling and animated SVG tally charts." },
+                { layer: "Frontend UI", detail: "Reusable React components in Next.js with Tailwind CSS styling." },
                 { layer: "API & Cache", detail: "Node.js & Express API validating votes and buffering tallies in Redis." },
-                { layer: "Database", detail: "MongoDB persistent storage for polls, ballots, and exportable audit summaries." }
+                { layer: "Database", detail: "MongoDB persistent storage for contests and votes." }
             ]
         },
         features: [
-            "Instant poll creation with custom option cards and countdown timers",
-            "Live vote aggregation with smooth SVG chart displays",
+            "Photo and video contests, open or private with email invites",
+            "Free, paid or combined voting with vote packs, leaderboards and countdown timers",
             "Multi-factor duplicate-vote validation via Redis",
-            "Exportable voting audit logs and poll summaries"
+            "Cash, gift or title prizes with Stripe Connect payouts"
         ],
         challenges: [],
         results: "",
         faqs: [
             {
-                question: "How does Vootee render live poll results cleanly in browsers?",
-                answer: "Vootee renders poll tallies using lightweight custom SVG bar charts directly inside a React web interface styled with CSS3. Attendees participate immediately through mobile web browsers without downloading any native application, while batch-processed votes update chart displays smoothly across community and event polls."
+                question: "How does voting work in Vootee contests?",
+                answer: "Organizers choose free voting, paid voting or both. Signed-in users vote for entries from the contest leaderboard, which reloads after a vote. Paid votes use vote packs bought through Stripe."
             },
             {
-                question: "How does Vootee prevent duplicate ballot submissions?",
-                answer: "The Node.js and Express backend runs multi-layer ballot validation using in-memory Redis checks before persisting finalized tally transactions to MongoDB. Keeping duplicate detection in Redis avoids database bottlenecks during concentrated voting periods while maintaining exportable audit logs for poll organizers."
+                question: "How does Vootee prevent duplicate votes?",
+                answer: "The Node.js and Express backend runs multi-layer vote validation using in-memory Redis checks before persisting votes to MongoDB. Keeping duplicate detection in Redis avoids database bottlenecks during concentrated voting periods."
             }
         ]
     },
