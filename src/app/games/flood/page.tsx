@@ -3,6 +3,7 @@ import React from "react";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import { FloodGame } from "../../../components/games/FloodGame";
+import GameGuide from "../../../components/games/GameGuide";
 
 export const metadata: Metadata = {
     title: "Flood Fill | Arcade",
@@ -18,6 +19,7 @@ export default function FloodGamePage() {
             <Navbar />
             <main style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
                 <FloodGame />
+                <GameGuide slug="flood" />
             </main>
             <Footer />
         </div>
