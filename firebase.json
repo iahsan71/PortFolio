@@ -11,12 +11,17 @@
     "redirects": [
       {
         "source": "/blog",
-        "destination": "/",
+        "destination": "https://www.ahsanafzal.com/",
         "type": 301
       },
       {
         "source": "/blog/**",
-        "destination": "/",
+        "destination": "https://www.ahsanafzal.com/",
+        "type": 301
+      },
+      {
+        "source": "/:path*",
+        "destination": "https://www.ahsanafzal.com/:path",
         "type": 301
       }
     ]
