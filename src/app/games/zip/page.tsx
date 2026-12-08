@@ -3,6 +3,7 @@ import React from "react";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import { ZipGame } from "../../../components/games/ZipGame";
+import GameGuide from "../../../components/games/GameGuide";
 
 export const metadata: Metadata = {
     title: "Zip Puzzle | Arcade",
@@ -18,6 +19,7 @@ export default function ZipGamePage() {
             <Navbar />
             <main style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
                 <ZipGame />
+                <GameGuide slug="zip" />
             </main>
             <Footer />
         </div>

@@ -3,6 +3,7 @@ import React from "react";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import { MinesweeperGame } from "../../../components/games/MinesweeperGame";
+import GameGuide from "../../../components/games/GameGuide";
 
 export const metadata: Metadata = {
     title: "Minesweeper | Arcade",
@@ -18,6 +19,7 @@ export default function MinesweeperGamePage() {
             <Navbar />
             <main style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
                 <MinesweeperGame />
+                <GameGuide slug="mines" />
             </main>
             <Footer />
         </div>
