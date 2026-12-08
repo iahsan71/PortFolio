@@ -73,7 +73,6 @@ const Projects: React.FC = () => {
                                             sizes="(max-width: 768px) 100vw, 50vw"
                                             className="m-project-img"
                                             style={{ objectFit: "cover" }}
-                                            priority={idx === 0}
                                         />
                                     </div>
                                 </div>

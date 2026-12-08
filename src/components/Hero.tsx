@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { ArrowRight, Bot, Cpu, Download, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { personalInfo } from "../data/portfolioData";
@@ -52,11 +51,8 @@ const Hero: React.FC = () => {
             }}
         >
             <div className="editorial-container w-100">
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                >
+                {/* Transform-only entrance: the server-rendered text paints before JavaScript runs */}
+                <div style={{ animation: "m-rise-lcp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both" }}>
                     {/* Top availability & profile badges */}
                     <div
                         className="font-mono-m mb-3 mb-sm-4 d-flex flex-wrap align-items-center gap-2"
@@ -430,7 +426,7 @@ const Hero: React.FC = () => {
                             </a>
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );
