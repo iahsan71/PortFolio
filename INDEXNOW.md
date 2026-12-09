@@ -9,7 +9,7 @@ which reads `https://www.ahsanafzal.com/sitemap.xml` and submits only new or cha
   (a 8-128 character value of letters, digits and dashes, for example `openssl rand -hex 16`). The key is public once the key file
   is live; it is still never logged. Without the secret the workflow skips cleanly.
 - **Duplicates:** state (`url -> lastmod or content hash, submittedAt`) is cached between runs; a URL is not resubmitted within 24 hours.
-  First run submits URLs modified in the last 7 days (`INDEXNOW_FIRST_RUN_DAYS`, use `0` to only record a baseline).
+  The first run only records a baseline snapshot of the sitemap and submits nothing (`INDEXNOW_FIRST_RUN_DAYS: "0"` in the workflow; raise it, e.g. to 7, to also submit recently changed URLs on the first run).
 - **Retries:** 429/5xx/network errors retry up to 3 times (2 s, 8 s, or Retry-After); 400/403/422 are never retried.
 - **Try it safely:** `SITE_URL=https://www.ahsanafzal.com DRY_RUN=1 node scripts/indexnow-submit.mjs` (no key needed, submits nothing), or run the
   workflow manually (it defaults to a dry run). Tests: `npm run test:indexnow`.

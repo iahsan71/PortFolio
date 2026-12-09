@@ -52,6 +52,6 @@ jobs:
           SITE_URL: https://www.ahsanafzal.com
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           INDEXNOW_EXCLUDE: ""
-          INDEXNOW_FIRST_RUN_DAYS: "7"
+          INDEXNOW_FIRST_RUN_DAYS: "0"
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
         run: node scripts/indexnow-submit.mjs
