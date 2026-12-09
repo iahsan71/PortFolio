@@ -192,3 +192,35 @@ test("run: INDEXNOW_FIRST_RUN_DAYS=0 only records a baseline on the first run", 
   assert.equal(h.calls.filter((c) => c[1] === "POST").length, 0);
   assert.equal(h.saved["https://a.com/x"].submittedAt, null);
 });
+
+test("run: refuses to submit more URLs than INDEXNOW_MAX_URLS, submits nothing and saves no state", async () => {
+  const rows = Array.from({ length: 6 }, (_, i) => [`https://a.com/p${i}`, "2026-12-10"]);
+  const h = harness({ sitemap: xml(rows), state: { z: { sig: "1", submittedAt: 1 } }, extraEnv: { INDEXNOW_MAX_URLS: "5" } });
+  assert.equal(await run(h.opts), 1);
+  assert.equal(h.calls.filter((c) => c[1] === "POST").length, 0);
+  assert.equal(h.saved, null);
+  assert.match(h.logs.join("\n"), /safety cap/);
+  assert.ok(!h.logs.join("\n").includes(KEY));
+});
+
+test("run: submits when the number of URLs is within the cap", async () => {
+  const rows = Array.from({ length: 5 }, (_, i) => [`https://a.com/p${i}`, "2026-12-10"]);
+  const h = harness({ sitemap: xml(rows), state: { z: { sig: "1", submittedAt: 1 } }, extraEnv: { INDEXNOW_MAX_URLS: "5" } });
+  assert.equal(await run(h.opts), 0);
+  assert.equal(h.calls.filter((c) => c[1] === "POST").length, 1);
+});
+
+test("run: the default cap is 100, so a 101-URL change set is refused", async () => {
+  const rows = Array.from({ length: 101 }, (_, i) => [`https://a.com/p${i}`, "2026-12-10"]);
+  const h = harness({ sitemap: xml(rows), state: { z: { sig: "1", submittedAt: 1 } } });
+  assert.equal(await run(h.opts), 1);
+  assert.equal(h.calls.filter((c) => c[1] === "POST").length, 0);
+});
+
+test("run: a scheduled-style run with an empty state and first-run days 0 never submits (baseline only)", async () => {
+  const rows = Array.from({ length: 60 }, (_, i) => [`https://a.com/p${i}`, "2026-12-10"]);
+  const h = harness({ sitemap: xml(rows), extraEnv: { INDEXNOW_FIRST_RUN_DAYS: "0" } });
+  assert.equal(await run(h.opts), 0);
+  assert.equal(h.calls.filter((c) => c[1] === "POST").length, 0);
+  assert.equal(Object.keys(h.saved).length, 60);
+});

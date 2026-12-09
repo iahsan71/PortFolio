@@ -143,6 +143,15 @@ export async function run({ env, fetchImpl = fetch, sleep, now = Date.now(), rea
   const plan = planSubmission({ entries, state, now, hashes, firstRunDays });
   log(`indexnow: host=${host} sitemap_urls=${entries.length} to_submit=${plan.toSubmit.length} first_run=${plan.firstRun}`);
 
+  // Safety valve: an unexpectedly large change set (for example a lastmod bump on every page)
+  // is never sent automatically. Nothing is submitted and no state is saved, so it is reported
+  // on every run until a person decides.
+  const maxUrls = env.INDEXNOW_MAX_URLS === undefined || env.INDEXNOW_MAX_URLS === "" ? 100 : Number(env.INDEXNOW_MAX_URLS);
+  if (plan.toSubmit.length > maxUrls) {
+    log(`::error::indexnow: ${plan.toSubmit.length} URLs would be submitted, above the safety cap of ${maxUrls}; nothing submitted and no state saved (host=${host})`);
+    return 1;
+  }
+
   if (dry) {
     for (const u of plan.toSubmit) log(`indexnow: dry-run would submit ${u}`);
     log("indexnow: dry-run, nothing submitted and no state written");
