@@ -1,0 +1,81 @@
+name: IndexNow submit
+
+# Submits new or changed sitemap URLs to IndexNow (Bing, Yandex, Naver, Seznam, Yep) after a
+# successful PRODUCTION deployment, and once a week as a safety net that also keeps the saved
+# snapshot from expiring. Google does not use IndexNow. Preview deployments never run it.
+# Everything is incremental: only URLs that are new or changed since the saved snapshot are sent,
+# never the whole sitemap, and never more than INDEXNOW_MAX_URLS in one run.
+# Until the INDEXNOW_KEY secret exists the job does nothing. Manual runs default to a dry run.
+on:
+  deployment_status:
+  schedule:
+    - cron: "17 5 * * 1"   # weekly, Monday (UTC), off the top of the hour
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print what would be submitted, submit nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-www.ahsanafzal.com
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Check configuration
+        id: cfg
+        env:
+          HAVE_KEY: ${{ secrets.INDEXNOW_KEY != '' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$HAVE_KEY" = "true" ] || [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "IndexNow is not configured (INDEXNOW_KEY secret is missing): nothing to do."
+          fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: steps.cfg.outputs.run == 'true'
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.cfg.outputs.run == 'true'
+        with:
+          node-version: "22"
+
+      - name: Restore submission state
+        if: steps.cfg.outputs.run == 'true'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ./.indexnow-state.json
+          key: indexnow-www.ahsanafzal.com-${{ github.run_id }}
+          restore-keys: indexnow-www.ahsanafzal.com-
+
+      - name: Let the new deployment settle
+        if: steps.cfg.outputs.run == 'true' && github.event_name == 'deployment_status'
+        run: sleep 30
+
+      - name: Submit changed URLs
+        if: steps.cfg.outputs.run == 'true'
+        env:
+          SITE_URL: https://www.ahsanafzal.com
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_EXCLUDE: ""
+          INDEXNOW_FIRST_RUN_DAYS: "0"
+          INDEXNOW_MAX_URLS: "100"
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        run: node scripts/indexnow-submit.mjs

@@ -19,6 +19,8 @@
         "build": "next build",
         "start": "next start -p 3001",
         "typecheck": "tsc --noEmit",
+        "postbuild": "node scripts/write-indexnow-key.mjs",
+        "test:indexnow": "node --test scripts/indexnow.test.mjs scripts/write-indexnow-key.test.mjs",
         "deploy": "vercel --prod",
         "prepare": "husky install"
     },
