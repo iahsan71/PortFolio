@@ -83,7 +83,7 @@ export default function GamesHubPage() {
                         </h1>
 
                         <p style={{ fontSize: "clamp(0.95rem, 2vw, 1.15rem)", color: "var(--m-muted)", maxWidth: "44rem", lineHeight: 1.65, margin: 0 }}>
-                            A collection of real-time client-side games demonstrating recursive pathfinding, matrix state manipulation, combinatorial logic, and 60fps hardware-accelerated animations.
+                            This arcade is a set of five small puzzle games that I built for this portfolio: Zip Puzzle, Signal, Flood Fill, Merge 2048 and Minesweeper. They run entirely in your browser with no sign-up, and they work with a mouse, a keyboard or a touch screen. Each one is also a compact demonstration of the engineering behind it, from pathfinding and flood-fill recursion to grid state and touch gestures. Pick a game below, read the short guide on its page, or try the Daily Challenge, a Zip board that is the same for every player on a given day. Your best scores stay in your own browser.
                         </p>
                     </div>
 
@@ -105,7 +105,7 @@ export default function GamesHubPage() {
                         </div>
 
                         <div className="row g-4">
-                            {GAMES_DATA.map((game, idx) => {
+                            {GAMES_DATA.map((game) => {
                                 const difficultyColor =
                                     game.difficulty === "EASY"
                                         ? "#10b981"

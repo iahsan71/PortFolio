@@ -6,8 +6,6 @@ import tealpotImg from "../assets/img/tealpot.png";
 import portfolioImg from "../assets/img/portfolio.png";
 import {
     PersonalInfo,
-    AchievementMetric,
-    SkillCategory,
     Experience,
     Project,
     Award,
