@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { ARCADE_FAQ } from "../../data/gamesData";
 
@@ -95,32 +95,27 @@ export const GamesFAQ: React.FC = () => {
                                 />
                             </button>
 
-                            <AnimatePresence initial={false}>
-                                {isOpen && (
-                                    <motion.div
-                                        id={controlId}
-                                        role="region"
-                                        aria-labelledby={headerId}
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                                        style={{ overflow: "hidden" }}
-                                    >
-                                        <div
-                                            style={{
-                                                padding: "0 clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.25rem)",
-                                                color: "var(--m-muted)",
-                                                fontSize: "clamp(0.825rem, 1.8vw, 0.9rem)",
-                                                lineHeight: 1.55,
-                                                borderTop: "1px solid var(--m-border)"
-                                            }}
-                                        >
-                                            <div style={{ paddingTop: "0.75rem" }}>{faq.answer}</div>
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                            <motion.div
+                                id={controlId}
+                                role="region"
+                                aria-labelledby={headerId}
+                                initial={false}
+                                animate={isOpen ? { height: "auto", opacity: 1, visibility: "visible" } : { height: 0, opacity: 0, visibility: "hidden" }}
+                                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                style={{ overflow: "hidden" }}
+                            >
+                                <div
+                                    style={{
+                                        padding: "0 clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.25rem)",
+                                        color: "var(--m-muted)",
+                                        fontSize: "clamp(0.825rem, 1.8vw, 0.9rem)",
+                                        lineHeight: 1.55,
+                                        borderTop: "1px solid var(--m-border)"
+                                    }}
+                                >
+                                    <div style={{ paddingTop: "0.75rem" }}>{faq.answer}</div>
+                                </div>
+                            </motion.div>
                         </div>
                     );
                 })}

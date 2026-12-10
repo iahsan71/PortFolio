@@ -4,7 +4,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { MessageSquare, FileText, Cpu, ArrowRight, Sparkles } from "lucide-react";
 import SectionHeader from "./SectionHeader";
-import { personalInfo } from "../data/portfolioData";
 
 interface AgentFeature {
     icon: React.ReactNode;

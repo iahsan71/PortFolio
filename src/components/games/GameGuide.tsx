@@ -15,11 +15,15 @@ export default function GameGuide({ slug }: { slug: "flood" | "merge" | "mines" 
                 <h2 id={`guide-${slug}`} className="font-display" style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "0.75rem" }}>
                     {guide.heading}
                 </h2>
+                <p>{guide.whatItIs}</p>
+                <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginTop: "1.25rem" }}>Rules</h3>
                 <p>{guide.howToPlay}</p>
                 <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginTop: "1.25rem" }}>Controls</h3>
                 <p>{guide.controls}</p>
                 <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginTop: "1.25rem" }}>Scoring</h3>
                 <p>{guide.scoring}</p>
+                <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginTop: "1.25rem" }}>Tips</h3>
+                <p>{guide.tips}</p>
                 <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--m-text)", marginTop: "1.25rem" }}>More games</h3>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.4rem" }}>
                     {others.map((g) => (

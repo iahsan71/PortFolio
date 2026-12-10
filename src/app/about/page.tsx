@@ -201,7 +201,9 @@ export default function AboutPage() {
                     </div>
 
                     <p className="mt-5" style={{ fontSize: "1rem", color: "var(--m-muted)", lineHeight: 1.6 }}>
-                        To see what I have built, read the <Link href="/work/" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>full-stack and AI project case studies</Link>.
+                        To see what I have built, read the <Link href="/work/" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>full-stack and AI project case studies</Link>. This site is one of them: the{" "}
+                        <Link href="/work/developer-portfolio/" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>developer portfolio case study</Link>{" "}
+                        covers how I designed and built it with Next.js.
                     </p>
 
                     {/* Get in Touch CTA Card */}

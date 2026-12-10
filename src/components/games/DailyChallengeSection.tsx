@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Flame, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { Flame, ArrowRight, CheckCircle2 } from "lucide-react";
 import { GAMES_DATA, getDailySeed } from "../../data/gamesData";
 
 export const DailyChallengeSection: React.FC = () => {
