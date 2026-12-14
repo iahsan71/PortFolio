@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { personalInfo } from "../data/portfolioData";
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { SocialLinks } from "./SocialLinks";
 
 const Footer: React.FC = () => {
     const router = useRouter();
@@ -124,8 +125,18 @@ const Footer: React.FC = () => {
                     >
                         API Radar: verified free API directory
                     </a>
+                    <a
+                        href="https://formfix.ahsanafzal.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="m-footer-link"
+                    >
+                        FormFix: free photo and PDF resizer for forms
+                    </a>
                     <button type="button" onClick={scrollToContact} className="m-footer-link">Contact</button>
                 </div>
+
+                <SocialLinks className="mb-3" />
 
                 {/* Copyright & Disclaimer */}
                 <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 font-mono-m" style={{ fontSize: "clamp(0.7rem, 1.8vw, 0.775rem)", color: "var(--m-dim)" }}>

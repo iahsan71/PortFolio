@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import React from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
 import { Clarity } from "../components/Clarity";
+import { GoogleAnalytics } from "../components/GoogleAnalytics";
+import { SOCIAL_URLS } from "../lib/siteLinks";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -109,7 +110,7 @@ const personJsonLd = {
     "description": "Full Stack AI Engineer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN and Next.js foundation.",
     "sameAs": [
         "https://github.com/iahsan71",
-        "https://www.linkedin.com/in/dev-ahsanafzal"
+        ...SOCIAL_URLS
     ],
     "knowsAbout": [
         "React",
@@ -127,8 +128,6 @@ export default function RootLayout({
 }: {
     children: React.ReactNode;
 }) {
-    const gaId = process.env.NEXT_PUBLIC_GA_ID;
-
     return (
         <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
             <head>
@@ -138,22 +137,7 @@ export default function RootLayout({
                 />
             </head>
             <body>
-                {gaId && (
-                    <>
-                        <Script
-                            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-                            strategy="afterInteractive"
-                        />
-                        <Script id="google-analytics" strategy="afterInteractive">
-                            {`
-                                window.dataLayer = window.dataLayer || [];
-                                function gtag(){dataLayer.push(arguments);}
-                                gtag('js', new Date());
-                                gtag('config', '${gaId}');
-                            `}
-                        </Script>
-                    </>
-                )}
+                <GoogleAnalytics />
                 <ClientShell>
                     {children}
                 </ClientShell>

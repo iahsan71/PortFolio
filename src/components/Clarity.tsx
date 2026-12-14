@@ -1,12 +1,14 @@
 import Script from "next/script";
 
-// Microsoft Clarity in cookieless mode: consent is declared denied before the tag loads,
-// so it sets no cookies. Loaded on the production host only.
+// Microsoft Clarity. Cookies are on, except for visitors whose time zone is in Europe (a safe
+// stand-in for EEA, UK and Switzerland), where it runs cookieless. Live site only.
 const SNIPPET = `(function(w,d){
   if(w.location.hostname!=="www.ahsanafzal.com")return;
+  var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  var eu=!tz||/^(Europe|Arctic)[/]|^Atlantic[/](Azores|Canary|Faroe|Madeira|Reykjavik)$|^Asia[/](Nicosia|Famagusta)$/.test(tz);
   w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
-  w.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});
-  var t=d.createElement("script");t.async=1;t.src="https://www.clarity.ms/tag/zsw4caxmq5?ref=bwt";
+  w.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:eu?"denied":"granted"});
+  var t=d.createElement("script");t.async=true;t.src="https://www.clarity.ms/tag/zsw4caxmq5?ref=bwt";
   d.head.appendChild(t);
 })(window,document);`;
 

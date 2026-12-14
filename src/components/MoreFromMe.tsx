@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, Cpu, Globe } from "lucide-react";
+import { ArrowUpRight, BookOpen, Cpu, Globe, ImageIcon } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 
 interface HubSite {
@@ -34,6 +34,13 @@ const HUB_SITES: HubSite[] = [
         anchorText: "API//RADAR — Browse the verified free API directory",
         href: "https://apis.ahsanafzal.com",
         description: "Curated public API catalog checking live availability, auth requirements, CORS headers, HTTPS support, latency, and AI stack matching."
+    },
+    {
+        icon: <ImageIcon size={20} />,
+        tag: "FORM UPLOAD TOOLS",
+        anchorText: "FormFix: free photo and PDF resizer for forms",
+        href: "https://formfix.ahsanafzal.com",
+        description: "Compress, resize and convert photos and PDFs to meet form, visa and portal upload rules. Files are processed in your browser and never uploaded."
     }
 ];
 
@@ -50,7 +57,7 @@ const MoreFromMe: React.FC = () => {
 
                 <div className="row g-3 g-md-4">
                     {HUB_SITES.map((site, idx) => (
-                        <div key={site.href} className="col-12 col-md-4">
+                        <div key={site.href} className="col-12 col-md-6 col-lg-3">
                             <motion.div
                                 initial={{ opacity: 0, y: 18 }}
                                 whileInView={{ opacity: 1, y: 0 }}
