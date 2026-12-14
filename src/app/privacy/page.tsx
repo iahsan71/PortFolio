@@ -27,7 +27,7 @@ export default function PrivacyPage() {
                     </div>
                     <h1>Privacy</h1>
                     <p className="font-mono-m" style={{ fontSize: "0.8rem", color: "var(--m-muted)" }}>
-                        Last updated: <time dateTime="2026-12-05">2026-12-05</time>
+                        Last updated: <time dateTime="2026-12-14">2026-12-14</time>
                     </p>
                     <p>This page describes what this site actually collects. It is a personal portfolio with no accounts and no ads.</p>
 
@@ -39,6 +39,11 @@ export default function PrivacyPage() {
                     <h2 style={h2}>Google Analytics</h2>
                     <p>
                         The site also loads Google Analytics. Google Analytics can set cookies in your browser and sends usage data such as pages visited and approximate location to Google. If you do not want this, block the Google Analytics script in your browser or use a tracking-protection extension.
+                    </p>
+
+                    <h2 style={h2}>Microsoft Clarity</h2>
+                    <p>
+                        The site uses Microsoft Clarity to see how pages are used. It records sessions: page addresses, clicks, scrolling, mouse movement, and what the page showed. Text typed into form fields is masked. It runs in cookieless mode, so it sets no cookies. The data is processed by Microsoft under the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.
                     </p>
 
                     <h2 style={h2}>Contact form</h2>

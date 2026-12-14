@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import React from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { Clarity } from "../components/Clarity";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -157,6 +158,7 @@ export default function RootLayout({
                     {children}
                 </ClientShell>
                 <Analytics />
+                <Clarity />
                 <TrackClicks />
                 <SpeedInsights />
             </body>
