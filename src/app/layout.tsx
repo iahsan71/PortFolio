@@ -109,7 +109,6 @@ const personJsonLd = {
     },
     "description": "Full Stack AI Engineer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN and Next.js foundation.",
     "sameAs": [
-        "https://github.com/iahsan71",
         ...SOCIAL_URLS
     ],
     "knowsAbout": [
