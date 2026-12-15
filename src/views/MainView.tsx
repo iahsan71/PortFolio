@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import FeaturedWork from "../components/FeaturedWork";
 import Achievements from "../components/Achievements";
 import AgencyAgents from "../components/AgencyAgents";
 import About from "../components/About";
@@ -44,6 +45,7 @@ const MainView: React.FC<MainViewProps> = ({ latestPosts }) => {
             <Navbar />
             <main>
                 <Hero />
+                <FeaturedWork />
                 <Achievements />
                 <AgencyAgents />
                 <About />
