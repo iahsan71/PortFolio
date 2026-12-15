@@ -1,9 +1,9 @@
-import nextassistImg from "../assets/img/nextassist.png";
-import nexaImg from "../assets/img/nexa.png";
-import lordshubImg from "../assets/img/lordshub.png";
-import vooteeImg from "../assets/img/vootee.png";
-import tealpotImg from "../assets/img/tealpot.png";
-import portfolioImg from "../assets/img/portfolio.png";
+import nextassistImg from "../assets/img/nextassist.webp";
+import nexaImg from "../assets/img/nexa.webp";
+import lordshubImg from "../assets/img/lordshub.webp";
+import vooteeImg from "../assets/img/vootee.webp";
+import tealpotImg from "../assets/img/tealpot.webp";
+import portfolioImg from "../assets/img/portfolio.webp";
 import {
     PersonalInfo,
     Experience,
