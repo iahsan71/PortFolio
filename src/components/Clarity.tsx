@@ -8,7 +8,7 @@ const SNIPPET = `(function(w,d){
   var eu=!tz||/^(Europe|Arctic)[/]|^Atlantic[/](Azores|Canary|Faroe|Madeira|Reykjavik)$|^Asia[/](Nicosia|Famagusta)$/.test(tz);
   w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
   w.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:eu?"denied":"granted"});
-  var t=d.createElement("script");t.async=true;t.src="https://www.clarity.ms/tag/zsw4caxmq5?ref=bwt";
+  var t=d.createElement("script");t.async=true;t.src="https://www.clarity.ms/tag/zsxe62j96z";
   d.head.appendChild(t);
 })(window,document);`;
 

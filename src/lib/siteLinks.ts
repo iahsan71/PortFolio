@@ -8,6 +8,10 @@ export const SOCIAL_LINKS = [
   { id: 'github', label: 'GitHub', href: 'https://github.com/iahsan71' },
   { id: 'medium', label: 'Medium', href: 'https://medium.com/@devahsanafzal' },
   { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597375863636' },
+  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@devahsanafzal' },
+  { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@devahsanafzal' },
+  { id: 'upwork', label: 'Upwork', href: 'https://www.upwork.com/freelancers/~0148eb8070c53c7f5f' },
+  { id: 'fiverr', label: 'Fiverr', href: 'https://www.fiverr.com/imahsan71' },
 ] as const;
 
 export const SOCIAL_URLS: string[] = SOCIAL_LINKS.map((l) => l.href);
