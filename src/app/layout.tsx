@@ -3,6 +3,7 @@ import React from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Clarity } from "../components/Clarity";
 import { GoogleAnalytics } from "../components/GoogleAnalytics";
+import BreadcrumbData from "../components/BreadcrumbData";
 import { SOCIAL_URLS } from "../lib/siteLinks";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -143,6 +144,7 @@ export default function RootLayout({
                 <Analytics />
                 <Clarity />
                 <TrackClicks />
+                <BreadcrumbData />
                 <SpeedInsights />
             </body>
         </html>
