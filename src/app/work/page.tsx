@@ -5,13 +5,13 @@ import { personalInfo } from "../../data/portfolioData";
 
 export const metadata: Metadata = {
     title: "All Work & Projects",
-    description: "Explore the complete portfolio of full-stack web applications, AI platforms, and real-time architectures engineered by Ahsan Afzal.",
+    description: "Explore the complete portfolio of full-stack web apps, AI platforms and real-time systems engineered by Ahsan Afzal, with a case study for each project.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/work/"
     },
     openGraph: {
         title: `All Work & Projects | ${personalInfo.name}`,
-        description: "Explore the complete portfolio of full-stack web applications, AI platforms, and real-time architectures engineered by Ahsan Afzal.",
+        description: "Explore the complete portfolio of full-stack web apps, AI platforms and real-time systems engineered by Ahsan Afzal, with a case study for each project.",
         url: "https://www.ahsanafzal.com/work/",
         type: "website",
         images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: `All Work & Projects | ${personalInfo.name}`,
-        description: "Explore the complete portfolio of full-stack web applications, AI platforms, and real-time architectures engineered by Ahsan Afzal.",
+        description: "Explore the complete portfolio of full-stack web apps, AI platforms and real-time systems engineered by Ahsan Afzal, with a case study for each project.",
         images: ["https://www.ahsanafzal.com/og-image.png"]
     }
 };

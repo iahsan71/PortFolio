@@ -7,7 +7,7 @@ import GameGuide from "../../../components/games/GameGuide";
 
 export const metadata: Metadata = {
     title: "Minesweeper | Arcade",
-    description: "Deduce concealed mines through numeric proximity analysis with first-click protection and mobile flag mode.",
+    description: "Deduce concealed mines through numeric proximity clues, with first-click protection and a mobile flag mode. A free browser game by Ahsan Afzal.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/games/mines/"
     }

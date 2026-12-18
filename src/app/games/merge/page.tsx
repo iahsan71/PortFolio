@@ -7,7 +7,7 @@ import GameGuide from "../../../components/games/GameGuide";
 
 export const metadata: Metadata = {
     title: "Merge — 2048 | Arcade",
-    description: "Slide and combine matching tiles to engineer the 2048 block with keyboard and touch swipe gestures.",
+    description: "Slide and combine matching tiles to build the 2048 block, with keyboard and touch swipe controls. A free browser puzzle game by Ahsan Afzal.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/games/merge/"
     }

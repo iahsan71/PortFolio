@@ -31,10 +31,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.ahsanafzal.com"),
     title: {
-        default: "Ahsan Afzal | Full Stack AI Developer",
+        default: "Ahsan Afzal | Full Stack AI Engineer",
         template: "%s | Ahsan Afzal"
     },
-    description: "Full Stack AI Engineer with 3+ years of experience building AI chatbots, WhatsApp automations, MCP servers, and Next.js web apps.",
+    description: "Ahsan Afzal is a Full Stack AI Engineer building AI chatbots, WhatsApp automations, MCP servers and Next.js apps. 3+ years of production experience.",
     authors: [{ name: "Ahsan Afzal", url: "https://www.ahsanafzal.com" }],
     creator: "Ahsan Afzal",
     alternates: {
@@ -56,22 +56,22 @@ export const metadata: Metadata = {
         locale: "en_US",
         url: "https://www.ahsanafzal.com/",
         siteName: "Ahsan Afzal",
-        title: "Ahsan Afzal | Full Stack AI Developer",
-        description: "AI Chatbots, WhatsApp Automation & MCP Servers | React, Next.js, Node.js. 3+ years of production experience.",
+        title: "Ahsan Afzal | Full Stack AI Engineer",
+        description: "Ahsan Afzal is a Full Stack AI Engineer building AI chatbots, WhatsApp automations, MCP servers and Next.js apps. 3+ years of production experience.",
         images: [
             {
                 url: "https://www.ahsanafzal.com/og-image.png",
                 width: 1200,
                 height: 630,
-                alt: "Ahsan Afzal — Full Stack AI Developer",
+                alt: "Ahsan Afzal — Full Stack AI Engineer",
                 type: "image/png"
             }
         ]
     },
     twitter: {
         card: "summary_large_image",
-        title: "Ahsan Afzal | Full Stack AI Developer",
-        description: "AI Chatbots, WhatsApp Automation & MCP Servers | React, Next.js, Node.js. 3+ years of production experience.",
+        title: "Ahsan Afzal | Full Stack AI Engineer",
+        description: "Ahsan Afzal is a Full Stack AI Engineer building AI chatbots, WhatsApp automations, MCP servers and Next.js apps. 3+ years of production experience.",
         images: ["https://www.ahsanafzal.com/og-image.png"]
     },
     icons: {

@@ -7,7 +7,7 @@ import GameGuide from "../../../components/games/GameGuide";
 
 export const metadata: Metadata = {
     title: "Zip Puzzle | Arcade",
-    description: "Connect numbered cells in order and draw one continuous non-crossing path filling every cell on the grid.",
+    description: "Connect numbered cells in order and draw one continuous, non-crossing path that fills every cell on the grid. A free browser puzzle game by Ahsan Afzal.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/games/zip/"
     }

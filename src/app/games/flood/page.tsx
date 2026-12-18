@@ -7,7 +7,7 @@ import GameGuide from "../../../components/games/GameGuide";
 
 export const metadata: Metadata = {
     title: "Flood Fill | Arcade",
-    description: "Expand your color territory across the 12x12 board in 25 moves or less using cellular flood algorithm.",
+    description: "Expand your color territory across the 12x12 board in 25 moves or less using the cellular flood algorithm. A free browser puzzle game by Ahsan Afzal.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/games/flood/"
     }

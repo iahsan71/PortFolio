@@ -6,7 +6,7 @@ import { SignalGame } from "../../../components/games/SignalGame";
 
 export const metadata: Metadata = {
     title: "Signal — Lights Out | Arcade",
-    description: "Invert intersecting nodes to deactivate all active signals in this electronic logic matrix puzzle.",
+    description: "Invert intersecting nodes to switch off every active signal in this electronic logic matrix puzzle. A free browser puzzle game by Ahsan Afzal.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/games/signal/"
     }

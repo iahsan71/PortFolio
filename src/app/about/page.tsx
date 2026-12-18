@@ -8,12 +8,12 @@ import { ArrowLeft, CheckCircle2, Download, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
     title: "About",
-    description: "Learn about Ahsan Afzal's engineering journey, technical background, and 3+ years of experience architecting high-performance web applications and AI products.",
+    description: "Learn about Ahsan Afzal, a Full Stack AI Engineer: his journey, technical background and 3+ years building high-performance web apps and AI products.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/about/"
     },
     openGraph: {
-        title: `About ${personalInfo.name} | Full Stack AI Developer`,
+        title: `About ${personalInfo.name} | Full Stack AI Engineer`,
         description: "3+ years of production experience architecting full-stack web applications, AI chatbots, WhatsApp automations, and high-performance MongoDB databases.",
         url: "https://www.ahsanafzal.com/about/",
         type: "profile",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: `About ${personalInfo.name} | Full Stack AI Developer`,
+        title: `About ${personalInfo.name} | Full Stack AI Engineer`,
         description: "3+ years of production experience architecting full-stack web applications, AI chatbots, WhatsApp automations, and high-performance MongoDB databases.",
         images: ["https://www.ahsanafzal.com/og-image.png"]
     }
