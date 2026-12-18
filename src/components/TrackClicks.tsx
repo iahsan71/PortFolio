@@ -44,13 +44,20 @@ function classifyForGa(el: HTMLElement): Array<[string, Record<string, string>]>
     const raw = el.getAttribute("href") || "";
     const location = el.closest("header, nav") ? "header" : el.closest("footer") ? "footer" : "body";
     const hits: Array<[string, Record<string, string>]> = [];
-    if (el.hasAttribute("download") && raw.toLowerCase().endsWith(".pdf")) return [["resume_download", {}]];
+    if (el.hasAttribute("download") && raw.toLowerCase().endsWith(".pdf")) {
+        return [["resume_download", {}], ["resume_click", { label: "resume_pdf", location }]];
+    }
+    // The contact form's submit button counts as a contact click (the send itself is a separate event).
+    if (el.matches('#contact button[type="submit"]')) hits.push(["contact_click", { method: "form", label: "contact_form" }]);
     const contact = CONTACT_HOSTS.find(([needle]) => raw.includes(needle));
-    if (contact) hits.push(["contact_click", { method: contact[1] }]);
+    if (contact) hits.push(["contact_click", { method: contact[1], label: contact[1] }]);
     const project = raw.match(/^\/work\/([a-z0-9-]+)\/?$/i);
     if (project) hits.push(["project_click", { project: project[1] }]);
     const site = SITES.find(([host]) => raw.includes(host));
-    if (site) hits.push(["cta_click", { label: site[1], location }]);
+    if (site) {
+        hits.push(["cta_click", { label: site[1], location }]);
+        hits.push(["outbound_click", { label: site[1], location }]);
+    }
     else if (raw.includes("#contact") || el.matches(".m-btn-primary, .m-navbar-btn")) {
         const target = raw.startsWith("/") ? raw : raw.startsWith("#") ? raw : "button";
         hits.push(["cta_click", { label: target, location }]);
