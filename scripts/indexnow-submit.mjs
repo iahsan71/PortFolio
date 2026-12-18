@@ -4,6 +4,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { run } from "./indexnow-lib.mjs";
 
+// --dry-run prints the URLs without sending anything (same as DRY_RUN=1).
+if (process.argv.includes("--dry-run")) process.env.DRY_RUN = "1";
+
 const stateFile = process.env.INDEXNOW_STATE || ".indexnow-state.json";
 const code = await run({
   env: process.env,
