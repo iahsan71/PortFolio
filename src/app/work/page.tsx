@@ -32,5 +32,22 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-    return <WorkView />;
+    return (
+        <>
+            <WorkView />
+            <aside className="editorial-container" aria-label="Companion projects" style={{ padding: "0 1rem 4rem" }}>
+                <p style={{ color: "var(--m-dim)", fontSize: "0.95rem", maxWidth: "46rem" }}>
+                    Two more things I run alongside client work:{" "}
+                    <a href="https://formfix.ahsanafzal.com" target="_blank" rel="noopener noreferrer">
+                        resize photos and PDFs for upload forms in your browser
+                    </a>{" "}
+                    and{" "}
+                    <a href="https://blogs.ahsanafzal.com" target="_blank" rel="noopener noreferrer">
+                        read the engineering notes behind these projects
+                    </a>
+                    .
+                </p>
+            </aside>
+        </>
+    );
 }

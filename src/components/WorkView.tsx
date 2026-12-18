@@ -390,14 +390,9 @@ export default function WorkView() {
                                             {/* Card Content */}
                                             <div className="m-project-body">
                                                 <h3 className="m-project-title d-flex align-items-center gap-2">
-                                                    <a
-                                                        href="https://devreality.ahsanafzal.com"
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        style={{ color: "inherit", textDecoration: "none" }}
-                                                    >
+                                                    <span>
                                                         DEV//REALITY: free AI developer profile and portfolio assessment
-                                                    </a>
+                                                    </span>
                                                     <span
                                                         className="font-mono-m d-inline-flex align-items-center"
                                                         style={{
@@ -512,14 +507,9 @@ export default function WorkView() {
                                             {/* Card Content */}
                                             <div className="m-project-body">
                                                 <h3 className="m-project-title d-flex align-items-center gap-2">
-                                                    <a
-                                                        href="https://apis.ahsanafzal.com"
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        style={{ color: "inherit", textDecoration: "none" }}
-                                                    >
+                                                    <span>
                                                         API Radar: free verified-API directory with an AI idea-to-API-stack tool
-                                                    </a>
+                                                    </span>
                                                     <span
                                                         className="font-mono-m d-inline-flex align-items-center"
                                                         style={{

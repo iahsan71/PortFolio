@@ -94,45 +94,13 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Sub Navigation & Cross-Site Links */}
+                {/* Sub navigation. Links to the companion sites live in the page body (home and work), not here. */}
                 <div className="m-footer-nav">
                     <Link href="/" className="m-footer-link">Home</Link>
                     <Link href="/about" className="m-footer-link">About</Link>
                     <Link href="/work" className="m-footer-link">All Projects</Link>
                     <Link href="/games" className="m-footer-link">Games</Link>
                     <Link href="/privacy" className="m-footer-link">Privacy</Link>
-                    <a
-                        href="https://blogs.ahsanafzal.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="m-footer-link"
-                    >
-                        Engineering blog (BUILD//LOG)
-                    </a>
-                    <a
-                        href="https://devreality.ahsanafzal.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="m-footer-link"
-                    >
-                        DEV//REALITY: free AI developer profile check
-                    </a>
-                    <a
-                        href="https://apis.ahsanafzal.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="m-footer-link"
-                    >
-                        API Radar: verified free API directory
-                    </a>
-                    <a
-                        href="https://formfix.ahsanafzal.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="m-footer-link"
-                    >
-                        FormFix: free photo and PDF resizer for forms
-                    </a>
                     <button type="button" onClick={scrollToContact} className="m-footer-link">Contact</button>
                 </div>
 
