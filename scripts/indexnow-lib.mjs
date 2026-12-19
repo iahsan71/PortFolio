@@ -46,7 +46,11 @@ export function buildPayload({ host, key, urls }) {
 const sigOf = (e, hashes) => e.lastmod ?? hashes[e.loc] ?? null;
 
 /** Decide what to submit. `apply(okSet)` returns the next state, advancing only submitted URLs. */
-export function planSubmission({ entries, state, now, hashes = {}, minIntervalMs = DAY_MS, firstRunDays = 7 }) {
+/**
+ * First run (empty state): submit URLs whose lastmod is within `firstRunDays`, or, when `firstRunUrls` (a Set) is given,
+ * exactly those URLs. The allow-list exists for sites whose sitemap lastmod is not a real per-page date.
+ */
+export function planSubmission({ entries, state, now, hashes = {}, minIntervalMs = DAY_MS, firstRunDays = 7, firstRunUrls = null }) {
   const firstRun = Object.keys(state).length === 0;
   const toSubmit = [];
   const decided = new Map();
@@ -55,7 +59,8 @@ export function planSubmission({ entries, state, now, hashes = {}, minIntervalMs
     const prev = state[e.loc];
     if (firstRun) {
       const t = e.lastmod ? Date.parse(e.lastmod) : NaN;
-      if (Number.isFinite(t) && now - t <= firstRunDays * DAY_MS) toSubmit.push(e.loc);
+      const wanted = firstRunUrls ? firstRunUrls.has(e.loc) : Number.isFinite(t) && now - t <= firstRunDays * DAY_MS;
+      if (wanted) toSubmit.push(e.loc);
       decided.set(e.loc, { sig });
       continue;
     }
@@ -140,8 +145,16 @@ export async function run({ env, fetchImpl = fetch, sleep, now = Date.now(), rea
 
   const state = await readState();
   const firstRunDays = env.INDEXNOW_FIRST_RUN_DAYS === undefined || env.INDEXNOW_FIRST_RUN_DAYS === "" ? 7 : Number(env.INDEXNOW_FIRST_RUN_DAYS);
-  const plan = planSubmission({ entries, state, now, hashes, firstRunDays });
+  const allow = (env.INDEXNOW_FIRST_RUN_URLS ?? "").split(/[\s,]+/).filter(Boolean);
+  const firstRunUrls = allow.length ? new Set(allow) : null;
+  const plan = planSubmission({ entries, state, now, hashes, firstRunDays, firstRunUrls });
   log(`indexnow: host=${host} sitemap_urls=${entries.length} to_submit=${plan.toSubmit.length} first_run=${plan.firstRun}`);
+  if (plan.firstRun) {
+    log(firstRunUrls
+      ? `indexnow: first run uses an allow-list of ${firstRunUrls.size} URL(s), not lastmod`
+      : `indexnow: first run submits URLs with lastmod in the last ${firstRunDays} day(s) (INDEXNOW_FIRST_RUN_DAYS)`);
+    if (firstRunUrls) for (const u of firstRunUrls) if (!entries.some((e) => e.loc === u)) log(`::warning::indexnow: allow-listed URL is not in the sitemap: ${u}`);
+  }
 
   // Safety valve: an unexpectedly large change set (for example a lastmod bump on every page)
   // is never sent automatically. Nothing is submitted and no state is saved, so it is reported
@@ -153,6 +166,10 @@ export async function run({ env, fetchImpl = fetch, sleep, now = Date.now(), rea
   }
 
   if (dry) {
+    // The key itself is never printed. keyLocation is shown with the key replaced by ***.
+    log(`indexnow: dry-run request: POST ${ENDPOINT} body={host:"${host}", key:"***", keyLocation:"https://${host}/${key ? "***" : "<INDEXNOW_KEY>"}.txt", urlList:[${plan.toSubmit.length} URL(s)]}`);
+    if (key) log(`indexnow: dry-run key file reachable at keyLocation: ${await verifyKeyFile({ host, key, fetchImpl })}`);
+    else log("indexnow: dry-run has no INDEXNOW_KEY, so the key file was not checked");
     for (const u of plan.toSubmit) log(`indexnow: dry-run would submit ${u}`);
     log("indexnow: dry-run, nothing submitted and no state written");
     return 0;

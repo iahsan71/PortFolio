@@ -224,3 +224,30 @@ test("run: a scheduled-style run with an empty state and first-run days 0 never 
   assert.equal(h.calls.filter((c) => c[1] === "POST").length, 0);
   assert.equal(Object.keys(h.saved).length, 60);
 });
+
+test("run: first-run dry run with 14 days lists recent URLs, prints endpoint and masked keyLocation, never the key", async () => {
+  const rows = [["https://a.com/new", "2026-12-09"], ["https://a.com/mid", "2026-12-01"], ["https://a.com/old", "2026-11-01"]];
+  const h = harness({ sitemap: xml(rows), extraEnv: { DRY_RUN: "1", INDEXNOW_FIRST_RUN_DAYS: "14" } });
+  assert.equal(await run(h.opts), 0);
+  const out = h.logs.join("\n");
+  assert.match(out, /first_run=true/);
+  assert.match(out, /dry-run would submit https:\/\/a\.com\/new/);
+  assert.match(out, /dry-run would submit https:\/\/a\.com\/mid/);
+  assert.doesNotMatch(out, /dry-run would submit https:\/\/a\.com\/old/);
+  assert.match(out, /POST https:\/\/api\.indexnow\.org\/indexnow/);
+  assert.match(out, /keyLocation:"https:\/\/a\.com\/\*\*\*\.txt"/);
+  assert.ok(!out.includes(KEY), "the key is never logged");
+  assert.equal(h.calls.filter((c) => c[1] === "POST").length, 0);
+  assert.equal(h.saved, null);
+});
+
+test("run: first run with INDEXNOW_FIRST_RUN_URLS submits exactly the allow-list, ignoring lastmod", async () => {
+  const rows = [["https://a.com/a", "2026-12-10"], ["https://a.com/b", "2026-12-10"], ["https://a.com/c", "2026-12-10"]];
+  const h = harness({ sitemap: xml(rows), extraEnv: { DRY_RUN: "1", INDEXNOW_FIRST_RUN_URLS: "https://a.com/b, https://a.com/missing", INDEXNOW_FIRST_RUN_DAYS: "14" } });
+  assert.equal(await run(h.opts), 0);
+  const out = h.logs.join("\n");
+  assert.match(out, /to_submit=1 first_run=true/);
+  assert.match(out, /dry-run would submit https:\/\/a\.com\/b/);
+  assert.doesNotMatch(out, /would submit https:\/\/a\.com\/a/);
+  assert.match(out, /allow-listed URL is not in the sitemap: https:\/\/a\.com\/missing/);
+});

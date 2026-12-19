@@ -11,13 +11,15 @@ which reads `https://www.ahsanafzal.com/sitemap.xml` and submits only new or cha
 - **Key missing:** the first step of the job checks the secret. If `INDEXNOW_KEY` is not set, the job stops there: it does not read the
   sitemap, restore or save the cache, or submit anything (it only prints "IndexNow is not configured"). This applies to deployment and
   scheduled runs alike. A manual run still works as a dry run without the key.
-- **First run is baseline-only:** with no saved snapshot, the run records the current sitemap and submits nothing
-  (`INDEXNOW_FIRST_RUN_DAYS: "0"`).
+- **First run submits recent pages:** with no saved snapshot, the run records the current sitemap and submits only the URLs whose
+  sitemap `lastmod` is within `INDEXNOW_FIRST_RUN_DAYS` (14) days, capped by `INDEXNOW_MAX_URLS`. Set it to `"0"` for a baseline-only
+  first run. `INDEXNOW_FIRST_RUN_URLS` (a list of URLs) replaces the date window with an explicit allow-list when a site's `lastmod` is
+  not a real per-page date. A dry run prints the endpoint, the body fields, `keyLocation` (key shown as `***`) and every URL it would send.
 - **Weekly run (Monday, UTC):** incremental, exactly like a deployment run. It compares the live sitemap with the saved snapshot and submits only
   URLs that are new or changed since then. It cannot send the whole sitemap: unchanged URLs are skipped, a URL is not resubmitted within
   24 hours, and a run that would send more than `INDEXNOW_MAX_URLS` (100) URLs refuses, submits nothing, saves no state and fails visibly.
   Reading the snapshot also keeps it from being evicted (GitHub deletes caches unused for 7 days). If the snapshot is ever lost, the next
-  run re-baselines instead of submitting everything.
+  run is a first run again and resubmits only the pages changed in the last 14 days.
 - **Retries:** 429/5xx/network errors retry up to 3 times (2 s, 8 s, or Retry-After); 400/403/422 are never retried.
 - **Pinned actions:** `actions/checkout` v4.4.0, `actions/setup-node` v4.4.0 and `actions/cache` v4.3.0, pinned to full commit SHAs
   (version in the comment). Update them deliberately.
