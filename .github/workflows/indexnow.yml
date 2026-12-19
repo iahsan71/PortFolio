@@ -16,6 +16,10 @@ on:
         description: "Dry run (print what would be submitted, submit nothing)"
         type: boolean
         default: true
+      ignore_state:
+        description: "Ignore the saved snapshot and treat this as a first run (recent pages only). With Dry run off, it replaces the snapshot."
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -78,4 +82,5 @@ jobs:
           INDEXNOW_FIRST_RUN_DAYS: "14"   # first run (empty state) submits URLs whose sitemap lastmod is within 14 days
           INDEXNOW_MAX_URLS: "100"
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          INDEXNOW_IGNORE_STATE: ${{ github.event_name == 'workflow_dispatch' && inputs.ignore_state && '1' || '' }}
         run: node scripts/indexnow-submit.mjs

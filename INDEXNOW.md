@@ -15,6 +15,9 @@ which reads `https://www.ahsanafzal.com/sitemap.xml` and submits only new or cha
   sitemap `lastmod` is within `INDEXNOW_FIRST_RUN_DAYS` (14) days, capped by `INDEXNOW_MAX_URLS`. Set it to `"0"` for a baseline-only
   first run. `INDEXNOW_FIRST_RUN_URLS` (a list of URLs) replaces the date window with an explicit allow-list when a site's `lastmod` is
   not a real per-page date. A dry run prints the endpoint, the body fields, `keyLocation` (key shown as `***`) and every URL it would send.
+- **Starting over:** a baseline can already be saved (a deployment run before the first-run window existed saves one, and a dry run still
+  restores it). To redo the first run, start the workflow by hand with **Ignore state** ticked. With **Dry run** ticked it only previews; with
+  Dry run off it submits the recent pages and replaces the snapshot.
 - **Weekly run (Monday, UTC):** incremental, exactly like a deployment run. It compares the live sitemap with the saved snapshot and submits only
   URLs that are new or changed since then. It cannot send the whole sitemap: unchanged URLs are skipped, a URL is not resubmitted within
   24 hours, and a run that would send more than `INDEXNOW_MAX_URLS` (100) URLs refuses, submits nothing, saves no state and fails visibly.
