@@ -1,0 +1,83 @@
+// Design tokens and styles for the 3D pilot (/lab only).
+// Prefixed --dr- so nothing here collides with the existing --m-* variables.
+:root {
+  --dr-bg: #080d19;
+  --dr-surface: #101b2d;
+  --dr-primary: #176bff;
+  --dr-cyan: #19d5e8;
+  --dr-violet: #8664ff;
+  --dr-text: #eaf2ff;
+  --dr-text-muted: #9fb0c8;
+  --dr-radius: 12px;
+}
+
+.lab-page {
+  background: var(--dr-bg);
+  color: var(--dr-text);
+  min-height: 100vh;
+}
+
+.lab-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+  background: radial-gradient(ellipse at 50% 40%, var(--dr-surface), var(--dr-bg) 70%);
+  border: 1px solid rgba(25, 213, 232, 0.18);
+  border-radius: var(--dr-radius);
+  overflow: hidden;
+}
+
+.lab-stage__fallback,
+.lab-stage__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.lab-stage__fallback {
+  transition: opacity 0.4s ease;
+}
+
+.lab-stage--live .lab-stage__fallback {
+  opacity: 0;
+}
+
+.lab-stage__canvas {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.lab-stage--live .lab-stage__canvas {
+  opacity: 1;
+}
+
+.lab-products {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  a {
+    display: block;
+    padding: 0.9rem 1rem;
+    background: var(--dr-surface);
+    border: 1px solid rgba(134, 100, 255, 0.25);
+    border-radius: var(--dr-radius);
+    color: var(--dr-text);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--dr-cyan);
+      outline: none;
+    }
+  }
+
+  small {
+    display: block;
+    color: var(--dr-text-muted);
+    margin-top: 0.2rem;
+  }
+}
