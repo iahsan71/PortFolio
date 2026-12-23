@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 interface PageProps {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
@@ -28,7 +28,8 @@ export function generateStaticParams() {
     }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+    const params = await props.params;
     const project = projectsData.find((p) => p.slug === params.slug);
     if (!project) return { title: "Project Not Found" };
 
@@ -61,7 +62,8 @@ export function generateMetadata({ params }: PageProps): Metadata {
     };
 }
 
-export default function ProjectCaseStudyPage({ params }: PageProps) {
+export default async function ProjectCaseStudyPage(props: PageProps) {
+    const params = await props.params;
     const project = projectsData.find((p) => p.slug === params.slug);
     if (!project) notFound();
 

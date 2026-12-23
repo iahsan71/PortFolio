@@ -4,6 +4,8 @@ import fs from "fs";
 import path from "path";
 import { projectsData } from "../data/portfolioData";
 
+export const dynamic = "force-static";
+
 function getLastModified(files: string[], fallbackIso: string): Date {
     for (const relPath of files) {
         try {
