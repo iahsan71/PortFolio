@@ -5,6 +5,7 @@ import { Clarity } from "../components/Clarity";
 import { GoogleAnalytics } from "../components/GoogleAnalytics";
 import BreadcrumbData from "../components/BreadcrumbData";
 import { SOCIAL_URLS } from "../lib/siteLinks";
+import { PERSON_ID, PERSON_PHOTO_URL, SITE_URL } from "../lib/identity";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -12,7 +13,6 @@ import "../assets/scss/style.scss";
 import "../assets/scss/editorial-reference.scss";
 import ClientShell from "../components/ClientShell";
 import TrackClicks from "../components/TrackClicks";
-import { personalInfo } from "../data/portfolioData";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -85,11 +85,12 @@ export const metadata: Metadata = {
     manifest: "/manifest.json"
 };
 
-// Canonical single Person @id ("https://www.ahsanafzal.com/#person") used across all sites
+// Canonical single Person @id ("https://www.ahsanafzal.com/#person") used across all sites.
+// /about adds a ProfilePage that points at this same entity.
 const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://www.ahsanafzal.com/#person",
+    "@id": PERSON_ID,
     "name": "Ahsan Afzal",
     "jobTitle": "Full Stack AI Engineer",
     "worksFor": {
@@ -97,18 +98,14 @@ const personJsonLd = {
         "name": "NextPak Agile Solutions",
         "url": "https://nextpak.org"
     },
-    "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Virtual University of Pakistan"
-    },
-    "url": "https://www.ahsanafzal.com",
-    "image": "https://www.ahsanafzal.com/og-image.png",
-    "email": personalInfo.email,
+    "url": SITE_URL,
+    "image": PERSON_PHOTO_URL,
     "address": {
         "@type": "PostalAddress",
-        "addressCountry": personalInfo.location
+        "addressLocality": "Gujrat",
+        "addressCountry": "PK"
     },
-    "description": "Full Stack AI Engineer with 3+ years of production experience building AI chatbots, WhatsApp automations, and MCP servers on top of a solid MERN and Next.js foundation.",
+    "description": "Ahsan Afzal is a Full Stack AI Engineer from Gujrat, Pakistan, with 3+ years of production experience building AI chatbots, WhatsApp automations and MCP servers on a React, Next.js, Node.js, Express and MongoDB foundation.",
     "sameAs": [
         ...SOCIAL_URLS
     ],
@@ -116,10 +113,12 @@ const personJsonLd = {
         "React",
         "Next.js",
         "Node.js",
+        "Express",
         "MongoDB",
-        "AI agents",
-        "MCP servers",
-        "WhatsApp automation"
+        "TypeScript",
+        "AI chatbots",
+        "WhatsApp automation",
+        "MCP servers"
     ]
 };
 

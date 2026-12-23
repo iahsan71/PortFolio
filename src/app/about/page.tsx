@@ -5,9 +5,11 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import { personalInfo, experiencesData, educationData, languagesData } from "../../data/portfolioData";
 import { ArrowLeft, CheckCircle2, Download, Mail } from "lucide-react";
+import { SOCIAL_LINKS } from "../../lib/siteLinks";
+import { PERSON_ID, PERSON_PHOTO_ALT, PERSON_PHOTO_PATH, PERSON_PHOTO_URL, SITE_URL } from "../../lib/identity";
 
 export const metadata: Metadata = {
-    title: "About",
+    title: { absolute: "About Ahsan Afzal | Full Stack AI Engineer" },
     description: "Learn about Ahsan Afzal, a Full Stack AI Engineer: his journey, technical background and 3+ years building high-performance web apps and AI products.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/about/"
@@ -19,10 +21,11 @@ export const metadata: Metadata = {
         type: "profile",
         images: [
             {
-                url: "https://www.ahsanafzal.com/og-image.png",
-                width: 1200,
-                height: 630,
-                alt: `About ${personalInfo.name}`
+                url: PERSON_PHOTO_URL,
+                width: 1122,
+                height: 1122,
+                alt: PERSON_PHOTO_ALT,
+                type: "image/jpeg"
             }
         ]
     },
@@ -30,13 +33,28 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: `About ${personalInfo.name} | Full Stack AI Engineer`,
         description: "3+ years of production experience architecting full-stack web applications, AI chatbots, WhatsApp automations, and high-performance MongoDB databases.",
-        images: ["https://www.ahsanafzal.com/og-image.png"]
+        images: [PERSON_PHOTO_URL]
     }
+};
+
+const profilePageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}/about/#profilepage`,
+    "url": `${SITE_URL}/about/`,
+    "name": "About Ahsan Afzal",
+    "description": "Profile of Ahsan Afzal, a Full Stack AI Engineer from Gujrat, Pakistan.",
+    "inLanguage": "en",
+    "mainEntity": { "@id": PERSON_ID }
 };
 
 export default function AboutPage() {
     return (
         <div className="App">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+            />
             <Navbar />
 
             <main style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
@@ -61,6 +79,19 @@ export default function AboutPage() {
 
                     {/* Editorial Header */}
                     <div className="mb-5 pb-4" style={{ borderBottom: "1px solid var(--m-border)" }}>
+                        <div className="d-flex flex-wrap align-items-center gap-4 mb-4">
+                            <img
+                                src={PERSON_PHOTO_PATH}
+                                alt={PERSON_PHOTO_ALT}
+                                width={160}
+                                height={160}
+                                style={{ width: "160px", height: "160px", borderRadius: "16px", objectFit: "cover", border: "1px solid var(--m-border)" }}
+                            />
+                            <p style={{ flex: "1 1 280px", margin: 0, fontSize: "1.1rem", lineHeight: 1.7, color: "var(--m-muted)" }}>
+                                <strong style={{ color: "var(--m-text)" }}>Ahsan Afzal is a full stack AI engineer from Gujrat, Pakistan.</strong>{" "}
+                                He is a Senior Full Stack Engineer at {personalInfo.company}, where he has worked since March 2023, building AI chatbots, WhatsApp automation and MCP servers with React, Next.js, Node.js, Express, MongoDB and TypeScript. He is studying for a BS in Computer Science (IT) at the Virtual University of Pakistan, expected in 2027.
+                            </p>
+                        </div>
                         <div className="m-section-tag">
                             <span className="m-tag-accent" />
                             <span>BIOGRAPHY & BACKGROUND</span>
@@ -89,7 +120,7 @@ export default function AboutPage() {
                             I build AI-powered products, including chatbots, WhatsApp integrations and MCP servers, on top of a solid MERN foundation. I use Cursor, Claude Code, Antigravity and Kiro in my daily workflow.
                         </p>
                         <p>
-                            I am a results-driven <strong style={{ color: "var(--m-text)" }}>Full Stack AI Developer</strong> based in Pakistan with over 3 years of hands-on software development experience. Currently at{" "}
+                            I am a results-driven <strong style={{ color: "var(--m-text)" }}>Full Stack AI Engineer</strong> based in Pakistan with over 3 years of hands-on software development experience. Currently at{" "}
                             <a
                                 href={personalInfo.companyUrl}
                                 target="_blank"
@@ -205,6 +236,26 @@ export default function AboutPage() {
                         <Link href="/work/developer-portfolio/" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>developer portfolio case study</Link>{" "}
                         covers how I designed and built it with Next.js.
                     </p>
+
+                    {/* Official profiles */}
+                    <div className="mt-5 pt-5" style={{ borderTop: "1px solid var(--m-border)" }}>
+                        <div className="m-section-tag">
+                            <span className="m-tag-accent" />
+                            <span>OFFICIAL PROFILES</span>
+                        </div>
+                        <h2 className="font-display" style={{ fontSize: "1.85rem", fontWeight: 700, color: "var(--m-text)", marginBottom: "1.25rem" }}>
+                            Find Ahsan Afzal online
+                        </h2>
+                        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
+                            {SOCIAL_LINKS.map((link) => (
+                                <li key={link.id}>
+                                    <a href={link.href} rel="me noopener noreferrer" target="_blank" className="m-tag" style={{ fontSize: "0.85rem", padding: "0.35rem 0.75rem", textDecoration: "none" }}>
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
                     {/* Get in Touch CTA Card */}
                     <div className="mt-5 pt-5" style={{ borderTop: "1px solid var(--m-border)" }}>

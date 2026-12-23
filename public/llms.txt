@@ -1,6 +1,6 @@
 # Ahsan Afzal — Full Stack AI Engineer
 
-> Portfolio of Ahsan Afzal: Full Stack AI Developer & MERN Engineer building AI chatbots, WhatsApp automations, MCP servers, and production web applications.
+> Portfolio of Ahsan Afzal: Full Stack AI Engineer & MERN Engineer building AI chatbots, WhatsApp automations, MCP servers, and production web applications.
 
 ## Who I Am
 - **Name:** Ahsan Afzal

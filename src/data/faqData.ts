@@ -18,7 +18,7 @@ export const faqData: FAQItem[] = [
     },
     {
         question: "Are you available for full-time engineering roles or contracts?",
-        answer: "Yes, I am currently available for full-time Full Stack AI Developer roles and select engineering contracts. I bring over 3 years of hands-on production experience across NextPak Agile Solutions and remote freelance engagements, delivering full-stack MERN and Next.js platforms alongside AI chatbots, WhatsApp automations, and backend API architectures."
+        answer: "Yes, I am currently available for full-time Full Stack AI Engineer roles and select engineering contracts. I bring over 3 years of hands-on production experience across NextPak Agile Solutions and remote freelance engagements, delivering full-stack MERN and Next.js platforms alongside AI chatbots, WhatsApp automations, and backend API architectures."
     },
     {
         question: "How do you ensure web performance and accessibility?",

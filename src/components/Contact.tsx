@@ -120,7 +120,7 @@ const Contact: React.FC = () => {
                                     Open for Opportunities
                                 </h3>
                                 <p style={{ fontSize: "0.85rem", color: "var(--m-muted)", margin: 0 }}>
-                                    Available for Full Stack AI Developer roles, full-time engineering roles and select contract work.
+                                    Available for Full Stack AI Engineer roles, full-time engineering roles and select contract work.
                                 </p>
                             </div>
 

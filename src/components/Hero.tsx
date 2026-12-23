@@ -4,9 +4,10 @@ import React, { useState, useEffect } from "react";
 import { ArrowRight, Bot, Cpu, Download, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { personalInfo } from "../data/portfolioData";
+import { PERSON_AVATAR_PATH, PERSON_PHOTO_ALT } from "../lib/identity";
 
 const ROTATING_TITLES = [
-    "Full Stack AI Developer",
+    "Full Stack AI Engineer",
     "AI Chatbot Builder",
     "WhatsApp Automation Developer",
     "MCP Server Developer"
@@ -53,6 +54,23 @@ const Hero: React.FC = () => {
             <div className="editorial-container w-100">
                 {/* Transform-only entrance: the server-rendered text paints before JavaScript runs */}
                 <div style={{ animation: "m-rise-lcp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both" }}>
+                    {/* Real profile photo (256px copy of /ahsan-afzal.jpg); rendered in the server HTML */}
+                    <img
+                        src={PERSON_AVATAR_PATH}
+                        alt={PERSON_PHOTO_ALT}
+                        width={96}
+                        height={96}
+                        decoding="async"
+                        style={{
+                            display: "block",
+                            width: "clamp(72px, 14vw, 96px)",
+                            height: "clamp(72px, 14vw, 96px)",
+                            borderRadius: "50%",
+                            objectFit: "cover",
+                            border: "2px solid var(--m-border)",
+                            marginBottom: "1.1rem"
+                        }}
+                    />
                     {/* Top availability & profile badges */}
                     <div
                         className="font-mono-m mb-3 mb-sm-4 d-flex flex-wrap align-items-center gap-2"

@@ -74,7 +74,7 @@ const About: React.FC = () => {
                                 I build AI-powered products, including chatbots, WhatsApp integrations and MCP servers, on top of a solid MERN foundation. I use Cursor, Claude Code, Antigravity and Kiro in my daily workflow.
                             </p>
                             <p>
-                                I&apos;m <strong style={{ color: "var(--m-text)" }}>{personalInfo.name}</strong>, a Full Stack AI Developer at{" "}
+                                I&apos;m <strong style={{ color: "var(--m-text)" }}>{personalInfo.name}</strong>, a Full Stack AI Engineer at{" "}
                                 <a
                                     href={personalInfo.companyUrl}
                                     target="_blank"
