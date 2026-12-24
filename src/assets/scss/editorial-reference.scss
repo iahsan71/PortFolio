@@ -1436,12 +1436,3 @@ body.light-theme {
     scroll-behavior: auto !important;
   }
 }
-
-// Home page only (#home exists only there): sections below the hero skip style, layout and
-// paint until they are near the viewport. The first layout and every full re-layout (for
-// example when web fonts swap in) then covers one screen of content instead of the whole page.
-// `auto` in contain-intrinsic-size makes the browser remember each section's real height once rendered.
-main > #home ~ * {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
-}
