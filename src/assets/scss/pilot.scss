@@ -81,3 +81,179 @@
     margin-top: 0.2rem;
   }
 }
+
+/* ---- Home hero variant ---- */
+.hero3d-section {
+  flex-wrap: wrap;
+  align-content: center;
+}
+
+.hero3d-wrap {
+  flex: 0 0 100%;
+  margin-top: 2rem;
+}
+
+.hero3d-heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--m-font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--m-muted, #9aa7bd);
+}
+
+.lab-stage--hero {
+  aspect-ratio: 4 / 3;
+  max-height: 320px;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.hero3d-legend {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem; /* comfortable touch target */
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(25, 213, 232, 0.3);
+    background: rgba(8, 13, 25, 0.78);
+    color: var(--dr-text);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    &:hover,
+    &:focus-visible,
+    &.is-hot {
+      border-color: var(--dr-cyan);
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--dr-cyan);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.hero3d-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  flex: none;
+}
+
+.lab-stage__tip {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(8, 13, 25, 0.85);
+  border: 1px solid rgba(25, 213, 232, 0.4);
+  color: var(--dr-text);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .hero3d-wrap {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46%;
+    height: 100vh;
+    max-height: 900px;
+    margin: 0;
+    z-index: 0;
+    pointer-events: none; /* the scene area only reacts where something is drawn */
+  }
+
+  .lab-stage--hero {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    pointer-events: auto;
+    opacity: 0.9;
+  }
+
+  /* Heading and links sit in the top-right corner, clear of the hero text column. */
+  .hero3d-heading,
+  .hero3d-legend {
+    position: absolute;
+    right: 1.5rem;
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  .hero3d-heading {
+    top: 6.2rem;
+    margin: 0;
+  }
+
+  .hero3d-legend {
+    top: 7.8rem;
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  /* Let the pointer reach the scene through empty hero space; real controls stay clickable. */
+  .hero3d-content {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero3d-content a,
+  .hero3d-content button,
+  .hero3d-content input,
+  .hero3d-content img {
+    pointer-events: auto;
+  }
+}
+
+/* ---- Subtle scroll reveal and hover depth for cards (CSS only, progressive enhancement) ---- */
+@keyframes m-card-reveal {
+  from {
+    opacity: 0.55;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .m-card {
+      animation: m-card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .m-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .m-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px -12px rgba(25, 213, 232, 0.28);
+  }
+}
