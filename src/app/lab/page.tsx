@@ -4,6 +4,7 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import CanvasWrapper from "../../components/3d/CanvasWrapper";
 import SceneFallback from "../../components/3d/SceneFallback";
+import { PRODUCTS } from "../../lib/products";
 import "../../assets/scss/pilot.scss";
 
 export const metadata: Metadata = {
@@ -13,15 +14,6 @@ export const metadata: Metadata = {
     robots: { index: false, follow: true },
     alternates: { canonical: "https://www.ahsanafzal.com/lab/" }
 };
-
-// All text and links are plain server-rendered HTML. The canvas is decoration.
-const PRODUCTS = [
-    { name: "Portfolio", url: "https://www.ahsanafzal.com", blurb: "Work, case studies and background." },
-    { name: "DEV//REALITY", url: "https://devreality.ahsanafzal.com", blurb: "Checks a public GitHub profile against its claims." },
-    { name: "API Radar", url: "https://apis.ahsanafzal.com", blurb: "Free public APIs, probed and timestamped." },
-    { name: "FormFix", url: "https://formfix.ahsanafzal.com", blurb: "Resize photos and PDFs to fit upload limits, in the browser." },
-    { name: "BUILD//LOG", url: "https://blogs.ahsanafzal.com", blurb: "Engineering notes on AI agents and full-stack work." }
-];
 
 export default function LabPage() {
     return (

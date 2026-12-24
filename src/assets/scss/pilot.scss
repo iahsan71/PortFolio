@@ -81,3 +81,62 @@
     margin-top: 0.2rem;
   }
 }
+
+/* ---- Home hero variant: scene beside the text on desktop, a fixed-size block below it on phones ---- */
+.hero3d-section {
+  flex-wrap: wrap;
+  align-content: center;
+}
+
+.lab-stage--hero {
+  flex: 0 0 100%;
+  margin-top: 2rem;
+  aspect-ratio: 4 / 3;
+  max-height: 320px;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.lab-stage__tip {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(8, 13, 25, 0.85);
+  border: 1px solid rgba(25, 213, 232, 0.4);
+  color: var(--dr-text);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+@media (min-width: 992px) {
+  .lab-stage--hero {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46%;
+    height: 100vh;
+    max-height: 900px;
+    opacity: 0.9;
+    aspect-ratio: auto;
+    margin: 0;
+    z-index: 0;
+  }
+
+  /* Let the pointer reach the scene through empty hero space; real controls stay clickable. */
+  .hero3d-content {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero3d-content a,
+  .hero3d-content button,
+  .hero3d-content input,
+  .hero3d-content img {
+    pointer-events: auto;
+  }
+}

@@ -4,6 +4,7 @@ import React, { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { ORBIT_COLORS, tokens } from "../../lib/designTokens";
+import { PRODUCTS } from "../../lib/products";
 
 // Procedural geometry only: no model files, no textures.
 
@@ -40,14 +41,20 @@ function Core() {
     );
 }
 
-function Orbit({ index, segments }: { index: number; segments: number }) {
+function Orbit({ index, segments, still, onHover }: { index: number; segments: number; still: boolean; onHover: (i: number | null) => void }) {
+    const [hot, setHot] = React.useState(false);
     const radius = 2.1 + index * 0.55;
     const tilt = (index - 2) * 0.22;
     const body = useRef<THREE.Mesh>(null);
     const speed = 0.55 - index * 0.07;
     useFrame(({ clock }) => {
-        const t = clock.getElapsedTime() * speed + index * 1.3;
-        if (body.current) body.current.position.set(Math.cos(t) * radius, 0, Math.sin(t) * radius);
+        // A still frame (reduced motion) freezes the bodies at fixed, spread-out angles.
+        const t = (still ? 0 : clock.getElapsedTime() * speed) + index * 1.3;
+        if (body.current) {
+            body.current.position.set(Math.cos(t) * radius, 0, Math.sin(t) * radius);
+            const target = hot ? 1.9 : 1;
+            body.current.scale.lerp(new THREE.Vector3(target, target, target), 0.2);
+        }
     });
     const color = ORBIT_COLORS[index % ORBIT_COLORS.length];
     return (
@@ -56,7 +63,24 @@ function Orbit({ index, segments }: { index: number; segments: number }) {
                 <torusGeometry args={[radius, 0.006, 6, segments]} />
                 <meshBasicMaterial color={color} transparent opacity={0.45} />
             </mesh>
-            <mesh ref={body}>
+            <mesh
+                ref={body}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    window.location.href = PRODUCTS[index].url;
+                }}
+                onPointerOver={(e) => {
+                    e.stopPropagation();
+                    setHot(true);
+                    onHover(index);
+                    document.body.style.cursor = "pointer";
+                }}
+                onPointerOut={() => {
+                    setHot(false);
+                    onHover(null);
+                    document.body.style.cursor = "";
+                }}
+            >
                 {index % 2 ? <octahedronGeometry args={[0.18, 0]} /> : <icosahedronGeometry args={[0.17, 0]} />}
                 <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.5} />
             </mesh>
@@ -98,13 +122,25 @@ export interface SceneProps {
     /** fewer particles, lower pixel ratio, coarser rings */
     lowPower: boolean;
     onReady: () => void;
+    /** reduced motion: draw one frame, then stop */
+    still?: boolean;
+    onHover?: (i: number | null) => void;
 }
 
-export default function ProductUniverseScene({ active, lowPower, onReady }: SceneProps) {
+export default function ProductUniverseScene({ active, lowPower, onReady, still = false, onHover = () => {} }: SceneProps) {
+    // Reduced motion: let a few frames draw (materials compile, the fade-in finishes),
+    // then stop the render loop completely so the last frame stays on screen.
+    const [frozen, setFrozen] = React.useState(false);
+    React.useEffect(() => {
+        if (!still) return;
+        const t = setTimeout(() => setFrozen(true), 1200);
+        return () => clearTimeout(t);
+    }, [still]);
+
     return (
         <Canvas
             className="lab-stage__canvas"
-            frameloop={active ? "always" : "never"}
+            frameloop={still ? (frozen ? "never" : "demand") : active ? "always" : "never"}
             dpr={lowPower ? 1 : [1, 1.75]}
             camera={{ position: [0, 1.4, 10], fov: 45 }}
             gl={{ antialias: !lowPower, alpha: true, powerPreference: lowPower ? "low-power" : "default" }}
@@ -115,7 +151,7 @@ export default function ProductUniverseScene({ active, lowPower, onReady }: Scen
             <pointLight position={[4, 4, 4]} intensity={30} color={tokens.cyan} />
             <Core />
             {[0, 1, 2, 3, 4].map((i) => (
-                <Orbit key={i} index={i} segments={lowPower ? 48 : 96} />
+                <Orbit key={i} index={i} segments={lowPower ? 48 : 96} still={still} onHover={onHover} />
             ))}
             <Particles count={lowPower ? 150 : 600} />
         </Canvas>

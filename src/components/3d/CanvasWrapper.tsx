@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { PRODUCTS } from "../../lib/products";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // The 3D chunk (three + react-three-fiber) is only requested after every check
@@ -20,9 +21,13 @@ interface Props {
     /** Server-rendered static stand-in; stays in the HTML and is shown until the scene is live. */
     children: React.ReactNode;
     label: string;
+    /** "hero" sits behind/after the home hero text; default is the standalone /lab stage */
+    variant?: "lab" | "hero";
 }
 
-export default function CanvasWrapper({ children, label }: Props) {
+export default function CanvasWrapper({ children, label, variant = "lab" }: Props) {
+    const [still, setStill] = useState(false);
+    const [hover, setHover] = useState<number | null>(null);
     const stageRef = useRef<HTMLDivElement>(null);
     const [capable, setCapable] = useState(false);
     const [lowPower, setLowPower] = useState(false);
@@ -35,7 +40,8 @@ export default function CanvasWrapper({ children, label }: Props) {
     useEffect(() => {
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-        const check = () => setCapable(!motion.matches && !conn?.saveData && webglAvailable());
+        const check = () => setStill(motion.matches);
+            setCapable(!conn?.saveData && webglAvailable());
         check();
         setLowPower(window.matchMedia("(max-width: 767px), (pointer: coarse)").matches);
         motion.addEventListener("change", check);
@@ -66,9 +72,10 @@ export default function CanvasWrapper({ children, label }: Props) {
     const showScene = capable && nearViewport;
 
     return (
-        <div ref={stageRef} className={`lab-stage${ready ? " lab-stage--live" : ""}`} role="img" aria-label={label}>
+        <div ref={stageRef} className={`lab-stage${variant === "hero" ? " lab-stage--hero" : ""}${ready ? " lab-stage--live" : ""}`} role="img" aria-label={label}>
             {children}
-            {showScene && <Scene active={inView && tabVisible} lowPower={lowPower} onReady={onReady} />}
+            {showScene && <Scene active={inView && tabVisible} lowPower={lowPower} onReady={onReady} still={still} onHover={setHover} />}
+            {hover !== null && <span className="lab-stage__tip" aria-hidden="true">{PRODUCTS[hover].name}</span>}
         </div>
     );
 }
