@@ -41,8 +41,9 @@ function Core() {
     );
 }
 
-function Orbit({ index, segments, still, onHover }: { index: number; segments: number; still: boolean; onHover: (i: number | null) => void }) {
-    const [hot, setHot] = React.useState(false);
+function Orbit({ index, segments, still, onHover, hovered }: { index: number; segments: number; still: boolean; onHover: (i: number | null) => void; hovered: number | null }) {
+    const [over, setOver] = React.useState(false);
+    const hot = over || hovered === index;
     const radius = 2.1 + index * 0.55;
     const tilt = (index - 2) * 0.22;
     const body = useRef<THREE.Mesh>(null);
@@ -71,12 +72,12 @@ function Orbit({ index, segments, still, onHover }: { index: number; segments: n
                 }}
                 onPointerOver={(e) => {
                     e.stopPropagation();
-                    setHot(true);
+                    setOver(true);
                     onHover(index);
                     document.body.style.cursor = "pointer";
                 }}
                 onPointerOut={() => {
-                    setHot(false);
+                    setOver(false);
                     onHover(null);
                     document.body.style.cursor = "";
                 }}
@@ -125,9 +126,11 @@ export interface SceneProps {
     /** reduced motion: draw one frame, then stop */
     still?: boolean;
     onHover?: (i: number | null) => void;
+    /** index of the product highlighted from outside (legend link hover/focus) */
+    hovered?: number | null;
 }
 
-export default function ProductUniverseScene({ active, lowPower, onReady, still = false, onHover = () => {} }: SceneProps) {
+export default function ProductUniverseScene({ active, lowPower, onReady, still = false, onHover = () => {}, hovered = null }: SceneProps) {
     // Reduced motion: let a few frames draw (materials compile, the fade-in finishes),
     // then stop the render loop completely so the last frame stays on screen.
     const [frozen, setFrozen] = React.useState(false);
@@ -151,7 +154,7 @@ export default function ProductUniverseScene({ active, lowPower, onReady, still 
             <pointLight position={[4, 4, 4]} intensity={30} color={tokens.cyan} />
             <Core />
             {[0, 1, 2, 3, 4].map((i) => (
-                <Orbit key={i} index={i} segments={lowPower ? 48 : 96} still={still} onHover={onHover} />
+                <Orbit key={i} index={i} segments={lowPower ? 48 : 96} still={still} onHover={onHover} hovered={hovered} />
             ))}
             <Particles count={lowPower ? 150 : 600} />
         </Canvas>
