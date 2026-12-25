@@ -16,8 +16,10 @@ const SNIPPET = `(function(w,d){
   w.gtag("config","${GA_ID}",o);
   (w.gaPending||[]).forEach(function(e){w.gtag("event",e[0],e[1])});
   w.gaPending=[];
-  var t=d.createElement("script");t.async=true;t.src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}";
-  d.head.appendChild(t);
+  function later(f){var done=false;function go(){if(done)return;done=true;["pointerdown","keydown","scroll","touchstart"].forEach(function(e){w.removeEventListener(e,go)});f()}
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){w.addEventListener(e,go,{passive:true,once:true})});
+  function arm(){setTimeout(go,3500)}d.readyState==="complete"?arm():w.addEventListener("load",arm)}
+  later(function(){var t=d.createElement("script");t.async=true;t.src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"; d.head.appendChild(t)});
 })(window,document);`;
 
 export function GoogleAnalytics() {
