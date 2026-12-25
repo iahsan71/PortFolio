@@ -31,10 +31,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.ahsanafzal.com"),
     title: {
-        default: "Ahsan Afzal | Full Stack AI Engineer",
+        default: "Ahsan Afzal | Full Stack AI Engineer: Chatbots, WhatsApp & MCP",
         template: "%s | Ahsan Afzal"
     },
-    description: "Ahsan Afzal is a Full Stack AI Engineer building AI chatbots, WhatsApp automations, MCP servers and Next.js apps. 3+ years of production experience.",
+    description: "Full Stack AI Engineer in Pakistan building AI chatbots, WhatsApp automations and MCP servers with Next.js and Node.js. See case studies and the tools I built.",
     authors: [{ name: "Ahsan Afzal", url: "https://www.ahsanafzal.com" }],
     creator: "Ahsan Afzal",
     alternates: {
@@ -56,8 +56,8 @@ export const metadata: Metadata = {
         locale: "en_US",
         url: "https://www.ahsanafzal.com/",
         siteName: "Ahsan Afzal",
-        title: "Ahsan Afzal | Full Stack AI Engineer",
-        description: "Ahsan Afzal is a Full Stack AI Engineer building AI chatbots, WhatsApp automations, MCP servers and Next.js apps. 3+ years of production experience.",
+        title: "Ahsan Afzal | Full Stack AI Engineer: Chatbots, WhatsApp & MCP",
+        description: "Full Stack AI Engineer in Pakistan building AI chatbots, WhatsApp automations and MCP servers with Next.js and Node.js. See case studies and the tools I built.",
         images: [
             {
                 url: "https://www.ahsanafzal.com/og-image.png",
@@ -70,8 +70,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Ahsan Afzal | Full Stack AI Engineer",
-        description: "Ahsan Afzal is a Full Stack AI Engineer building AI chatbots, WhatsApp automations, MCP servers and Next.js apps. 3+ years of production experience.",
+        title: "Ahsan Afzal | Full Stack AI Engineer: Chatbots, WhatsApp & MCP",
+        description: "Full Stack AI Engineer in Pakistan building AI chatbots, WhatsApp automations and MCP servers with Next.js and Node.js. See case studies and the tools I built.",
         images: ["https://www.ahsanafzal.com/og-image.png"]
     },
     icons: {
