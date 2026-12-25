@@ -44,6 +44,20 @@ const HUB_SITES: HubSite[] = [
     }
 ];
 
+// Direct links into the companion sites, with anchor text that says what the page is.
+const POPULAR_LINKS: { label: string; href: string }[] = [
+    {
+        label: "WhatsApp Cloud API with Node.js: webhook setup, signature checks and sending messages",
+        href: "https://blogs.ahsanafzal.com/blog/whatsapp-cloud-api-with-nodejs-webhook-setup-verification-and-sending-messages"
+    },
+    {
+        label: "Free APIs that need no API key, re-tested with CORS results",
+        href: "https://blogs.ahsanafzal.com/blog/free-apis-no-api-key-verified"
+    },
+    { label: "Compress a photo to under 100 KB", href: "https://formfix.ahsanafzal.com/compress-image-to-100kb" },
+    { label: "Make a PDF smaller than 500 KB for an upload form", href: "https://formfix.ahsanafzal.com/compress-pdf-to-500kb" }
+];
+
 const MoreFromMe: React.FC = () => {
     return (
         <section id="more" style={{ padding: "clamp(3rem, 6vw, 4.5rem) 1rem", position: "relative" }}>
@@ -117,6 +131,19 @@ const MoreFromMe: React.FC = () => {
                         </div>
                     ))}
                 </div>
+
+                <h3 style={{ fontSize: "0.8rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--m-dim)", margin: "2rem 0 0.75rem" }} className="font-mono-m">
+                    Popular guides and tools
+                </h3>
+                <ul style={{ margin: 0, paddingLeft: "1.1rem", display: "grid", gap: "0.4rem" }}>
+                    {POPULAR_LINKS.map((link) => (
+                        <li key={link.href} style={{ fontSize: "0.9rem", lineHeight: 1.5 }}>
+                            <a href={link.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--m-accent)", textDecoration: "underline", textUnderlineOffset: "0.18em" }}>
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

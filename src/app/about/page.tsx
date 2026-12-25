@@ -9,14 +9,14 @@ import { SOCIAL_LINKS } from "../../lib/siteLinks";
 import { PERSON_ID, PERSON_PHOTO_ALT, PERSON_PHOTO_PATH, PERSON_PHOTO_URL, SITE_URL } from "../../lib/identity";
 
 export const metadata: Metadata = {
-    title: { absolute: "About Ahsan Afzal | Full Stack AI Engineer" },
-    description: "Learn about Ahsan Afzal, a Full Stack AI Engineer: his journey, technical background and 3+ years building high-performance web apps and AI products.",
+    title: { absolute: "About Ahsan Afzal: Full Stack AI Engineer in Pakistan" },
+    description: "Ahsan Afzal: Senior Full Stack Engineer at NextPak Agile Solutions since 2023, building AI chatbots, WhatsApp automation and MCP servers.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/about/"
     },
     openGraph: {
-        title: `About ${personalInfo.name} | Full Stack AI Engineer`,
-        description: "3+ years of production experience architecting full-stack web applications, AI chatbots, WhatsApp automations, and high-performance MongoDB databases.",
+        title: "About Ahsan Afzal: Full Stack AI Engineer in Pakistan",
+        description: "Ahsan Afzal: Senior Full Stack Engineer at NextPak Agile Solutions since 2023, building AI chatbots, WhatsApp automation and MCP servers.",
         url: "https://www.ahsanafzal.com/about/",
         type: "profile",
         images: [
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: `About ${personalInfo.name} | Full Stack AI Engineer`,
-        description: "3+ years of production experience architecting full-stack web applications, AI chatbots, WhatsApp automations, and high-performance MongoDB databases.",
+        title: "About Ahsan Afzal: Full Stack AI Engineer in Pakistan",
+        description: "Ahsan Afzal: Senior Full Stack Engineer at NextPak Agile Solutions since 2023, building AI chatbots, WhatsApp automation and MCP servers.",
         images: [PERSON_PHOTO_URL]
     }
 };

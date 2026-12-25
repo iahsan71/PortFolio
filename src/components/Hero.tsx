@@ -4,9 +4,6 @@ import React, { useState, useEffect } from "react";
 import { ArrowRight, Bot, Cpu, Download, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { personalInfo } from "../data/portfolioData";
-import CanvasWrapper from "./3d/CanvasWrapper";
-import SceneFallback from "./3d/SceneFallback";
-import "../assets/scss/pilot.scss";
 import { PERSON_AVATAR_PATH, PERSON_PHOTO_ALT } from "../lib/identity";
 
 const ROTATING_TITLES = [
@@ -45,7 +42,6 @@ const Hero: React.FC = () => {
     return (
         <section
             id="home"
-            className="hero3d-section"
             style={{
                 position: "relative",
                 minHeight: "100vh",
@@ -55,7 +51,7 @@ const Hero: React.FC = () => {
                 overflow: "hidden"
             }}
         >
-            <div className="editorial-container w-100 hero3d-content">
+            <div className="editorial-container w-100">
                 {/* Transform-only entrance: the server-rendered text paints before JavaScript runs */}
                 <div style={{ animation: "m-rise-lcp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both" }}>
                     {/* Real profile photo (256px copy of /ahsan-afzal.jpg); rendered in the server HTML */}
@@ -450,9 +446,6 @@ const Hero: React.FC = () => {
                     </div>
                 </div>
             </div>
-            <CanvasWrapper variant="hero" label="Decorative 3D scene: five products orbiting a core. Links to each product are in the site menu and footer.">
-                <SceneFallback />
-            </CanvasWrapper>
         </section>
     );
 };
