@@ -1,9 +1,12 @@
 import Script from "next/script";
+import { OPTED_OUT } from "../lib/notrack";
 import { GA_ID } from "../lib/ga";
 
 // Loaded once, on the live site only, with consent defaults set before the tag.
 const SNIPPET = `(function(w,d){
   if(w.location.hostname!=="www.ahsanafzal.com")return;
+  ${OPTED_OUT}
+  if(optedOut(w,d))return;
   w.dataLayer=w.dataLayer||[];
   w.gtag=function(){w.dataLayer.push(arguments)};
   w.gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
@@ -11,7 +14,7 @@ const SNIPPET = `(function(w,d){
   w.gtag("js",new Date());
   var o={cookie_domain:"ahsanafzal.com"};
   var u=new URL(w.location.href);
-  ["q","token","email","github","portfolio","context","username"].forEach(function(k){u.searchParams.delete(k)});
+  ["notrack","q","token","email","github","portfolio","context","username"].forEach(function(k){u.searchParams.delete(k)});
   if(u.href!==w.location.href)o.page_location=u.href;
   w.gtag("config","${GA_ID}",o);
   (w.gaPending||[]).forEach(function(e){w.gtag("event",e[0],e[1])});

@@ -55,7 +55,11 @@ const POPULAR_LINKS: { label: string; href: string }[] = [
         href: "https://blogs.ahsanafzal.com/blog/free-apis-no-api-key-verified"
     },
     { label: "Compress a photo to under 100 KB", href: "https://formfix.ahsanafzal.com/compress-image-to-100kb" },
-    { label: "Make a PDF smaller than 500 KB for an upload form", href: "https://formfix.ahsanafzal.com/compress-pdf-to-500kb" }
+    { label: "Make a PDF smaller than 500 KB for an upload form", href: "https://formfix.ahsanafzal.com/compress-pdf-to-500kb" },
+    { label: "Shrink an image to 30 KB", href: "https://formfix.ahsanafzal.com/compress-image-to-30kb" },
+    { label: "Fit a signature or ID photo into 10 KB", href: "https://formfix.ahsanafzal.com/compress-image-to-10kb" },
+    { label: "UK passport photo size and crop tool", href: "https://formfix.ahsanafzal.com/uk-passport-photo" },
+    { label: "Canadian passport photo rules and cropper", href: "https://formfix.ahsanafzal.com/canada-passport-photo" }
 ];
 
 const MoreFromMe: React.FC = () => {
