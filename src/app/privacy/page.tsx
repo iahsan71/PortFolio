@@ -6,7 +6,7 @@ import Footer from "../../components/Footer";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Privacy",
+    title: "Privacy Policy and Analytics",
     description: "What this portfolio site collects: Vercel Web Analytics, Speed Insights, Google Analytics, the contact form and game scores saved in your browser.",
     alternates: { canonical: "https://www.ahsanafzal.com/privacy/" },
 };

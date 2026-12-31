@@ -1,9 +1,12 @@
 import Script from "next/script";
+import { OPTED_OUT } from "../lib/notrack";
 
 // Microsoft Clarity. Cookies are on, except for visitors whose time zone is in Europe (a safe
 // stand-in for EEA, UK and Switzerland), where it runs cookieless. Live site only.
 const SNIPPET = `(function(w,d){
   if(w.location.hostname!=="www.ahsanafzal.com")return;
+  ${OPTED_OUT}
+  if(optedOut(w,d))return;
   var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
   var eu=!tz||/^(Europe|Arctic)[/]|^Atlantic[/](Azores|Canary|Faroe|Madeira|Reykjavik)$|^Asia[/](Nicosia|Famagusta)$/.test(tz);
   w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};

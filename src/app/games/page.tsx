@@ -9,7 +9,7 @@ import { GamesFAQ } from "../../components/games/GamesFAQ";
 import { ArrowUpRight, Gamepad2, Sparkles, Clock, Target } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Games & Arcade",
+    title: "Games and Arcade in the Browser",
     description: "Interactive browser puzzle arcade engineered with React and TypeScript. Play Zip, Signal, Flood, Merge (2048), and Minesweeper with daily challenges.",
     alternates: {
         canonical: "https://www.ahsanafzal.com/games/"
